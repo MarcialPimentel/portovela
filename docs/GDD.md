@@ -1,0 +1,115 @@
+# Portovela — Game Design Document
+
+_Status: Idea. Started 2026-12-29. Working name. Source of truth for what the game is. The size of the finished game is in [full-game-plan.md](full-game-plan.md); how we got here is in [brainstorm.md](brainstorm.md)._
+
+> **Design the full game first, then cut the first playable out of it.** Marz: "the toy version should be thought of as a 5% or less version of what the final game wil be. the idea should be "what would we need to do to be a $x amount game on steam in this genre"".
+
+## Pitch
+
+- **One sentence:** You are the mayor of a small harbour town, who shapes its streets, work and water, in a world where the families decide the rest: they ask, you answer, and the town remembers.
+- **Feels like:** SimCity 2000 (stories that come out of how you built), Banished (keeping people fed and warm), Stardew Valley (knowing everyone by name). Reference points only.
+- **The twist that makes it ours:** every building belongs to a family you can follow from a tent to a palazzo. The nearest rival, Urbek City Builder, also grows by itself, but its store page doesn't mention people you know.
+
+## Player fantasy
+
+You set a town up well, step back, and it comes alive in ways you didn't plan but can explain. Marz: "the houses they make are popping up by themselves and im just doing the higher level things."
+
+## Design pillars [design settles]
+
+1. **The town is alive (draft).** Families act for their own reasons. _Test: did something happen that the player didn't order?_
+2. **You can always see why (draft).** Every surprise has a reason you can find on screen. _Test: can a player explain it after one look?_
+3. **They ask, you answer (draft).** The town picks who, where and when; you pick what. _Test: does the player feel in charge without placing every building?_
+4. **You know these people (draft).** Families have names, histories and memories. _Test: can the player name a family after an hour?_
+5. **A town, not a spreadsheet (draft).** Few goods, short chains, no crafting game. _Test: is the player looking at the streets, not the numbers?_
+
+## Platform and session
+
+- **Platform and tech:** desktop, sold on Steam at a target of $20. Web tech like Guildie's: TypeScript, Vite and Three.js. The tech review must prove 1,000 or more moving people and settle how it's packaged for Steam.
+- **Session length:** about 30 to 60 minutes; about 10 hours for the campaign, then endless.
+- **Players:** solo.
+
+**Studio rules this bends:** short sessions (7) and players needing each other (10). A city builder is a long, solo game. The design session confirms the reasons or finds a better answer.
+
+## Loops [design]
+
+| Loop | Type | What the player does |
+|---|---|---|
+| **Micro** (about 15 seconds) | Management / Logistics (draft) | Notice what a family or street needs → change something → see the town react |
+| **Macro** (across sessions) | Tycoon (draft) | Grow a town until it raises its landmark → open the next town on the coast |
+| **Social or endgame** (optional) | | Endless mode on generated coasts (draft) |
+
+- **Hand-off:** exactly what the micro-loop earns that the macro-loop spends.
+- **Sinks:** what takes it back out of the game for good. The toy had none late on: Marz ended with 12,600 food.
+- **The bottleneck:** where the pressure is meant to be (space, time, odds, attention).
+- **Known trap:** the failure mode the loop guide lists for each type chosen, and how we avoid it.
+
+## Core mechanics [design]
+
+Only what the first playable needs.
+
+1. **<Main verb>:** what it does, the inputs, and what makes it feel good (sound, shake, hitstop).
+2. **<Second verb>:** what it does and what it changes.
+
+**Failure and reset:** what happens when the player loses, what they lose, what they keep, how fast they're playing again, and what makes it funny.
+
+## The player's path [design]
+
+- **First 60 seconds:** launch to the first finished micro-loop, step by step, with no walls of text.
+- **Minutes 10–60:** the new verb or decision that appears, beyond bigger numbers.
+- **Why come back:** tomorrow, and next week.
+- **What keeps it fresh:** how much hand-made content it needs.
+
+Marz's order for a town: "food -> shelter -> tools -> improvements -> expansion".
+
+## Playing alone
+
+It's a solo game.
+
+## Look [setup brief]
+
+3D, set in Guildie's Portovela and built on its models, by Marz's choice: "this hsould be in the guildie universe and use their models". That is the stated reason for sharing a look (studio standard 2). `/game-art-direction` settles it, and says what a city builder needs beyond Guildie's town kit.
+
+## Scope for a first playable [design]
+
+- **In:**
+- **Out, for now:**
+- **It worked if:** what we'd see in a playtest
+
+## Risks and how we'll test them [design]
+
+- **Production type:** systems, skill and match, content, or emergent and social
+- **Top design risk:** (draft) players don't care which family is which, or requests feel like pop-ups to click away. Test: town 1 in plain shapes, about an hour long.
+- **Top technical risk:** (draft) 1,000 or more people walking around in web tech. Test: a crowd test before anything is built on it.
+
+## Open questions
+
+| Question | Who answers it | Needed by |
+|---|---|---|
+| What do families ask for, and how does the town remember your answers? | Design session | First playable |
+| What is spare stock worth late in a town? | Design session | First playable |
+| What makes streets cost something, so towns don't become one slab? | Design session | First playable |
+| What does ours do better than Urbek? | Marz and the design session | Before design ends |
+| Final name, price and release date | Marz | Steam page |
+
+## Greenlight check
+
+Filled in at the end of the design session. Marz says go.
+
+- [ ] The micro and macro loops are different, and a named hand-off connects them (or the exception is in the Decision Log).
+- [ ] Every mechanic in the first playable serves a pillar.
+- [ ] The first playable is small enough to test the top design risk first.
+- [ ] There's a clear reason to play again.
+- [ ] If multiplayer, one player alone has something worth doing.
+- [ ] An agent could start building without guessing: the main game state, what gets saved, and the controls are written down.
+- [ ] The full game is written down, and it's worth $20 beside the games in the full game plan.
+
+## Decision Log
+
+| Date | Decision | Who | Why |
+|---|---|---|---|
+| 2026-12-29 | Project started: desktop on Steam, web tech like Guildie | Marz | Picked "Web tech, like Guildie" over the recommended Godot 4 |
+| 2026-12-29 | Aim for a $20 game, designed full size first | Marz | "Yes, aim for $20" |
+| 2026-12-29 | Guildie's world and models | Marz | "this hsould be in the guildie universe and use their models that this would be a fun thing to build on" |
+| 2026-12-29 | Working name Portovela | Marz | Picked from three |
+| 2026-12-28 | People's needs are the main pressure | Marz | "Yes, add that" |
+| 2026-12-28 | Not a crafting game and not tile matching | Marz | "more of a craftin ggame than acity builder"; "just feels like a tile and mathcing game" |
