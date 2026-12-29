@@ -107,6 +107,7 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | About 12 big families in each town, not hundreds of small ones. Each starts in one tent and spreads as its children grow up, marry and open places of their own, so time must move fast enough to see that | Marz | Picked "About 12 big families" (recommended). A town of 1,000 people is about 250 households, too many names to care about |
 | 2026-12-29 | Project started: desktop on Steam, web tech like Guildie | Marz | Picked "Web tech, like Guildie" over the recommended Godot 4 |
 | 2026-12-29 | Aim for a $20 game, designed full size first | Marz | "Yes, aim for $20" |
 | 2026-12-29 | Guildie's world and models | Marz | "this hsould be in the guildie universe and use their models that this would be a fun thing to build on" |
