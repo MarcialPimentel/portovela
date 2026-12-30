@@ -81,8 +81,8 @@ export function adds(w: Town, k: Kind) {
   const room = all.length * spec.hands!, on = all.reduce((n, b) => n + workers(w, b), 0), another = `Another ${name} won’t make more`;
   if (w.goods[g] >= plenty(w, g)) return `The town has enough ${g} (people stop at ${plenty(w, g)}). ${another} for now.`;
   if (spec.uses && missing(w, spec.uses)) return `There’s no ${(Object.keys(spec.uses) as Good[]).filter((u) => w.goods[u] < spec.uses![u]!).join(' or ')} to work with. ${another} until there is.`;
-  if (on < room) return `${on} of ${room} places are taken${all.some((b) => cutOff(w, b).length) ? ', and some homes have no street to them' : ''}. ${another} until those are filled.`;
-  return `All ${room} places are taken. Another ${name} has room for ${spec.hands} more people, so more ${g}.`;
+  if (on < room) return `${on} of ${room} ${name} places are taken${all.some((b) => cutOff(w, b).length) ? ', and some homes have no street to them' : ''}. ${another} until those are filled.`;
+  return `All ${room} ${name} places are taken. Another ${name} has room for ${spec.hands} more people, so more ${g}.`;
 }
 /** Homes that can't walk to a building */
 export const cutOff = (w: Town, b: Building) => (b.kind === 'home' ? [] : homes(w).filter((h) => far(w, h, b) === Infinity));
