@@ -1,6 +1,6 @@
 // Arriving, building homes, marrying, being born, growing old, handing over, leaving.
 import { FAMILIES, FIRST_NAMES, WANTS, type FamilyId } from '../data/families.ts';
-import { GROW, HOLDS, type Kind } from '../data/places.ts';
+import { GROW, HOLDS, type Cost, type Kind } from '../data/places.ts';
 import { seasonSteps, T } from '../data/tuning.ts';
 import { pick, roll } from './chance.ts';
 import { findSpot, freeAround, hasWater, helped, meets } from './land.ts';
@@ -41,6 +41,9 @@ export function arrive(w: Town, id: FamilyId) {
   return true;
 }
 
+export const SPARE = 5; // what a home leaves in the stores when it grows
+/** What a home's next stage costs. A carpenter nearby halves it */
+export const growCost = (w: Town, b: Building): Cost => Object.fromEntries(Object.entries(GROW[b.level]).map(([g, n]) => [g, Math.ceil(n * (helped(w, 'carpenter', b) ? 0.5 : 1))]));
 /** Homes go up by themselves. A tent becomes a cottage on the best ground by a street; later stages need open ground, wood and water. */
 export function growHomes(w: Town) {
   for (const b of homes(w)) {
@@ -48,8 +51,8 @@ export function growHomes(w: Town) {
     if (!all.length || all.some((p) => p.hunger > 2)) continue;
     split(w, b, all);
     if (b.level >= 3 || seasons(w.t - b.grew) < (b.level ? T.growEvery : 0.25) * quick) continue;
-    const cost = Object.fromEntries(Object.entries(GROW[b.level]).map(([g, n]) => [g, Math.ceil(n * quick)]));
-    if (!afford(w, cost, 5)) continue;
+    const cost = growCost(w, b);
+    if (!afford(w, cost, SPARE)) continue;
     if (b.level === 0) {
       const want = family(w, b.fam!)!.want, spot = findSpot(w, 'home', { fam: b.fam, want, by: b, street: true, garden: 4 });
       const stays = touches(w, b) && (meets(w, b.fam!, want, b) || !spot || !meets(w, b.fam!, want, { kind: 'home', tile: spot, id: b.id }));
