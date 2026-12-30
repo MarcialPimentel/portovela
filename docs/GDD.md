@@ -14,13 +14,15 @@ _Status: Idea. Started 2026-12-29. Working name. Source of truth for what the ga
 
 You set a town up well, step back, and it comes alive in ways you didn't plan but can explain. Marz: "the houses they make are popping up by themselves and im just doing the higher level things."
 
-## Design pillars [design settles]
+## Design pillars
 
-1. **The town is alive (draft).** Families act for their own reasons. _Test: did something happen that the player didn't order?_
-2. **You can always see why (draft).** Every surprise has a reason you can find on screen. _Test: can a player explain it after one look?_
-3. **They ask, you answer (draft).** The town picks who, where and when; you pick what. _Test: does the player feel in charge without placing every building?_
-4. **You know these people (draft).** Families have names, histories and memories. _Test: can the player name a family after an hour?_
-5. **A town, not a spreadsheet (draft).** Few goods, short chains, no crafting game. _Test: is the player looking at the streets, not the numbers?_
+Every feature serves at least one. When two clash, the lower number wins.
+
+1. **You know these people.** About 12 families with names, histories and memories. _Test: can the player name a family after an hour, and say something about them?_
+2. **The town is alive.** Families act for their own reasons. _Test: did something happen that the player didn't order?_
+3. **You can always see why.** Every surprise has a reason you can find on screen. _Test: can a player explain it after one look?_
+4. **They ask, you answer.** The family picks who, where and when; you pick what. _Test: does the player feel in charge without placing every building?_
+5. **A town, not a spreadsheet.** Eight goods, no recipe hunting, no crafting game. _Test: is the player looking at the streets, not the numbers?_
 
 ## Platform and session
 
@@ -104,6 +106,7 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Pillar order: "You know these people" is first, the other four keep their order. When two clash, the higher one wins | Marz | Picked "Make it first" (recommended). The town growing by itself is what Urbek already does; knowing the families is ours |
 | 2026-12-29 | After the last landmark the city keeps growing on new stretches of coast made by the game, each mixing problems already met and asking for more. Built last; the ending stands without them | Marz | "Keep growing" (recommended) over the story ending there. Marz kept building the toy to 230 people "for fun" after winning |
 | 2026-12-29 | The ending: the whole city turns out for the palazzo, then the game plays the city's story back from its diary | Claude, shown to Marz, no objection | The payoff for "the town remembers" |
 | 2026-12-29 | Asks happen out in the streets: someone from the family stands at the spot and waves, you click and talk about it while looking at it. Nothing pops up or stops the game. They wait a season, then decide for themselves, and the family remembers that as your answer | Marz | Picked "Out in the streets" (recommended) over asks on screen. Tackles the top design risk, asks that feel like pop-ups |
