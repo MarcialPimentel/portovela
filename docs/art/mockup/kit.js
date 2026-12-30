@@ -34,7 +34,7 @@ export function merge(parts, smooth = false) {
     const base = p.c === A || p.c === B ? col('#fff') : col(p.c)
     for (let i = 0; i < n; i++) {
       let r = base.r, gg = base.g, b = base.b, mark = p.c === A ? 0 : p.c === B ? 1 : -1
-      if (own) { r = own.getX(i); gg = own.getY(i); b = own.getZ(i); if (r > .99 && gg < .01 && b > .99) mark = 0 }
+      if (own) { r = own.getX(i); gg = own.getY(i); b = own.getZ(i); mark = -1; if (r > .99 && gg < .01 && b > .99) mark = 0 }
       c.set([r, gg, b], i * 3); if (mark >= 0) m[i * 2 + mark] = 1
     }
     g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.setAttribute('aMark', new THREE.BufferAttribute(m, 2))

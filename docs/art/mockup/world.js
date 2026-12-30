@@ -59,26 +59,31 @@ function ground(look) {
   g.setTransform(k, 0, 0, k, -X0 * k, -Z0 * k); g.lineCap = g.lineJoin = 'round'
   // paved ground: the quay, the piazzas, the guild yards
   g.fillStyle = look.pave; g.fillRect(-6, 10.5, 92, 17); g.beginPath(); g.roundRect(-14, -31, 36, 12, 1); g.roundRect(-14, -52, 36, 15, 1); g.fill()
-  g.globalAlpha = .55; g.beginPath(); g.roundRect(37, -29, 56, 8, 1); g.roundRect(37, -46, 56, 10, 1); g.fill(); g.globalAlpha = 1
+  g.fillStyle = look.yard; g.beginPath(); g.roundRect(35, -30, 60, 13, 1); g.roundRect(35, -47, 60, 14, 1); g.roundRect(35, -21, 60, 9, 1); g.fill()
   for (const [x, z, w, d, n] of FIELDS) {
     g.fillStyle = look.field[n]; g.beginPath(); g.roundRect(x - w / 2, z - d / 2, w, d, .6); g.fill(); g.strokeStyle = look.tree; g.globalAlpha = .45; g.lineWidth = .28
     for (let i = .8; i < w; i += 1.15) { g.beginPath(); g.moveTo(x - w / 2 + i, z - d / 2 + .5); g.lineTo(x - w / 2 + i, z + d / 2 - .5); g.stroke() } g.globalAlpha = 1
   }
-  for (const pass of [0, 1]) for (const [pts, w, paved] of STREETS) {
-    g.strokeStyle = pass ? (paved ? look.pave : look.dirt) : look.rock; g.lineWidth = pass ? w : w + .7; g.beginPath(); g.moveTo(...pts[0])
+  for (const pass of [0, 1]) for (const [pts, w, paved, id] of STREETS) {
+    g.strokeStyle = pass ? (id === 'guild' || (paved && pts[0][0] > 40 && pts[0][1] < 0) ? look.cobble : paved ? look.pave : look.dirt) : look.rock; g.lineWidth = pass ? w : w + .7; g.beginPath(); g.moveTo(...pts[0])
     for (let i = 1; i < pts.length - 1; i++) g.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); g.lineTo(...pts.at(-1)); g.stroke()
   }
-  // herringbone hint on the great piazza
-  g.strokeStyle = look.rock; g.lineWidth = .16; g.globalAlpha = .7
-  for (let i = -14; i <= 22; i += 3) { g.beginPath(); g.moveTo(i, -31); g.lineTo(i, -19); g.moveTo(i, -52); g.lineTo(i, -37); g.stroke() }
-  for (let i = -31; i <= -19; i += 3) { g.beginPath(); g.moveTo(-14, i); g.lineTo(22, i); g.stroke() } g.globalAlpha = 1
+  // the great city's piazzas are floors of painted tiles; the quay is long stone slabs
+  const tiles = (x0, z0, nx, nz) => { for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = x0 + i * 2, z = z0 + j * 2; g.fillStyle = (i + j) % 2 ? '#FDFAF0' : '#A9CBE8'; g.fillRect(x, z, 2, 2); g.fillStyle = (i + j) % 2 ? '#5E8FCB' : '#FDFAF0'; g.beginPath(); g.moveTo(x + 1, z + .35); g.lineTo(x + 1.65, z + 1); g.lineTo(x + 1, z + 1.65); g.lineTo(x + .35, z + 1); g.fill() } g.strokeStyle = '#1F3F86'; g.lineWidth = .4; g.strokeRect(x0, z0, nx * 2, nz * 2) }
+  tiles(-13, -31, 17, 6); tiles(-13, -52, 17, 7)
+  g.strokeStyle = look.rock; g.lineWidth = .16; for (let x = -6; x < 86; x += 4) { g.beginPath(); g.moveTo(x, 20); g.lineTo(x, 27); g.stroke() } g.beginPath(); g.moveTo(-6, 23.5); g.lineTo(86, 23.5); g.stroke()
   const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.flipY = false; return tx
 }
 function land(scene, look) {
   const g = new THREE.PlaneGeometry(SW, SD, 325, 212); g.rotateX(-Math.PI / 2); g.translate(X0 + SW / 2, 0, Z0 + SD / 2)
   const p = g.attributes.position, uv = g.attributes.uv
   for (let i = 0; i < p.count; i++) { p.setY(i, height(p.getX(i), p.getZ(i))); uv.setXY(i, (p.getX(i) - X0) / SW, (p.getZ(i) - Z0) / SD) }
-  g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: ground(look) })); m.receiveShadow = true; m.castShadow = true; scene.add(m)
+  g.computeVertexNormals(); const lm = new THREE.MeshLambertMaterial({ map: ground(look) })
+  lm.onBeforeCompile = (s) => { // cliffs are painted: rows of cobalt brush strokes on anything steep
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying float vS;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = position; vS = normal.y;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying float vS;').replace('#include <map_fragment>', '#include <map_fragment>\n float rw = vW.y * .95 + sin(vW.x * .5 + vW.z * .4) * .1; float bk = fract((vW.x + vW.z) * .21 + floor(rw) * .5); float br = max(1. - smoothstep(.0, .1, abs(fract(rw) - .5)), (1. - smoothstep(.0, .035, abs(bk - .5))) * .9); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.12, .25, .58), br * .32 * (1. - smoothstep(.55, .72, vS)));')
+  }
+  const m = new THREE.Mesh(g, lm); m.receiveShadow = true; m.castShadow = true; scene.add(m)
 }
 function sea(scene, look) {
   const W = 700, D = 420, n = 512, cv = document.createElement('canvas'); cv.width = cv.height = n
@@ -96,7 +101,8 @@ function sea(scene, look) {
 
 // ---------- stand-ins: what the kit doesn't have yet ----------
 const R = '#C4623A', RD = '#A9492A', WD = '#A9784A', WK = '#6E4A2C', ST = '#E6D5B3', STD = '#CDB68D', CR = '#F4EBD8', IR = '#4B5257', BR = '#B86A4B'
-const win = (x, y, z) => [bx(.62, .82, .08, '#33302C', x, y, z), bx(.3, .9, .12, B, x - .5, y, z + .03), bx(.3, .9, .12, B, x + .5, y, z + .03)]
+const pane = (x, y, z) => ({ ...bx(.62, .82, .1, A, x, y, z), glass: true })
+const win = (x, y, z) => [pane(x, y, z), bx(.3, .9, .12, B, x - .5, y, z + .03), bx(.3, .9, .12, B, x + .5, y, z + .03)]
 const awning = (w, x, y, z) => Array.from({ length: 6 }, (_, i) => bx(w / 6, .08, 1.3, i % 2 ? CR : B, x - w / 2 + (i + .5) * w / 6, y, z, { rx: .42 }))
 const sail = (w, h, c, x, y, z) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, w, 0, .3, 0, h, 0, 0, 0, 0, 0, h, 0, w, 0, .3], 3)); return P(g, c, x, y, z) }
 const boat = (s, c) => [P(new THREE.CylinderGeometry(.9 * s, .6 * s, .8 * s, 6), WD, 0, .1 * s, 0, { sx: 2.2 }), P(new THREE.CylinderGeometry(.92 * s, .9 * s, .2 * s, 6), c, 0, .5 * s, 0, { sx: 2.2 }), P(new THREE.CylinderGeometry(.75 * s, .75 * s, .1, 6), WK, 0, .6 * s, 0, { sx: 2.1 })]
@@ -130,6 +136,12 @@ const SHAPES = {
   pine: [cy(.18, .28, 4.2, '#8A5A3A', 0, 0, 0, 5), P(new THREE.SphereGeometry(2.3, 9, 4, 0, 7, 0, Math.PI / 2), A, 0, 4, 0, { sy: .55 })],
   lemon: [cy(.12, .16, .8, WK, 0, 0, 0, 5), ball(.85, A, 0, 1.4, 0), ...[[.6, 1.6, .4], [-.5, 1.3, .6], [.1, 2, .6], [-.2, 1, .8]].map((p) => ball(.17, '#F2C53D', ...p, {}, 0))],
   hedge: [bx(5, .8, .8, A, 0, 0, 0), ball(.7, A, -2.3, 1, 0), ball(.7, A, 2.3, 1, 0)],
+  net: [bx(.12, 1.7, .12, WK, -1.6, 0, 0), bx(.12, 1.7, .12, WK, 1.6, 0, 0), ...[0, 1, 2, 3].map((i) => bx(3.2, .05, .05, '#5E8FCB', 0, .5 + i * .33, 0)), ...[-1.2, -.6, 0, .6, 1.2].map((x) => bx(.05, 1.2, .05, '#5E8FCB', x, .4, 0)), ball(.16, '#E06A34', -.9, 1.5, 0), ball(.16, '#E06A34', .3, 1.5, 0)],
+  hull: [P(new THREE.CylinderGeometry(.9, .6, .8, 6), B, 0, .4, 0, { sx: 2.2, rx: Math.PI }), bx(3.2, .12, .2, CR, 0, .8, 0)],
+  line: [bx(.12, 3.4, .12, WK, -3, 0, 0), bx(.12, 3.4, .12, WK, 3, 0, 0), bx(6, .05, .05, WK, 0, 3.2, 0), ...['#C2487C', '#3E6FB0', '#F0B51F', '#C2487C', '#23723A'].map((c, i) => bx(1, 1.5, .06, c, -2.3 + i * 1.15, 1.7, 0))],
+  statue: [bx(1.5, 1.5, 1.5, CR, 0, 0, 0), bx(1.8, .25, 1.8, ST, 0, 1.4, 0), cy(.35, .55, 1.6, '#E3B54A', 0, 1.6, 0, 8), ball(.35, '#E3B54A', 0, 3.5, 0), bx(1.1, .2, .2, '#E3B54A', .4, 2.8, 0, { rz: .7 })],
+  flags: [bx(.14, 5, .14, WK, 0, 0, 0), ...[0, 1, 2].map((i) => P(new THREE.ConeGeometry(.42, 1.5, 3), i % 2 ? CR : B, .75, 4.6 - i * .95, 0, { rz: -Math.PI / 2, sz: .15 }))],
+  smoke: [ball(.8, '#EFE9DC', 0, 0, 0)],
   pole: [cy(.07, .07, 4.6, WK, 0, 0, 0, 5)],
 }
 /** Radius each building needs, so streets don't crash into each other. */
@@ -151,13 +163,16 @@ export function buildWorld(scene, look, kit, mat, glassMat) {
   add('pier', -66, 22, { y: 0 }); add('pier', -56, 22, { y: 0 }); add('pier', 14, 33, { y: .6 }); add('pier', 50, 33, { y: .6 })
   const boats = [[-70, 24, .4], [-62, 27, 1.2], [-52, 25, 2.6], [-76, 33, .2], [-46, 36, 2.9], [-30, 40, .5], [0, 34, .1]].map(([x, z, ry], i) => add('boat', x, z, { y: 0, ry, b: fam(i + 3).c, s: 1.15 }))
   boats.push(add('ship', 32, 33, { y: 0, ry: 0, b: '#E0A21B', s: .85 }), add('ship', 66, 34, { y: 0, ry: Math.PI, b: '#C23B4E', s: .95 }), add('ship', 92, 56, { y: 0, ry: .5, b: '#1F5FA8', s: .9 }))
+  for (const [x, z] of [[-79, 12.5], [-48, 14], [-37, 16], [-73, 14]]) add('net', x, z, { ry: r() - .5 }); for (const [x, z, f] of [[-61.5, 15.5, 3], [-43, 17.5, 9], [-84, 17, 0]]) add('hull', x, z, { ry: r() * 3, b: fam(f).c })
+  for (const [x, z] of [[88, -27], [40, -27], [66, -42], [84, -42]]) big('line', x, z, 2.2, { ry: .1 }); for (const x of [-10, 18]) add('statue', x, -21); for (let i = 0; i < 8; i++) add('flags', -2 + i * 12, 25.6, { b: fam(i * 5 + 1).c, y: 1.6 })
+  for (let i = 0; i < 15; i++) for (const [x, z] of [[-95 + i * 3.8, -39.2], [-95 + i * 3.8, -56.4]]) if (free(x, z, .8)) { taken.push([x, z, .8]); add('lemon', x, z, { a: look.tree, s: .9 }) }
   // houses along the streets; neighbours on a stretch tend to share a family, so streets read as someone's
   const lines = []
   STREETS.forEach(([pts, w, , id, types, gap, side], si) => {
     const curve = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'catmullrom', .3), len = curve.getLength(); lines.push({ curve, len, id, w })
     if (!types) return
     for (const s of side ? [-1] : [-1, 1]) {
-      let d = 2, k = 0, f = Math.floor(r() * 6), run = 2 + Math.floor(r() * 3)
+      let d = 2, k = 0, f = Math.floor(r() * 12), run = 2 + Math.floor(r() * 3)
       while (d < len - 2) {
         const type = pick(types), rad = FOOT[type], p = curve.getPointAt(Math.min(1, (d + rad) / len)), t = curve.getTangentAt(Math.min(1, (d + rad) / len)), off = w / 2 + (type === 'tent' ? 2.4 : 2.9)
         const nx = -t.z * s, nz = t.x * s, x = p.x + nx * off, z = p.z + nz * off, ry = Math.atan2(-nx, -nz) + (nz > .25 ? Math.PI : 0), y = height(x, z)  // shortcut: fronts always face the camera, until the kit has backs
@@ -166,7 +181,7 @@ export function buildWorld(scene, look, kit, mat, glassMat) {
         const clear = lines.every((l) => l.curve === curve || l.pts?.every?.((q) => Math.hypot(q.x - x, q.z - z) > rad + l.w / 2 + .2) !== false)
         if (flat && clear && free(x, z, rad * .86)) {
           block(x, z, rad * .86); const h = add(type, x, z, { ry, y, b: fam(f).c, s: .94 + r() * .1, sy: .92 + r() * .16 }); Object.assign(h, { type, fam: f, district: id }); houses.push(h)
-          if (++k >= run) { k = 0; f = Math.floor(r() * 6); run = 2 + Math.floor(r() * 3) }
+          if (++k >= run) { k = 0; f = Math.floor(r() * 12); run = 2 + Math.floor(r() * 3) }
         }
         d += rad * 2 + gap * (.6 + r() * .8)
       }
@@ -181,7 +196,8 @@ export function buildWorld(scene, look, kit, mat, glassMat) {
   // draw it all
   const grade = (c) => { const h = {}; c.getHSL(h); return c.setHSL(h.h, Math.min(1, h.s * look.sat), Math.min(1, h.l + (1 - h.l) * look.lift)) }
   const paint = (geo) => { const g = geo.clone(), a = g.attributes.color, m = g.attributes.aMark, c = new THREE.Color(); for (let i = 0; i < a.count; i++) if (!m.getX(i) && !m.getY(i)) { grade(c.setRGB(a.getX(i), a.getY(i), a.getZ(i))); a.setXYZ(i, c.r, c.g, c.b) } return g }
-  const mesh = {}; for (const [id, list] of Object.entries(spots)) { mesh[id] = many(scene, paint(kit[id] ?? merge(SHAPES[id])), mat, list); const gl = kit[id + '_glass']; if (gl) mesh[id + '_glass'] = many(scene, gl, glassMat, list.map((t) => ({ ...t, a: '#33403F' })), false) }
+  const mesh = {}; for (const [id, list] of Object.entries(spots)) { mesh[id] = many(scene, paint(kit[id] ?? merge(SHAPES[id].filter((p) => !p.glass))), mat, list); const gp = SHAPES[id]?.filter((p) => p.glass), gl = kit[id + '_glass'] ?? (gp?.length ? merge(gp) : null); if (gl) mesh[id + '_glass'] = many(scene, gl, glassMat, list.map((t) => ({ ...t, a: '#33403F' })), false) }
+  const smoke = spots.forge.map((h) => many(scene, merge(SHAPES.smoke), mat, [0, 1, 2, 3].map((k) => ({ x: h.x, y: h.y + 8, z: h.z, s: .1, k, h })), false))
   houses.forEach((h) => { h.i = spots[h.type].indexOf(h) })
-  return { water, houses, lines, mesh, spots, boats, paint, SHAPES }
+  return { smoke, water, houses, lines, mesh, spots, boats, paint, SHAPES }
 }

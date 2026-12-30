@@ -1,0 +1,29 @@
+/* Portovela theme: painted majolica. Every colour and font of the menus lives here (studio standard 2).
+   Fonts, both free to sell with (OFL): @fontsource/merienda 700 and 800, @fontsource/alegreya-sans 500 and 800. */
+:root {
+  --display: 'Merienda', Georgia, serif;
+  --body: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  /* clay and glaze */
+  --glaze: #fdfaf0;      /* panels, buttons */
+  --table: #f3e9d2;      /* page ground, behind panels */
+  --clay: #d9a47c;       /* bare back of a plate: against you, empty, switched off. Never text */
+  /* paint */
+  --ink: #1f3f86;        /* text, outlines */
+  --muted: #4a5d92;      /* second-line text */
+  --sea: #cfe3f3;        /* quiet fills, hover */
+  --lemon: #ffd23a;      /* someone needs you, chosen. A fill under ink, never text */
+  --gold: #f0b51f;       /* rim of a family that is with you. Never text */
+  --leaf: #23653a;       /* good news text */
+  --brick: #a3301f;      /* bad news text */
+  --on-ink: #fdfaf0;     /* text on ink */
+  --line: 2.5px solid var(--ink);
+  --shadow: 0 3px 0 rgb(31 63 134 / .28);
+  --round: 14px;
+}
+/* evening: blue-glazed ware, the dark sister of white majolica */
+:root[data-time='evening'] {
+  --glaze: #20397c; --table: #172b63; --clay: #b9805a; --ink: #f6eed6; --muted: #bccbee; --sea: #30509c; --lemon: #ffd23a; --gold: #f0b51f;
+  --leaf: #a5dfa6; --brick: #ffb39c; --on-ink: #172b63; --shadow: 0 3px 0 rgb(8 16 44 / .5);
+}
+/* family colours: world and plates only, always with the family's sign */
+:root { --fam-red: #c2283c; --fam-green: #23723a; --fam-plum: #74409c; --fam-blue: #1e5fbf; --fam-black: #2e2f38; --fam-gold: #de9a0b }

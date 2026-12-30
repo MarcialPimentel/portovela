@@ -1,3 +1,41 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portovela Art Direction</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#cfe3da}canvas{display:block;width:100vw;height:100vh}</style></head>
-<body><canvas id="c" aria-label="A small harbour city seen from above"></canvas>{{SCRIPT}}</body></html>
+<style>{{FONTS}}
+{{THEME}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--table);color:var(--ink);font:500 17px/1.3 var(--body)}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--glaze);border:var(--line);border-radius:var(--round);box-shadow:var(--shadow)}
+button:hover{background:var(--sea)}button:active{transform:translateY(2px);box-shadow:none}:focus-visible{outline:4px solid var(--lemon);outline-offset:2px}
+h2,h3{font:800 22px/1.15 var(--display);margin:0}p{margin:0}
+/* a glazed tile with a painted double border: the frame of every panel */
+.tile{background:var(--glaze);border:var(--line);border-radius:var(--round);box-shadow:var(--shadow),inset 0 0 0 4px var(--glaze),inset 0 0 0 5.5px var(--ink)}
+/* title */
+#title{position:fixed;inset:0;transition:transform 1.5s cubic-bezier(.6,0,.4,1),opacity .5s 1s}#title>svg{position:absolute;inset:0;width:100%;height:100%}
+#title.gone{transform:scale(3.4);opacity:0;pointer-events:none}#title.gone .words{opacity:0}
+.words{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(34vw,470px);transition:opacity .3s}
+.words h1{font:800 clamp(44px,6.1vw,98px)/1 var(--display);margin:0 0 .1em -.04em;letter-spacing:-.02em}.words .tag{font-size:clamp(17px,1.5vw,23px);margin-bottom:3vh;color:var(--ink)}
+.words nav{display:flex;flex-direction:column;gap:9px;align-items:flex-start}.words nav button{font:700 clamp(17px,1.45vw,22px)/1 var(--display);padding:.62em 1.05em;min-width:12.5em;text-align:left}
+.words nav button:first-child{background:var(--lemon);color:#1f3f86}.words nav button:hover{transform:translateX(8px)}.words nav{transition:none}.words nav button{transition:transform .15s}
+/* playing */
+#hud{transition:opacity .5s 1.1s}#hud.off{opacity:0;visibility:hidden}
+#hud>*{position:fixed}.row{display:flex;gap:6px;align-items:center}
+#date{left:14px;top:12px;padding:10px 14px}#date b{font:800 18px/1 var(--display);margin-right:6px}#date button{width:34px;height:32px;border-radius:9px;box-shadow:none;border-width:2px;font-weight:800;padding:0}#date button[aria-pressed=true]{background:var(--lemon);color:#1f3f86}
+#goods{top:12px;left:50%;transform:translateX(-50%);padding:7px 16px;gap:15px}#goods span{display:flex;align-items:center;gap:4px;font-weight:800;font-size:18px}
+#fams{left:14px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:auto;gap:5px}#fams button{width:50px;height:50px;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;display:block}#fams svg{width:50px;height:50px;display:block;transition:transform .15s}#fams button:hover svg{transform:scale(1.14)}
+#fams .ask{background:var(--lemon);box-shadow:0 0 0 5px var(--lemon),0 0 0 7.5px #1f3f86;margin:5px 0;animation:rock 1.1s infinite ease-in-out}@keyframes rock{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+#tools{bottom:16px;left:50%;transform:translateX(-50%);gap:8px}#tools button,#side button{width:78px;height:80px;padding:6px 2px 4px;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#side{right:16px;top:12px;gap:8px}
+#mock{right:16px;bottom:16px;padding:12px 14px;width:178px;font-size:15px}#mock button{display:block;width:100%;text-align:left;border-width:2px;border-radius:9px;box-shadow:none;padding:4px 9px;margin-top:5px;font-weight:800}
+.card{width:352px;padding:18px 20px;z-index:5}.card .head{display:flex;gap:12px;align-items:center;margin-bottom:10px}.card .why{color:var(--muted);margin:7px 0 11px}
+.card .pick{display:block;width:100%;text-align:left;padding:8px 13px;margin-top:7px}.card .pick b{font:700 17px/1.2 var(--display);display:block}.card .pick:hover,.card .pick:focus-visible{background:var(--lemon);color:#1f3f86}.card .half{display:flex;gap:7px}.card .half .pick{flex:1}
+.card ul{margin:6px 0 10px;padding:0;list-style:none}.card li{padding:3px 0 3px 25px;position:relative}.card li::before{position:absolute;left:3px;font-weight:800}.up::before{content:'▲';color:var(--leaf)}.down::before{content:'▼';color:var(--brick)}
+#family{left:88px;top:50%;transform:translateY(-50%)}.x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0;border-radius:50%;box-shadow:none;font-weight:800}
+#book{left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,82vw);padding:30px 36px;z-index:6;column-count:2;column-gap:52px;column-rule:var(--line)}#book h2{margin-bottom:12px}#book div{break-inside:avoid;display:flex;gap:12px;margin-bottom:15px}#book i{color:var(--muted);font-style:normal;display:block;font-size:15px}
+#say{left:50%;bottom:118px;transform:translateX(-50%);padding:11px 22px;font-weight:800;background:var(--ink);color:var(--on-ink);border-radius:99px;white-space:nowrap;z-index:7}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+@media(max-width:1180px){#goods{gap:8px}#mock{display:none}}
+</style></head>
+<body><canvas id="c" aria-label="Portovela, a small harbour city painted in blue, lemon and orange, seen from above"></canvas>
+<div id="hud" class="off"><div id="date" class="tile row"></div><div id="goods" class="tile row"></div><div id="fams" role="group" aria-label="Families"></div><div id="tools" class="row"></div><div id="side" class="row"></div><div id="mock" class="tile"></div>
+<div id="ask" class="tile card" hidden></div><div id="family" class="tile card" hidden></div><div id="book" class="tile" hidden></div><div id="say" role="status" hidden></div></div>
+<div id="title"></div>{{SCRIPT}}</body></html>
