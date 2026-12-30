@@ -56,6 +56,9 @@ export function goal(w: Town, open: Open): [string, string] | null {
   if (loose) return [`Nobody can reach the ${PLACE[loose.kind][0].toLowerCase()}.`, 'Join it to the homes with a path.'];
   const away = homes(w).find((b) => w.buildings.every((o) => o.kind !== 'farm' || far(w, b, o) === Infinity));
   if (away) return [`${The(away.fam)} have no path.`, 'Join their home to the rest so they can work.'];
+  // some homes can walk there and others can't: work a town needs, and the church
+  const part = w.church ? undefined : (['church', 'smithy', 'mine', 'quarry', 'lumber'] as Kind[]).map((k) => ({ k, n: homes(w).filter((h) => !w.buildings.some((b) => b.kind === k && far(w, h, b) < Infinity)).length })).find((o) => o.n && has(o.k));
+  if (part) return [`${part.n} of ${homes(w).length} homes ${part.n === 1 ? 'has' : 'have'} no street to the ${PLACE[part.k][0].toLowerCase()}.`, 'Click it and they light up. Two streets that touch the same building aren’t joined.'];
   if (w.asks.some((a) => !a.promised) && w.t < seasonSteps() * 5) return ['Someone wants to talk to you.', 'Click the person waving, or their plate on the left.'];
   if (!has('quarry')) return ['Build a quarry by the pale rocks, to the east.', 'Stone paves streets, digs wells and builds the church.'];
   if (homes(w).some((b) => b.level && !hasWater(w, b)) && !has('well')) return ['Dig a well beside a street.', 'Cottages need water before they can grow.'];

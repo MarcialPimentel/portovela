@@ -1,6 +1,6 @@
 # The website (portovela.marz.gg)
 
-Marz said "not unlisted just put it up and make it live whenever it's ready" on 2026-12-30. Once the steps below are done, every merge to `main` puts the new build there by itself, after the tests pass and a full rehearsal on GitHub's own computer.
+Marz said "not unlisted just put it up and make it live whenever it's ready" on 2026-12-30. **It's been live since 2026-12-30.** Every merge to `main` puts the new build there by itself, after the tests pass and a full rehearsal on GitHub's own computer.
 
 - **Who can play:** anyone. It's a normal public page, so search engines may list it. marz.gg doesn't link to it.
 - **What they need:** a computer with a mouse.
@@ -18,7 +18,7 @@ Marz said "not unlisted just put it up and make it live whenever it's ready" on 
    ```
 
    It ends with **Done.** If it says **ERROR**, it has put everything back as it was. Then put the same two blocks in the hub repo.
-4. **Turn it on (Studio Head).** Only when a build is ready: tests are green, the Studio Head has reviewed it, and a hidden playthrough works, saving included, and runs smoothly at the village's real size. The 1,000-person crowd test doesn't hold it back. Set the repo variable `SITE_LIVE` to `yes`, then run the **Tests** workflow on `main`.
+4. **Turn it on (Studio Head, done 2026-12-30, with PR 19).** Only when a build is ready: tests are green, the Studio Head has reviewed it, and a hidden playthrough works, saving included, and runs smoothly at the village's real size. The 1,000-person crowd test doesn't hold it back. Set the repo variable `SITE_LIVE` to `yes`, then run the **Tests** workflow on `main`.
 
 5. **Prove going back works, once.** After the second build is published, re-run the first one ("Go back to an older build" below), check https://portovela.marz.gg/build.txt shows it, then run **Tests** on `main` again and check the newest build is back.
 
@@ -26,10 +26,9 @@ Marz said "not unlisted just put it up and make it live whenever it's ready" on 
 
 Checked on 2026-12-30 against "Marz Hub: Adding an Online Game (agent spec)", which `GameDev/_rules/going-live.md` links to.
 
-**Follows it:** its own address and container; setup through a script that backs up both files, checks them and puts them back on failure; Caddy reloaded, never restarted; only this service started; no published ports; its own memory, processor and log limits.
+**Follows it:** its own address (every new game goes on `<name>.marz.gg`, solo games too) and container; setup through a script that backs up both files, checks them and puts them back on failure; Caddy reloaded, never restarted; only this service started; no published ports; its own memory, processor and log limits.
 
 **Different, and why:**
-- **The address.** Portovela is a solo game with no server of its own, and the spec's default for those is marz.gg/games. Marz chose portovela.marz.gg, as with Handyland.
 - **No `/healthz`.** There's only a file server, so `build.txt` says which build is up, and `tools/site/check.sh` checks every file and opens the game.
 - **No Docker image or WebSocket check,** for the same reason. Going back means re-running an older build, not swapping images.
 
