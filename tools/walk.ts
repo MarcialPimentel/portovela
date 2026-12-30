@@ -10,11 +10,14 @@ import { hidden, noMouseLock } from './browser.ts';
 import { rule } from './mayors.ts';
 
 const args = process.argv.slice(2), fox = args.includes('firefox'), given = args.find((a) => a.startsWith('http')), shots = args.find((a) => a.startsWith('shots='))?.slice(6), errors: string[] = [], began = Date.now();
-const server = given ? undefined : await preview({ preview: { port: fox ? 5417 : 5416 }, logLevel: 'error' }), url = given ?? `http://localhost:${fox ? 5417 : 5416}/`;
+const server = given ? undefined : await preview({ preview: { port: 0 }, logLevel: 'error' }), url = given ?? server!.resolvedUrls!.local[0];
 const browser = fox ? await firefox.launch({ headless: true, channel: 'moz-firefox', firefoxUserPrefs: { 'media.volume_scale': '0.0' } }) : await hidden();
 const context = await browser.newContext({ viewport: { width: 1600, height: 900 } });
 await noMouseLock(context);
 const p = await context.newPage(); p.setDefaultTimeout(8000);
+const seed = Number(args.find((o) => o.startsWith('town='))?.slice(5) ?? Math.floor(Math.random() * 1e6)); // printed, so a failure can be played again
+await p.addInitScript((n) => { const old = Math.random; let first = true; document.addEventListener('click', (e) => { if (first && (e.target as Element).closest?.('[data-do=new]')) { first = false; Math.random = () => { Math.random = old; return n / 2 ** 31; }; } }, true); }, seed);
+console.log(`town ${seed}`);
 p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 const fail = (why: string): never => { throw new Error(why); };
 const town = (page: Page): Promise<Town> => page.evaluate(() => JSON.parse(JSON.stringify(window.portovela.town)));
@@ -49,7 +52,7 @@ try {
     if (w.t > 80 * 600) fail(`no church after 80 minutes: ${JSON.stringify(w.families.map((f) => [f.id, f.side]))}`);
     if (Date.now() - began > 500_000) fail(`too slow: minute ${(w.t / 600).toFixed(0)}`);
     const todo: Command[] = []; rule(w, 'steady', (c) => { todo.push(c); return command(w, c).ok; });
-    for (const c of todo) { const before = await town(p); await act(c); clicks++; const after = await town(p); if (JSON.stringify(before.streets) + before.buildings.length + before.asks.length + before.diary.length === JSON.stringify(after.streets) + after.buildings.length + after.asks.length + after.diary.length) missed++; }
+    for (const c of todo) { const before = await town(p); await act(c); clicks++; const after = await town(p); if (JSON.stringify(before.streets) + before.buildings.length + before.asks.length + before.diary.length === JSON.stringify(after.streets) + after.buildings.length + after.asks.length + after.diary.length) { missed++; if (missed < 4) console.log('missed', JSON.stringify(c), await p.textContent('#tip'), await held(), await p.locator('#cover').isVisible()); } }
     await p.evaluate(() => window.portovela.step(60));
     w = await town(p);
     if (w.t % 6000 < 60) await picture(`minute-${Math.round(w.t / 600)}`);
@@ -71,6 +74,10 @@ try {
   await p.evaluate((n) => window.portovela.step(n), 3000);
   if (back.t - old.t > 60 || back.church !== old.church || back.diary.length < old.diary.length) fail(`the save came back different: ${old.t} ${back.t}`);
   console.log(`saved, reloaded and ran on for two more seasons`);
+  await p.click('#top [data-do=menu]'); await p.click('#cover [data-do=new]'); // asks first
+  if ((await town(p)).t < old.t) fail('a new town started without asking');
+  await p.click('#cover [data-do="new:sure"]');
+  if ((await town(p)).t > 600 || !(await p.evaluate(() => localStorage.getItem('portovela:before')))) fail('the town before the new one was not kept');
 } catch (e) { errors.push(String(e)); await picture('failed'); }
 await browser.close(); await server?.close();
 console.log(errors.length ? `FAIL\n${errors.join('\n')}` : `PASS in ${((Date.now() - began) / 1000).toFixed(0)} s`);

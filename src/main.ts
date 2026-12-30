@@ -70,7 +70,7 @@ function cover(inner: string, kind = 'card') { covered = true; const c = $('#cov
 function title() {
   playing = false; $('#ui').hidden = true;
   const all = saves.slots(), good = all.find((s) => 'town' in s.read), bad = (why: string) => all.some((s) => 'why' in s.read && s.read.why === why);
-  cover(`<h1>Portovela</h1><p>You shape the town. Its families decide the rest.</p><div class="buttons">${good ? `<button data-do="load:${good.id}">Continue (${ago(good.at)})</button>` : ''}<button data-do="new">New town</button>${all.length > (good ? 1 : 0) ? '<button data-do="saves">Saved towns</button>' : ''}</div>${bad('newer') ? '<p class="down">A town here was saved by a newer build. Refresh the page to open it.</p>' : ''}${bad('damaged') ? '<p class="down">A saved town is damaged and can’t be opened. It’s kept, and nothing else is affected.</p>' : ''}<p class="muted"><small>An early build, in plain shapes. Towns are kept in this browser.</small></p>`, 'plate');
+  cover(`<h1>Portovela</h1><p>You shape the town. Its families decide the rest.</p><div class="buttons">${good ? `<button data-do="load:${good.id}">Continue (${ago(good.at)})</button>` : ''}<button data-do="new">New town</button>${all.length > (good ? 1 : 0) ? '<button data-do="saves">Saved towns</button>' : ''}</div>${bad('newer') ? '<p class="down">A town here was saved by a newer build. Refresh the page to open it.</p>' : ''}${bad('damaged') ? '<p class="down">A saved town is damaged and can’t be opened. It’s kept, and nothing else is affected.</p>' : ''}${matchMedia('(any-pointer: fine)').matches ? '' : '<p class="down">This one needs a computer with a mouse.</p>'}<p class="muted"><small>An early build, in plain shapes. Towns are kept in this browser.</small></p>`, 'plate');
 }
 function savesList() {
   cover(`<h2>Saved towns</h2><ul class="lines">${saves.slots().map((s) => `<li><small>${s.id === 'hand' ? 'By hand' : s.id === 'before' ? 'Last town' : s.id.startsWith('kept') ? 'Kept' : 'Automatic'}</small><span>${'town' in s.read ? `Season ${Math.floor(s.read.town.t / seasonSteps()) + 1}, ${s.read.town.people.length} people, ${ago(s.at)} <button data-do="load:${s.id}">Open</button>` : s.read.why === 'newer' ? 'Made by a newer build. Refresh the page to open it.' : 'This one is damaged and can’t be opened.'}</span></li>`).join('') || '<li>None yet.</li>'}</ul><div class="buttons"><button data-do="${playing ? 'menu' : 'title'}">Back</button></div>`);
@@ -108,6 +108,10 @@ document.addEventListener('click', (e) => {
   else if (what === 'save') { const ok = saves.saveByHand(town); covered = false; $('#cover').hidden = true; flash(ok ? 'Saved' : 'This browser won’t let the game save'); if (ok) $('#tip').classList.remove('bad'); }
   else if (what === 'saves') savesList();
   else if (what === 'title') { autosave(); title(); }
+  else if (what === 'new' && a !== 'sure' && (playing || saves.slots().some((s) => 'town' in s.read))) {
+    const old = saves.slots().find((s) => s.id === 'before' && 'town' in s.read), n = old && 'town' in old.read ? Math.floor(old.read.town.t / seasonSteps()) + 1 : 0;
+    cover(`<h2>Start a new town?</h2><p>${playing ? 'This town' : 'Your latest town'} is kept under Saved towns, as “Last town”.${n ? ` It takes the place of the one there now, from season ${n}.` : ''} Automatic saves will slowly make room for the new one.</p><div class="buttons" style="margin-top:12px"><button data-do="${playing ? 'menu' : 'title'}">Go back</button><button data-do="new:sure">Start a new town</button></div>`);
+  }
   else if (what === 'new') { if (playing) saves.keepBefore(town); else { const s = saves.slots().find((o) => 'town' in o.read); if (s && 'town' in s.read) saves.keepBefore(s.read.town); } start(newTown(Math.floor(Math.random() * 2 ** 31)), true); }
   else if (what === 'load') { const s = saves.slots().find((o) => o.id === a); if (s && 'town' in s.read) { if (playing) autosave(); start(s.read.town, false); } }
 });
@@ -196,6 +200,7 @@ function preview() {
 const pins = new Map<number, HTMLButtonElement>();
 function pin() {
   const live = new Set<number>();
+  $('#pins').classList.toggle('tool', !!tool); // a promise's marker mustn't block the ground under it
   if (playing) for (const a of town.asks) {
     live.add(a.id);
     let el = pins.get(a.id);
