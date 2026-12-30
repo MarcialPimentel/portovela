@@ -5,7 +5,7 @@ _2026-12-29. A review of the plan: there's no game code yet and nothing was run.
 ## The short version
 
 - **Can web tech do it? Very likely, but it isn't proven.** Drawing 1,000 people is a solved problem. The doubts are the town's thinking, streets changing while 1,000 people walk on them, and slower computers.
-- **Test the crowd first.** Section 2 has the exact test, with pass and fail numbers. It waits until the PC is quiet. If it fails twice, we talk about Godot again before any game is built.
+- **Test the crowd first.** Section 2 has the exact test, with pass and fail numbers. It waits until the PC is quiet. _Changed 2026-12-30: it no longer comes before the first playable or holds back going live. Its result is for Marz, about the full-size game._
 - **All five districts always run for real.** Off-screen streets aren't drawn, but life there carries on by the same rules. So the diary never has to make things up.
 - **Steam:** pack it with Electron, copying Papercut's setup. That setup covers achievements, cloud saves and the Steam overlay, but has never been installed from Steam or, on record, run on a Steam Deck.
 - **Saves:** one file per city, saved every season, on leaving, or whenever the player likes. A big city with four generations comes to about 1.5 MB.
@@ -62,7 +62,7 @@ No evidence says web tech can't do this, so Marz's choice stands. It's a yes on 
 
 ## 2. The crowd test
 
-**Not run.** Wait until `GameDev\_rules\is-gaming.ps1` says `FREE` and no other heavy session is working. It comes before all other code: if web tech fails here, anything already written would be thrown away.
+**Not run.** Wait until `GameDev\_rules\is-gaming.ps1` says `FREE` and no other heavy session is working. It was planned to come before all other code. Since 2026-12-30 the first playable, a village, is built alongside it, and the result informs the full-size game.
 
 **What to build:** a small separate page plus a no-screen runner, in `tools/crowd/`. Plain shapes, but with the real triangle counts above. It's a test, not the start of the game, though the crowd drawing and way-finding move into the game if they pass.
 
@@ -87,7 +87,7 @@ No evidence says web tech can't do this, so Marz's choice stands. It's a yes on 
 Test 1's average is stricter than the budget because the test's rules are simpler than the real game's. Also record 2,000 people, with no pass mark.
 
 **Reading the result**
-- **All pass:** web tech is settled. Start the first build.
+- **All pass:** web tech is settled for the full-size game.
 - **In between:** fix in this order and run again: simpler far bodies, fewer updates for distant people, fewer maps rebuilt per step, then the second thread.
 - **Any fail after one round of fixes:** stop. Take the numbers to Marz with two choices: Godot, or a smaller crowd on screen. Don't quietly shrink the city.
 
@@ -210,7 +210,7 @@ Guildie uses three.js 0.160 and Handyland 0.186. The models carry over; copied c
 
 Plain shapes throughout. Each step ends with something that runs.
 
-1. **Crowd test** (section 2). Stop here if it fails.
+1. **Crowd test** (section 2), alongside the steps below. It holds none of them back.
 2. **Project setup:** folders, type checks, tests on every PR, the no-drawing check on `src/sim/`.
 3. **The town's state, the step, saved chance, saving and loading,** with the save test. The no-screen runner starts here.
 4. **Land, streets and finding the way,** then a plain view with camera, drawing and picking.

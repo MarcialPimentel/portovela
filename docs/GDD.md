@@ -123,14 +123,14 @@ About an hour, in plain shapes: the village, from the first tent to the church.
 - **Production type:** systems.
 - **Top design risk:** players don't care which family is which, or asks feel like pop-ups to click away. Test: the first playable.
 - **Second design risk:** a big city gets boring once it runs well. Test: the second district, before the other three are built.
-- **Top technical risk:** 1,000 or more people walking around one growing city in web tech. Test: a crowd test before anything is built on it.
+- **Top technical risk:** 1,000 or more people walking around one growing city in web tech. Test: a crowd test, run alongside the first playable.
 
 ## Open questions
 
 | Question | Who answers it | Needed by |
 |---|---|---|
 | Do players care which family is which? | Marz, playing the first playable | Before anything else is built |
-| Can web tech run 1,000 or more people on one growing map, and how is it packaged for Steam? | Tech review | Before the first build |
+| Can web tech run 1,000 or more people on one growing map, and how is it packaged for Steam? | Tech review, then the crowd test | Before building past the village |
 | Everything marked (draft) in this file | Marz, by playing it | First playable |
 | Final name, price and release date | Marz | Steam page |
 
@@ -151,6 +151,7 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | The build starts at once, and the 1,000-person crowd test holds nothing back, including going live. It runs when the PC is quiet, and Marz gets the result as information for the full-size game | Marz for starting now; Studio Head (proxy) for going live without it | Marz: "proceed, start work, also what is it that we are testing? why are we running testing if modern computers can run the number of crowds" and "keep working until it's live". The first playable is a village, and Handyland and Oh Dish went live without such a test |
 | 2026-12-30 | The first playable goes online at portovela.marz.gg as a normal public page, as soon as it's ready: reviewed by the Studio Head and through a hidden playthrough. Search engines may list it. Still pre-production; nothing on Steam | Marz | "Yes, put it up", then "not unlisted just put it up and make it live whenever it's ready and ill play it first thing in thwomonring" |
 | 2026-12-30 | When a family's last grown-up dies with no child, a relative arrives by boat and the family name lives on | Marz (treating people who leave one by one from hunger the same way is Claude's draft) | Picked "A relative arrives" (recommended) over the family being gone for good. The game is about knowing these families |
 | 2026-12-30 | Build the first playable, with the Studio Head reviewing. The crowd test still comes before any game code. This is a go for the pre-production playable, not a move to production | Marz (the last two sentences are Claude's reading) | "proceed with the studio head and keep working until there's a palyable verison onut" |

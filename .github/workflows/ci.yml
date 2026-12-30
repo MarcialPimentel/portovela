@@ -1,0 +1,86 @@
+# On every pull request and merge to main:
+#   test     types, the town's rules and the build
+#   website  makes the browser build and rehearses the whole website on GitHub's own computer
+#   publish  puts that build on https://portovela.marz.gg. Only for main, only after the other two
+#            pass, and only while the repo variable SITE_LIVE is "yes" (docs/deploy.md).
+# To go back to an older build: open its run on main, then Re-run all jobs.
+name: Tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: 1 # only the crowd test uses it, on Marz's PC
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test
+      - run: npm run build
+
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: echo "Build $GITHUB_RUN_NUMBER ${GITHUB_SHA::7}" > dist/build.txt
+      - name: Rehearse the website (nothing leaves this computer)
+        run: bash tools/site/rehearse.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: dist
+          retention-days: 14
+
+  publish:
+    needs: [test, website]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.SITE_LIVE == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: dist
+      - name: Put the build on the server
+        env:
+          HOST: ${{ secrets.DROPLET_HOST }}
+          KEY: ${{ secrets.DROPLET_SSH_KEY }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$KEY" ]; then echo "::error::The two DROPLET secrets are missing (docs/deploy.md, step 2)."; exit 1; fi
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/hub)
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2> /dev/null
+          tar -czf site.tar.gz -C dist .
+          ssh -i ~/.ssh/hub "deploy@$HOST" 'mkdir -p ~/portovela'
+          scp -q -i ~/.ssh/hub site.tar.gz tools/site/publish.sh "deploy@$HOST:portovela/"
+          ssh -i ~/.ssh/hub "deploy@$HOST" "bash ~/portovela/publish.sh '$(cat dist/build.txt)'" < /dev/null
+      - name: Check the live site
+        run: bash tools/site/check.sh https://portovela.marz.gg
