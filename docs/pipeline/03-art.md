@@ -72,7 +72,7 @@ Everywhere: white and cream walls, orange roofs, cobalt ink lines, painted sea.
 ### What comes first
 
 0. **Fix Guildie's four houses:** they are blank at the back and mostly at the sides, and this camera turns. Also split out windows and shutters so they can light up, close and take a family's colour. The mock-up hides this by turning every house to face you.
-1. **The village** (step 2 of the full game plan, after the plain-shapes test passes): homes as they grow, the six workplaces, water, four shop fronts, boats, people of each age, church building stages. **Stop here and judge it against the $20 question.**
+1. **The village** (step 2 of the full game plan, after the plain-shapes test passes): homes as they grow, the six workplaces, water, four shop fronts, boats, people of each age, church building stages. **Stop here for Marz to judge the look.**
 2. **One middle district**, whichever is built first, then the others, then the great city.
 
 Nothing here is needed for the first playable, which stays in plain shapes. Two things are worth borrowing for it even so, because they are what it tests (draft): the plates and family colours, and the wave with its yellow pin.
@@ -145,7 +145,7 @@ Marz picked **Blender plus Meshy for a few stars**.
 
 ## Still open
 
-- **Is it worth $20?** Not proven. Rough stand-ins can't answer it; the finished village has to (step 2 of the full game plan).
+- **The finished look:** the mock-up uses rough stand-ins, so Marz judges it for real on the finished village (step 2 of the full game plan).
 - **Signs and names** for the other 14 or so families: a design job.
 - **Not checked:** a real Steam Deck (the menus fit at its 1280 x 800, but it has no mouse, and letters must be at least 9 pixels tall), a weak laptop, and real colour-blind players.
 
