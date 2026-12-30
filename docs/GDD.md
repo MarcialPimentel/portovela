@@ -164,6 +164,8 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | Look and sound wait until after version 2 of the village. Until then plain stand-ins, and only for what you must see to play | Marz | "we can deprioiritze looks and sounds since those can always be added later" |
+| 2026-12-30 | Blocks of homes have pale clay roofs, and the major families' homes keep the orange ones. A block in an estate wears the family's plate and shutters, closed while that family is against you. A family's page lights up its estate, and any ground promised to it | Claude's draft, for Marz to change | You can tell whose streets they are at a glance |
 | 2026-12-30 | Four major families in the village: Rosa, Marino, Ferro and Conti. Galli and Serra are the two spares: if one of the four leaves, a spare takes up its want and its strength | Claude's draft, for Marz to change | The brief for version 2, and the village can't lose a strength for good |
 | 2026-12-30 | A family's boat waits until you choose its plot, for as long as you like. Its page says what it wants and what it's good for first. You can move a family later for 30 wood | Claude's draft, for Marz to change | Nothing pops up or stops the game, and a poor first choice can always be put right |
 | 2026-12-30 | An estate reaches 10 tiles from a family's homes. Blocks in it stop improving while that family is against you | Claude's draft, for Marz to change | One simple rule, and look and sound can ask the same question |

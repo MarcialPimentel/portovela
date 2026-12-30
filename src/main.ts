@@ -8,6 +8,7 @@ import { count, line, REFUSED } from './data/words.ts';
 import * as saves from './saves.ts';
 import { askGround } from './sim/asks.ts';
 import { blocks, trouble } from './sim/blocks.ts';
+import { estateOf, favourOf } from './sim/estates.ts';
 import { around, blocked, ground, plotLacks, upsets } from './sim/land.ts';
 import { locked } from './sim/levels.ts';
 import { goodPlot, landing } from './sim/lives.ts';
@@ -206,6 +207,7 @@ addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', 
 function lit() {
   const a = open?.k === 'ask' ? town.asks.find((o) => o.id === (open as { id: number }).id) : undefined, ground = a ? askGround(town, a) : [];
   if (ground.length) return [{ tiles: ground, colour: PAINT.lemon }];
+  if (open?.k === 'family') { const id = open.id; return [{ tiles: town.buildings.filter((o) => (o.kind === 'block' || o.kind === 'farm') && estateOf(town, o) === id).flatMap((o) => around(o.kind, o.tile, 1)), colour: FAMILIES[id].colour }, { tiles: favourOf(town, id)?.tiles ?? [], colour: PAINT.lemon }]; } // its estate, and ground you promised it
   const b = building(town, open?.k === 'building' ? open.id : tool === 'path' ? fixing : 0);
   return b ? [{ tiles: cutOff(town, b).flatMap((h) => around(h.kind, h.tile, 1)), colour: PAINT.lemon }] : [];
 }
