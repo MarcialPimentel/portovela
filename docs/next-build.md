@@ -63,6 +63,8 @@ No fixed caps on people, children or stock, and nobody stops work because the to
 
 If food runs short, townsfolk stop arriving, then some leave. The town never collapses, and the cause shows on their street.
 
+**Town levels.** Marz: "a lot of games will have a progression in the town, so like a new age or a new level of town based on a city hall, etc. not saying we need that but giving an example". The sizes below do that job, and the landmark is our city hall: finishing the church ends the village and opens the next district. So there's no separate city hall to upgrade.
+
 | Town size (to tune) | Opens |
 |---|---|
 | 30 people | The first shops |
