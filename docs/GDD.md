@@ -124,7 +124,6 @@ About an hour, in plain shapes: the village, from the first tent to the church.
 | Question | Who answers it | Needed by |
 |---|---|---|
 | Do players care which family is which? | Marz, playing the first playable | Before anything else is built |
-| Is it worth $20? | Marz, after the first playable and the look | Before the village is finished |
 | Can web tech run 1,000 or more people on one growing map, and how is it packaged for Steam? | Tech review | Before the first build |
 | Everything marked (draft) in this file | Marz, by playing it | First playable |
 | What happens when a family's last grown-up dies or leaves with no child to follow? | Marz | First playable |
@@ -141,12 +140,13 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 - If multiplayer, one player alone has something worth doing: doesn't apply, it's solo.
 - [x] An agent could start building without guessing: the main game state, what gets saved, and the controls are written down.
 - [x] The full game is written down.
-- [ ] It's worth $20 beside the games in the full game plan. Can't be known yet: the first playable and the art have to prove it.
+- Worth $20 beside the games in the full game plan: background, not a pass mark (Marz, 2026-12-29).
 
 ## Decision Log
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | The $20 question counts for less. $20 stays the rough aim for the game's size, but it is not a pass mark at any step. Work is judged by the pillars and by Marz playing it | Marz (what it changes is Claude's reading) | "we can weigh the $20 request less" |
 | 2026-12-29 | Models are made in Blender by script, with Meshy tried for about five showpieces. Ask Marz before spending credits on each | Marz | Picked "Blender, plus Meshy for a few stars" over the recommended Blender alone |
 | 2026-12-29 | A short evening as each season ends, about 20 seconds (to tune): windows light up for families who are with you | Marz | Picked "A short evening each season" (recommended) over big moments only or a setting |
 | 2026-12-29 | The title is your living town inside a big painted plate, with its families' signs round the rim; you enter the town through it. Menus are painted tiles with brush lettering (Merienda, with Alegreya Sans for text) | Marz | "Yes, go with it" (recommended), after getting the playable mock-up |

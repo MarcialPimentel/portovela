@@ -85,7 +85,7 @@ Also expected on Steam: saves, difficulty settings, a photo mode, achievements (
 | Step | What | Stop or change course if |
 |---|---|---|
 | 1 | **Prove the hook, in plain shapes.** The village, about an hour, six families | Marz can't name two families and something each did, or asks feel like pop-ups to click away |
-| 2 | **The look**, on the village only, with Guildie's models | It doesn't look worth $20 beside Fabledom and Laysara |
+| 2 | **The look**, on the village only, with Guildie's models | Marz doesn't like how it looks, or can't tell the families apart in the streets |
 | 3 | **The village finished**, with saves and sound. This is the demo | Strangers don't finish it or wishlist it |
 | 4 | **One middle district** | Going back to rework the village feels like a chore |
 | 5 | **The other two middle districts**, openable in any order | They feel the same as each other |
@@ -108,4 +108,4 @@ The standard run plans a first playable and never asks what the finished game ne
 - **Design** starts from sections 2 to 4: agree the full game first, then cut the first playable out of it.
 - **Art** designs for five districts of one city and says what each needs beyond Guildie's kit.
 - **Tech** is judged against the full game's numbers, not the toy's.
-- **Wrap-up** checks the result against section 1: would someone pay the price?
+- **Wrap-up** checks the result against the pillars. Section 1's price is background, not a pass mark (Marz, 2026-12-29: "we can weigh the $20 request less").
