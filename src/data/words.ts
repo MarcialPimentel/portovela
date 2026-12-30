@@ -21,7 +21,7 @@ export const REASON: Record<string, string> = {
   hungry: 'They’ve gone hungry', dry: 'They have no water', water: 'They have water', crowded: 'Their home is too full', house: 'They have a fine house', shop: 'They have a shop of their own', feud: 'They’re in a feud',
   yes: 'You said yes', kept: 'You kept a promise', no: 'You said no', broken: 'You broke a promise', silent: 'You never answered', garden: 'A path went through their garden', pulled: 'You pulled down their shop', sided: 'You took their side', against: 'You took the other side', unhappy: 'They were unhappy for too long',
 };
-const ABOUT: Record<string, string> = { farm: 'the farm', shop: 'the shop', room: 'more ground', water: 'water', pave: 'paving their way to work', garden: 'their garden', wedding: 'the wedding', feud: 'the feud', work: 'work' };
+export const ABOUT: Record<string, string> = { farm: 'the farm', shop: 'the shop', room: 'more ground', water: 'water', pave: 'paving their way to work', garden: 'their garden', wedding: 'the wedding', feud: 'the feud', work: 'work' };
 export const FEUD: Record<string, string> = { goat: 'a goat in the wrong garden', smoke: 'smoke on washing day', wall: 'a wall', song: 'a rude song', boundary: 'where one garden ends' };
 export const reason = (why: string, ask?: string, other?: FamilyId) => (REASON[why] ?? why) + (why === 'feud' && other ? ` with ${the(other)}` : ask && ABOUT[ask] && why !== 'garden' ? `: ${ABOUT[ask]}` : '');
 const shop = (k?: string) => (k && k in PLACE ? PLACE[k as Kind][0].toLowerCase() : 'place of their own');
