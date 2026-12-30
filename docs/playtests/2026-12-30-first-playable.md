@@ -86,3 +86,7 @@ Asked which families they remember, whether they wanted to keep going after the 
 > also other games have the concept of neighborhoods or houses that get bilt to support the population, but that kinda clashes with our thoughts with families unless we go a "general population + major families" route
 
 Written up for Marz to read as a proposal, `docs/next-build.md`, in its own PR.
+
+## Marz on town levels
+
+> yea a lot of games will have a progression in the town, so like a new age or a new level of town based on a city hall, etc. not saying we need that but giving an example
