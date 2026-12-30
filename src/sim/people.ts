@@ -30,7 +30,7 @@ export function pickJob(w: Town, p: Person): number {
     if (d === Infinity) continue;
     let s = 0;
     if (spec.group === 'shop') s = b.fam === p.fam ? 3 : 0;
-    else if (spec.group === 'church') s = raising(w, b) && side(w, p.fam) === 'with' && others.filter((q) => q.fam === p.fam).length < 2 && w.goods.food > w.people.length ? 2 : 0;
+    else if (spec.group === 'church') s = raising(w, b) && afford(w, PIECE) && side(w, p.fam) === 'with' && others.filter((q) => q.fam === p.fam).length < 2 && w.goods.food > w.people.length ? 2 : 0;
     else if (spec.makes) {
       if (spec.uses && !afford(w, spec.uses)) continue;
       s = (need(w, spec.makes) * (spec.load! + (tradeOf(p, b) ? 1 : 0))) / (T.workTime + (2 * d) / DIRT / T.walk);
@@ -40,6 +40,8 @@ export function pickJob(w: Town, p: Person): number {
   }
   return best;
 }
+/** What one piece of the church takes. Without it builders go back to other work, or nobody would be left to make the tools */
+const PIECE = { stone: T.churchStone, wood: T.churchWood, tools: T.churchTools };
 /** The church goes up once enough families are with you */
 export const raising = (w: Town, b: Building) => b.kind === 'church' && !w.church && w.families.filter((f) => f.gone === undefined && f.side === 'with').length >= T.churchFamilies;
 
@@ -107,8 +109,7 @@ function finishWork(w: Town, p: Person) {
   const b = building(w, p.inside), spec = b && place(b.kind);
   if (!b || !spec) return;
   if (b.kind === 'church') {
-    const piece = { stone: T.churchStone, wood: T.churchWood, tools: T.churchTools };
-    if (raising(w, b) && afford(w, piece)) { spend(w, piece); b.work++; tell(w, { k: 'piece', b: b.id }); }
+    if (raising(w, b) && afford(w, PIECE)) { spend(w, PIECE); b.work++; tell(w, { k: 'piece', b: b.id }); }
   } else if (spec.makes) {
     if (spec.uses) { if (!afford(w, spec.uses)) return; spend(w, spec.uses); }
     p.carry = spec.makes; p.load = spec.load! + (tradeOf(p, b) ? 1 : 0);

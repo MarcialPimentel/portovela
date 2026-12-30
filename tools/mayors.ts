@@ -48,9 +48,9 @@ export function rule(w: Town, mayor: Mayor, act: Act = (c) => command(w, c).ok) 
   }
   const people = w.people.length, wanted: [Kind, number][] = [['farm', 1], ['lumber', 1], ['farm', people > 9 ? 2 : 1], ['quarry', people > 5 ? 1 : 0], ['farm', people > 20 ? 3 : 1], ['mine', people > 10 ? 1 : 0], ['smithy', people > 10 ? 1 : 0], ['lumber', people > 14 ? 2 : 1], ['church', people > 12 ? 1 : 0], ['farm', people > 32 ? 4 : 1], ['quarry', people > 22 ? 2 : 1]];
   const dry = homes(w).find((h) => h.level > 0 && !hasWater(w, h));
-  // join up whatever has no street to the first farm
-  const hub = w.buildings.find((b) => b.kind === 'farm') ?? home;
-  for (const b of w.buildings) if (b !== hub && !b.shut && far(w, b, hub) === Infinity) { const t = join(w, b, hub); if (t.length) { if (w.goods.wood >= t.length) act({ do: 'path', tiles: t }); break; } }
+  // join every home to every place it can't walk to. Two streets that touch the same building aren't joined: nobody walks through it
+  const hub = w.buildings.find((b) => b.kind === 'farm') ?? home, pairs = [...w.buildings.filter((b) => b !== hub && !b.shut).map((b) => [b, hub]), ...homes(w).flatMap((h) => w.buildings.filter((b) => b.kind !== 'home').map((b) => [h, b]))];
+  for (const [a, b] of pairs) if (far(w, a, b) === Infinity) { const t = join(w, a, b); if (t.length) { if (w.goods.wood >= t.length) act({ do: 'path', tiles: t }); break; } }
   for (const [k, n] of wanted) if (has(w, k) < n) { build(w, k, home, act); break; }
   if (dry && has(w, 'well') < homes(w).length / 3) build(w, 'well', dry, act);
 }

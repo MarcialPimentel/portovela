@@ -6,7 +6,7 @@ import { choices } from '../sim/asks.ts';
 import { side, standing, weight, type Reason } from '../sim/feelings.ts';
 import { hasWater } from '../sim/land.ts';
 import { raising, workers } from '../sim/people.ts';
-import { building, family, here, homes, isShop, members, residents, seasons, stage, type Note, type Town } from '../sim/state.ts';
+import { building, family, here, homes, isShop, members, residents, seasons, stage, type Building, type Note, type Town } from '../sim/state.ts';
 import { far } from '../sim/ways.ts';
 import { askWords, choiceWords, doing, line, nameOf, PLACE, reason, SIDE, The, WANT } from '../data/words.ts';
 import { icon, plate } from './signs.ts';
@@ -29,10 +29,10 @@ const season = (t: number) => Math.floor(t / seasonSteps()) + 1;
 const when = (n: { t: number }) => `Season ${season(n.t)}`;
 const lines = (list: Note[]) => `<ul class="lines">${list.map((n) => `<li><small>${when(n)}</small><span>${esc(line(n))}</span></li>`).join('')}</ul>`;
 
-export function top(w: Town, speed: number) {
+export function top(w: Town, speed: number, muted: boolean) {
   const part = Math.round(((w.t % seasonSteps()) / seasonSteps()) * 20) * 5, n = w.people.length;
   return `<div class="season">Season ${season(w.t)}<i style="--part:${part}%"></i></div>${(['food', 'wood', 'stone', 'metal', 'tools'] as Good[]).map((g) => `<div class="good${g === 'food' && w.goods.food < n ? ' low' : ''}" title="${g[0].toUpperCase() + g.slice(1)}">${icon(g, 28)}<span>${Math.floor(w.goods[g])}</span></div>`).join('')}<div class="good" title="People">${icon('people', 28)}<span>${n}</span></div>
-  <div class="speed">${[['Pause (Space)', '❚❚'], ['Normal speed (1)', '▶'], ['Faster (2)', '▶▶'], ['Fastest (3)', '▶▶▶']].map(([t, s], i) => `<button data-do="speed:${i}" aria-pressed="${speed === i}" title="${t}" aria-label="${t}">${s}</button>`).join('')}</div><button data-do="diary" title="Diary (J)" aria-label="Diary">${icon('diary', 24)}</button><button data-do="menu" title="Menu" aria-label="Menu">${icon('menu', 24)}</button>`;
+  <div class="speed">${[['Pause (Space)', '❚❚'], ['Normal speed (1)', '▶'], ['Faster (2)', '▶▶'], ['Fastest (3)', '▶▶▶']].map(([t, s], i) => `<button data-do="speed:${i}" aria-pressed="${speed === i}" title="${t}" aria-label="${t}">${s}</button>`).join('')}</div><button data-do="mute" aria-pressed="${muted}" title="${muted ? 'Sound on' : 'Mute'} (M)" aria-label="Mute">${muted ? '<s>♪</s>' : '♪'}</button><button data-do="diary" title="Diary (J)" aria-label="Diary">${icon('diary', 24)}</button><button data-do="menu" title="Menu" aria-label="Menu">${icon('menu', 24)}</button>`;
 }
 export function tools(w: Town, tool: string) {
   const b = (id: string, name: string, cost: string, tip: string) => `<button data-do="tool:${id}" aria-pressed="${tool === id}" title="${esc(tip)}">${icon(id, 34)}${name}<small>${cost}</small></button>`;
@@ -63,10 +63,27 @@ export function goal(w: Town, open: Open): [string, string] | null {
   if (!has('smithy')) return ['Build a smithy.', 'It turns metal and wood into tools, and the church needs some.'];
   const church = has('church');
   if (!church) return ['Choose ground for the church.', 'It goes up once four families are with you.'];
-  if (!w.church) { const n = here(w).filter((f) => f.side === 'with').length; return raising(w, church) ? [`The church is going up: ${Math.floor((church.work / T.churchWork) * 100)}%`, 'Builders need stone, wood, a few tools, and a path to the church.'] : [`Families with you: ${n} of ${T.churchFamilies}`, 'Click a plate to see what would bring a family round.']; }
+  if (!w.church) { const n = here(w).filter((f) => f.side === 'with').length; return raising(w, church) ? [`The church is going up: ${Math.floor((church.work / T.churchWork) * 100)}%`, stalled(w, church) || 'Click the church to see how it’s going.'] : [`Families with you: ${n} of ${T.churchFamilies}`, 'Click a plate to see what would bring a family round.']; }
   return null;
 }
+/** Homes that can't walk to a building */
+export const cutOff = (w: Town, b: Building) => (b.kind === 'home' ? [] : homes(w).filter((h) => far(w, h, b) === Infinity));
+/** Why nobody is building the church, or '' when all is well */
+export function stalled(w: Town, b: Building) {
+  const on = here(w).filter((f) => f.side === 'with').map((f) => f.id), cut = cutOff(w, b);
+  if (!raising(w, b)) return `It needs ${T.churchFamilies} families with you, and has ${on.length}.`;
+  if (homes(w).filter((h) => on.includes(h.fam!)).every((h) => cut.includes(h))) return 'None of the families with you have a street to here.';
+  const none = ([['stone', T.churchStone], ['wood', T.churchWood], ['tools', T.churchTools]] as [Good, number][]).filter(([g, n]) => w.goods[g] < n).map(([g]) => g);
+  if (none.length) {
+    const maker = w.buildings.filter((o) => place(o.kind).makes === none[0]).sort((p, q) => cutOff(w, p).length - cutOff(w, q).length)[0], n = maker ? cutOff(w, maker).length : 0;
+    return `It has stopped: no ${none.join(' or ')} left.${maker ? (n ? ` ${n} of ${homes(w).length} homes have no street to the ${PLACE[maker.kind][0].toLowerCase()}.` : '') : ` Nothing here makes ${none[0]}.`}`;
+  }
+  if (w.goods.food <= w.people.length) return `It has stopped: food is short. Builders come once there’s more than ${w.people.length} in store.`;
+  if (w.people.some((p) => p.job === b.id)) return '';
+  return cut.length ? `Nobody is free to build. ${cut.length} of ${homes(w).length} homes have no street to here.` : 'Nobody is free to build just now.';
+}
 const reasonLine = (r: Reason & { ask?: string }) => `<li class="${r.n > 0 ? 'up' : 'down'}">${r.n > 0 ? '▲' : '▼'} ${esc(reason(r.why, r.ask, r.other))}</li>`;
+const cutLine = (w: Town, b: Building) => { const n = cutOff(w, b).length, all = homes(w).length; return n ? `<p class="down">${n === all ? 'No home has' : `${n} of ${all} homes ${n === 1 ? 'has' : 'have'} no`} ${n === all ? 'a street to here' : 'street to here'}. They’re lit up: choose Path and join them. Nobody can walk through a building.</p>` : ''; };
 export function sidePanel(w: Town, open: Open): string {
   const x = '<button class="x" data-do="close" aria-label="Close">✕</button>';
   if (!open) return '';
@@ -104,10 +121,10 @@ export function sidePanel(w: Town, open: Open): string {
     const all = residents(w, b), next = b.level < 3 && !b.shut ? (b.garden.length < T.garden * (b.level + 1) ? `It can’t grow: it needs ${T.garden * (b.level + 1)} tiles of garden and has ${b.garden.length}.` : b.level === 1 && !hasWater(w, b) ? 'It can’t grow without water. Dig a well near this street.' : b.level === 0 && far(w, b, w.buildings.find((o) => o.kind === 'farm') ?? b) === Infinity ? 'It needs a path.' : 'It will grow when the town has goods to spare.') : '';
     body = b.shut ? '<p>The shutters are closed. You can pull it up.</p>' : `<p>${all.length} of ${HOLDS[b.level]} people. ${esc(next)}</p><ul>${all.map((p) => `<li><button data-do="person:${p.id}">${esc(p.name)}</button></li>`).join('')}</ul>`;
   } else if (b.kind === 'church') {
-    body = w.church ? '<p>Its bell rings at the end of every season.</p>' : `<p>${Math.floor((b.work / T.churchWork) * 100)}% built. ${raising(w, b) ? 'Builders are at work.' : `It needs ${T.churchFamilies} families with you.`}</p><ul>${here(w).map((f) => `<li>${plate(f.id, f.side, 30)} <button data-do="family:${f.id}">${FAMILIES[f.id].name}</button> ${SIDE[f.side]}</li>`).join('')}</ul>`;
+    body = w.church ? '<p>Its bell rings at the end of every season.</p>' : `<p>${Math.floor((b.work / T.churchWork) * 100)}% built. ${stalled(w, b) || 'Builders are at work.'}</p>${cutLine(w, b)}<ul>${here(w).map((f) => `<li>${plate(f.id, f.side, 30)} <button data-do="family:${f.id}">${FAMILIES[f.id].name}</button> ${SIDE[f.side]}</li>`).join('')}</ul>`;
   } else {
     const hands = w.people.filter((p) => p.job === b.id);
-    body = `<p>${esc(PLACE[b.kind][1])}</p>${spec.hands ? `<p>${workers(w, b)} of ${spec.hands} at work${b.made ? `, ${b.made} made so far` : ''}.</p>` : ''}${homes(w).every((h) => far(w, h, b) === Infinity) ? '<p class="down">No path joins it to a home.</p>' : spec.hands && !hands.length ? `<p class="muted">Nobody works here now. ${isShop(b.kind) ? 'Its family has no hands to spare.' : 'The town has enough, or no hands to spare.'}</p>` : ''}<ul>${hands.map((p) => `<li><button data-do="person:${p.id}">${esc(p.name)}</button></li>`).join('')}</ul>`;
+    body = `<p>${esc(PLACE[b.kind][1])}</p>${spec.hands ? `<p>${workers(w, b)} of ${spec.hands} at work${b.made ? `, ${b.made} made so far` : ''}.</p>` : ''}${cutLine(w, b)}${cutOff(w, b).length === homes(w).length ? '' : spec.hands && !hands.length ? `<p class="muted">Nobody works here now. ${isShop(b.kind) ? 'Its family has no hands to spare.' : 'The town has enough, or no hands to spare.'}</p>` : ''}<ul>${hands.map((p) => `<li><button data-do="person:${p.id}">${esc(p.name)}</button></li>`).join('')}</ul>`;
   }
   return `${x}<div class="head">${b.fam ? plate(b.fam, b.shut ? 'against' : side(w, b.fam), 62) : icon(b.kind, 54)}<div><h2>${esc(nameOf(b))}</h2>${b.fam && !b.shut ? `<button data-do="family:${b.fam}">${FAMILIES[b.fam].name} family</button>` : ''}</div></div>${body}${story.length ? `<h3>Its story</h3>${lines(story)}` : ''}`;
 }
