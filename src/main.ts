@@ -1,4 +1,5 @@
 import './ui/style.css';
+import { describe, did, logText, say, stock } from './log.ts';
 import { FAMILIES, type FamilyId } from './data/families.ts';
 import { place, type Kind } from './data/places.ts';
 import { seasonSteps, STEP } from './data/tuning.ts';
@@ -21,7 +22,8 @@ let town: Town = newTown(3), speed = 1, before = 1, tool = '', open: Open = null
 
 // --- commands and what the town tells us
 function send(c: Command) {
-  const r = command(town, c);
+  const what = describe(town, c), r = command(town, c);
+  did(town, what, r);
   if (!r.ok) flash(REFUSED[r.why] ?? 'That can’t be done');
   return r;
 }
@@ -36,7 +38,7 @@ function hear() {
     else if (n.k === 'season' || n.k === 'church') sound.play('season-ends');
     if (n.tile !== undefined && ['arrive', 'relative', 'wed-away'].includes(n.k)) scene.boat(n.tile, false);
     if (n.tile !== undefined && ['sail', 'family-gone'].includes(n.k)) scene.boat(n.tile, true);
-    if (n.k === 'season') autosave();
+    if (n.k === 'season') { say(town, `new season: ${stock(town)}`); autosave(); }
     if (n.k === 'church') { autosave(); finale(); }
   }
   for (const n of town.diary.slice(-6)) if (n.t > told && BIG.has(n.k)) toast(n);
@@ -59,10 +61,11 @@ function autosave() { if (playing && !noSave && !saves.saveAuto(town)) { noSave 
 addEventListener('pagehide', autosave); document.addEventListener('visibilitychange', () => { if (document.hidden) autosave(); });
 
 function start(w: Town, fresh: boolean) {
-  town = w; playing = true; covered = false; noSave = false; speed = 1; open = null; tool = ''; told = w.t; news(w);
+  town = w; playing = true; covered = false; noSave = false; speed = logged = 1; open = null; tool = ''; told = w.t; news(w);
   $('#cover').hidden = true; $('#ui').hidden = false; $('#news').innerHTML = '';
   scene.show(w);
   const h = homes(w)[0]; if (h) { const c = centre(h); Object.assign(scene.goal, { x: c.x, z: c.z + (fresh ? 2 : 0), dist: fresh ? 20 : 28, yaw: 0.35, pitch: 0.85 }); }
+  say(w, fresh ? 'new town' : 'opened this town');
   if (fresh) scene.boat(at(w.land.x + 27, w.land.z + 37), false);
 }
 const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : new Date(t).toLocaleDateString(); };
@@ -76,12 +79,20 @@ function savesList() {
   cover(`<h2>Saved towns</h2><ul class="lines">${saves.slots().map((s) => `<li><small>${s.id === 'hand' ? 'By hand' : s.id === 'before' ? 'Last town' : s.id.startsWith('kept') ? 'Kept' : 'Automatic'}</small><span>${'town' in s.read ? `Season ${Math.floor(s.read.town.t / seasonSteps()) + 1}, ${s.read.town.people.length} people, ${ago(s.at)} <button data-do="load:${s.id}">Open</button>` : s.read.why === 'newer' ? 'Made by a newer build. Refresh the page to open it.' : 'This one is damaged and can’t be opened.'}</span></li>`).join('') || '<li>None yet.</li>'}</ul><div class="buttons"><button data-do="${playing ? 'menu' : 'title'}">Back</button></div>`);
 }
 function menu() {
-  cover(`<h2>Paused</h2><div class="buttons" style="margin-top:12px"><button data-do="resume">Back to town</button><button data-do="save">Save now</button><button data-do="saves">Saved towns</button><button data-do="how">How to play</button><button data-do="new">New town</button><button data-do="title">Title</button></div><p><label>Sound <input type="range" id="volume" min="0" max="1" step="0.05" value="${sound.getVolume()}"></label></p>`);
+  cover(`<h2>Paused</h2><div class="buttons" style="margin-top:12px"><button data-do="resume">Back to town</button><button data-do="save">Save now</button><button data-do="saves">Saved towns</button><button data-do="how">How to play</button><button data-do="log">Copy my game log</button><button data-do="new">New town</button><button data-do="title">Title</button></div><p><label>Sound <input type="range" id="volume" min="0" max="1" step="0.05" value="${sound.getVolume()}"></label></p>`);
 }
 const HOW = `<h2>How to play</h2><ul class="lines"><li>Draw paths with Path: drag from a home to a farm. Drag along a path again to pave it.</li><li>Families build their own homes, find work, marry and grow old. Workplaces only work when a path joins them to homes.</li><li>When someone waves, click them. Yes, not yet or no: they act on your answer, and they remember it. “Not yet” is a promise.</li><li>Click any person, building or plate to see how they feel, and why.</li><li>Win over four families to raise the church.</li><li><b>Move</b> WASD, arrows, or drag the ground. <b>Turn</b> right drag. <b>Zoom</b> wheel. <b>Pause</b> Space. <b>Speed</b> 1, 2, 3. <b>Diary</b> J. <b>Mute</b> M. <b>Cancel</b> Escape or right click.</li></ul>`;
 function finale() {
   const f = town.families.filter((o) => o.gone === undefined), best = town.diary.filter((n) => ['arrive', 'wed-blessed', 'wed-eloped', 'wed-joined', 'heir', 'relative', 'feud-settled', 'feud-tavern', 'family-gone', 'broken', 'kept', 'elsewhere', 'home-3', 'new-want'].includes(n.k)), few = best.filter((_, i) => i % Math.max(1, Math.ceil(best.length / 12)) === 0);
-  cover(`<h2>The bell is ringing</h2><p>${f.filter((o) => o.side === 'with').map((o) => FAMILIES[o.id].name).join(', ')} raised the church together. This is how you all got here:</p><ul class="lines">${few.map((n) => `<li>${n.fam ? plate(n.fam, 'undecided', 28) : ''}<span>${esc(line(n))}</span></li>`).join('')}</ul><div class="buttons" style="margin-top:12px"><button data-do="resume">Keep the town going</button></div>`);
+  cover(`<h2>The bell is ringing</h2><p>${f.filter((o) => o.side === 'with').map((o) => FAMILIES[o.id].name).join(', ')} raised the church together. This is how you all got here:</p><ul class="lines">${few.map((n) => `<li>${n.fam ? plate(n.fam, 'undecided', 28) : ''}<span>${esc(line(n))}</span></li>`).join('')}</ul><div class="buttons" style="margin-top:12px"><button data-do="resume">Keep the town going</button><button data-do="log">Copy my game log</button></div>`);
+}
+
+let build = 'Local build';
+fetch('./build.txt').then((r) => r.text()).then((t) => { if (t.startsWith('Build ')) build = t.trim(); }).catch(() => { /* only the website has one */ });
+async function copyLog(b: HTMLElement) {
+  const text = logText(town, build);
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied. Paste it to Claude'; setTimeout(() => { b.textContent = 'Copy my game log'; }, 2500); }
+  catch { cover(`<h2>Your game log</h2><p>Copy the text below.</p><textarea id="log" readonly aria-label="Your game log">${esc(text)}</textarea><div class="buttons"><button data-do="menu">Back</button></div>`); const area = $<HTMLTextAreaElement>('#log'); area.focus(); area.select(); }
 }
 
 // --- buttons
@@ -104,6 +115,7 @@ document.addEventListener('click', (e) => {
   else if (what === 'answer') { const id = rest.join(':'); if (send({ do: 'answer', ask: Number(a), choice: id }).ok) { sound.play(id.startsWith('yes') ? 'answer-yes' : id === 'later' ? 'answer-not-yet' : 'answer-no'); open = null; } }
   else if (what === 'menu') menu();
   else if (what === 'how') cover(`${HOW}<div class="buttons" style="margin-top:12px"><button data-do="menu">Back</button></div>`);
+  else if (what === 'log') copyLog(b);
   else if (what === 'resume') { covered = false; $('#cover').hidden = true; }
   else if (what === 'save') { const ok = saves.saveByHand(town); covered = false; $('#cover').hidden = true; flash(ok ? 'Saved' : 'This browser won’t let the game save'); if (ok) $('#tip').classList.remove('bad'); }
   else if (what === 'saves') savesList();
@@ -165,7 +177,7 @@ canvas.addEventListener('pointerup', (e) => {
 canvas.addEventListener('pointercancel', () => { drag = null; });
 canvas.addEventListener('wheel', (e) => { e.preventDefault(); scene.goal.dist *= 1 + Math.max(-1, Math.min(1, e.deltaY / 100)) * 0.12; }, { passive: false });
 addEventListener('keydown', (e) => {
-  if (e.target instanceof HTMLInputElement || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target instanceof HTMLInputElement || (e.target instanceof HTMLTextAreaElement && e.key !== 'Escape') || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'Escape') { if (covered && playing) { covered = false; $('#cover').hidden = true; } else if (drag) drag = null; else if (tool || open) { tool = ''; open = null; } else if (playing) menu(); return; }
   if (covered) return;
   if (e.code === 'Space') { e.preventDefault(); if (speed) { before = speed; speed = 0; } else speed = before; }
@@ -217,7 +229,7 @@ function mark() {
   else if (open?.k === 'ask') { const a = town.asks.find((o) => o.id === (open as { id: number }).id); const p = a && !a.promised && town.people.find((o) => o.id === a.who), s = p && scene.crowd.seen(p); scene.select(s ? { x: s.x, z: s.z, r: 1 } : a && { x: tx(a.tile), z: tz(a.tile), r: 1.6 }); } else scene.select();
 }
 let fixing = 0; // the building whose cut-off homes stay lit while you draw them a path
-let last = 0, owed = 0, frames = 0;
+let last = 0, owed = 0, frames = 0, logged = 1;
 function frame(now: number) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, last ? (now - last) / 1000 : 0.016); last = now;
@@ -226,6 +238,8 @@ function frame(now: number) {
   while (owed >= STEP) { step(town); owed -= STEP; }
   hear();
   if (!covered) {
+    town.played = (town.played ?? 0) + dt;
+    if (speed !== logged) { say(town, speed ? `speed ${speed}` : 'paused'); logged = speed; }
     const s = Math.sin(scene.look.yaw), c = Math.cos(scene.look.yaw), k = scene.look.dist * dt * 0.8, on = (...l: string[]) => (l.some((o) => keys.has(o)) ? 1 : 0);
     const dx = on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'), dz = on('KeyS', 'ArrowDown') - on('KeyW', 'ArrowUp');
     scene.goal.x += (dx * c + dz * s) * k; scene.goal.z += (-dx * s + dz * c) * k; scene.goal.yaw += (on('KeyQ') - on('KeyE')) * dt * 1.5;
