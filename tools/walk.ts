@@ -61,6 +61,12 @@ try {
   if (missed > clicks * 0.05) fail('too many clicks did nothing');
   if (!(await p.locator('#cover h2').textContent())?.includes('bell')) fail('no ending'); await picture('church');
   await p.click('#cover [data-do=resume]');
+  // the Pave button turns a dirt tile into paving
+  const dirt = Number(Object.entries((await town(p)).streets).find(([, k]) => k === 1)?.[0]);
+  if (dirt) { await p.evaluate(() => { window.portovela.town.goods.stone += 5; }); await p.click('#tools [data-do="tool:pave"]'); const s = await see(dirt); await p.mouse.move(s.x, s.y); await picture('pave'); await p.mouse.down(); await p.mouse.up(); if ((await town(p)).streets[dirt] !== 2) fail('Pave did not pave'); }
+  await p.click('#tools [data-do="tool:quarry"]'); await p.mouse.move(700, 450); await p.waitForTimeout(150); await picture('quarry'); if (!/Another quarry|enough stone/.test(await p.textContent('#tip') ?? '')) fail('picking a quarry does not say what another would add'); await p.keyboard.press('Escape');
+  const q = (await town(p)).buildings.find((b) => b.kind === 'quarry');
+  if (q) { for (const t of [0, 1, 256, 257]) { const s = await see(q.tile + t); await p.mouse.click(s.x, s.y); await p.waitForTimeout(250); if (/Quarry/.test(await p.textContent('#side h2') ?? '')) break; } await picture('quarry-open'); if (!/Another quarry/.test(await p.textContent('#side') ?? '')) fail('the quarry does not say what another would add'); await p.keyboard.press('Escape'); }
   // how smooth is it at the village's real size, running at top speed?
   await p.evaluate(() => { const s = window.portovela.scene; Object.assign(s.goal, { x: 127, z: 126, dist: 48, yaw: 0.35, pitch: 0.9 }); }); await p.keyboard.press('3');
   const smooth = await p.evaluate(() => new Promise<{ fps: number; worst: number }>((done) => { const gaps: number[] = []; let last = 0; const f = (n: number) => { if (last) gaps.push(n - last); last = n; if (gaps.length < 480) requestAnimationFrame(f); else done({ fps: 1000 / (gaps.reduce((a, b) => a + b) / gaps.length), worst: Math.max(...gaps) }); }; requestAnimationFrame(f); }));

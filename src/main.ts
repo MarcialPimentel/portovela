@@ -2,14 +2,14 @@ import './ui/style.css';
 import { FAMILIES, type FamilyId } from './data/families.ts';
 import { place, type Kind } from './data/places.ts';
 import { seasonSteps, STEP } from './data/tuning.ts';
-import { askWords, line, PLACE, REFUSED } from './data/words.ts';
+import { askWords, line, REFUSED } from './data/words.ts';
 import * as saves from './saves.ts';
 import { around, blocked } from './sim/land.ts';
 import { at, building, cache, centre, footprint, homes, tx, tz, type Note, type Town } from './sim/state.ts';
 import { command, newTown, news, plan, step, type Command } from './sim/town.ts';
 import * as sound from './sound.ts';
 import { PAINT } from './theme.ts';
-import { cutOff, esc, families, goal, html, sidePanel, tools, top, type Open } from './ui/panels.ts';
+import { adds, cutOff, esc, families, goal, html, missing, sidePanel, tools, top, type Open } from './ui/panels.ts';
 import { plate } from './ui/signs.ts';
 import { Scene } from './view/scene.ts';
 
@@ -142,9 +142,9 @@ canvas.addEventListener('pointermove', (e) => {
   drag.far += Math.hypot(dx, dy);
   if (drag.b === 2) { scene.goal.yaw -= dx * 0.006; scene.goal.pitch += dy * 0.004; return; }
   if (drag.b === 1 || !tool) { if (drag.far < 5) return; const k = scene.look.dist / innerHeight / 1.25, s = Math.sin(scene.look.yaw), c = Math.cos(scene.look.yaw); scene.goal.x -= (dx * c + dy * s) * k; scene.goal.z -= (-dx * s + dy * c) * k; return; }
-  if (tool === 'path' || tool === 'pull') {
+  if (tool === 'path' || tool === 'pave' || tool === 'pull') {
     const t = scene.tileAt(e.clientX, e.clientY), end = drag.tiles.at(-1);
-    if (t >= 0 && end !== undefined && t !== end) { const back = drag.tiles.indexOf(t); if (back >= 0) drag.tiles.length = back + 1; else { drag.tiles.push(...between(end, t)); if (tool === 'path') sound.play('draw-path', 0.6, 4); } }
+    if (t >= 0 && end !== undefined && t !== end) { const back = drag.tiles.indexOf(t); if (back >= 0) drag.tiles.length = back + 1; else { drag.tiles.push(...between(end, t)); if (tool !== 'pull') sound.play('draw-path', 0.6, 4); } }
   }
 });
 canvas.addEventListener('pointerup', (e) => {
@@ -154,6 +154,7 @@ canvas.addEventListener('pointerup', (e) => {
   if (d.b !== 0) return;
   const t = scene.tileAt(e.clientX, e.clientY);
   if (tool === 'path') { if (d.tiles.length) send({ do: 'path', tiles: d.tiles }); }
+  else if (tool === 'pave') { const dirt = unpaved(d.tiles); if (dirt.length) send({ do: 'path', tiles: dirt }); else flash(REFUSED.pave); }
   else if (tool === 'pull') { if (d.tiles.length) send({ do: 'pull', tiles: d.tiles }); }
   else if (tool) { if (t >= 0 && send({ do: 'place', kind: tool as Kind, tile: spot(tool as Kind, t) }).ok) { sound.play('place-building'); tool = tool === 'well' ? tool : ''; } }
   else if (d.far < 6) {
@@ -181,20 +182,22 @@ function lit() {
   const b = building(town, open?.k === 'building' ? open.id : tool === 'path' ? fixing : 0);
   return b ? [{ tiles: cutOff(town, b).flatMap((h) => around('home', h.tile, 1)), colour: PAINT.lemon }] : [];
 }
+const unpaved = (tiles: number[]) => tiles.filter((t) => town.streets[t] === 1);
 function preview() {
   const t = scene.tileAt(mouse.x, mouse.y), over = document.elementFromPoint(mouse.x, mouse.y) === canvas;
   if (performance.now() < flashing) { scene.hint([]); return; }
   if (!tool || covered || t < 0 || (!over && !drag)) { scene.hint(lit()); tip(''); return; }
-  if (tool === 'path') {
-    const tiles = drag?.tiles ?? [t], p = plan(town, tiles), n = p.tiles.length, enough = Math.floor(town.goods[p.good]), c = cache(town), gardens = p.tiles.filter((o) => c.garden[o]);
+  if (tool === 'path' || tool === 'pave') {
+    const tiles = drag?.tiles ?? [t], p = plan(town, tool === 'pave' ? unpaved(tiles) : tiles), n = p.tiles.length, enough = Math.floor(town.goods[p.good]), c = cache(town), gardens = p.tiles.filter((o) => c.garden[o]);
     scene.hint([...lit(), { tiles: tiles.filter((o) => !p.tiles.includes(o) && !town.streets[o]), colour: PAINT.bad }, { tiles: p.tiles.slice(0, enough).filter((o) => !c.garden[o]), colour: p.good === 'wood' ? PAINT.dirt : PAINT.glaze }, { tiles: gardens, colour: PAINT.lemon }, { tiles: p.tiles.slice(enough), colour: PAINT.bad }]);
     const owner = gardens.length ? building(town, c.garden[gardens[0]])?.fam : undefined;
-    tip(owner ? `Through the ${FAMILIES[owner].name} garden! ${n} ${p.good}` : n ? `${p.good === 'stone' ? 'Pave: ' : ''}${n} ${p.good}${n > enough ? `, you have ${enough}` : ''}` : drag ? '' : 'Drag to draw', n > enough || !!owner);
+    tip(owner ? `Through the ${FAMILIES[owner].name} garden! ${n} ${p.good}` : n ? `${p.good === 'stone' ? 'Pave: ' : ''}${n} ${p.good}${n > enough ? `, you have ${enough}` : ''}` : tool === 'pave' ? REFUSED.pave : drag ? '' : 'Drag to draw', n > enough || !!owner);
   } else if (tool === 'pull') { scene.hint([{ tiles: (drag?.tiles ?? [t]).filter((o) => town.streets[o] || cache(town).room[o]), colour: PAINT.bad }]); tip('Pull up'); }
   else {
-    const kind = tool as Kind, o = spot(kind, t), why = blocked(town, kind, o), gardens = footprint(kind, o).filter((q) => cache(town).garden[q]);
-    scene.hint([{ tiles: footprint(kind, o), colour: why ? PAINT.bad : gardens.length ? PAINT.lemon : PAINT.good }]);
-    tip(why ? REFUSED[why] : gardens.length ? 'Over someone’s garden!' : PLACE[kind][0], !!why || gardens.length > 0);
+    const kind = tool as Kind, o = spot(kind, t), why = blocked(town, kind, o), gardens = footprint(kind, o).filter((q) => cache(town).garden[q]), lack = missing(town, place(kind).cost);
+    scene.hint([{ tiles: footprint(kind, o), colour: why || lack ? PAINT.bad : gardens.length ? PAINT.lemon : PAINT.good }]);
+    const another = adds(town, kind), known = town.buildings.some((b) => b.kind === kind); // the first one's own words already say where it must stand
+    tip([why ? REFUSED[why] : gardens.length ? 'Over someone’s garden!' : lack ? `Needs ${lack}` : '', known || !why ? another : ''].filter(Boolean).join('\n'), !!why || !!lack || gardens.length > 0);
   }
 }
 const pins = new Map<number, HTMLButtonElement>();

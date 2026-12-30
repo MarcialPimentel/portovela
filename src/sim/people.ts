@@ -13,6 +13,8 @@ const need = (w: Town, g: Good) => {
   const share = w.goods[g] / target[g](w.people.length);
   return Math.max(0, 1.5 - share) * (g === 'food' && w.goods.food < w.people.length * 1.5 ? 3 : 1);
 };
+/** How much is enough: past this, people stop making more */
+export const plenty = (w: Town, g: Good) => Math.ceil(target[g](w.people.length) * 1.5);
 export const workers = (w: Town, b: Building) => w.people.filter((p) => p.job === b.id).length;
 const tradeOf = (p: Person, b: Building) => { const t = FAMILIES[p.fam].trade; return t !== 'fish' && t.includes(b.kind); };
 

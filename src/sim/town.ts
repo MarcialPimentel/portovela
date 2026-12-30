@@ -28,7 +28,7 @@ export function step(w: Town) {
   if (w.t === secs(7)) raise(w, 'rosa', { kind: 'farm', tile: homes(w)[0].tile + 256 * 2, b: homes(w)[0].id, what: ['farm'], n: 0, weight: 1 }, 3);
   if (w.t % 10 === 0) { mind(w); think(w); deaths(w); hungerLeaves(w); newcomers(w); takeSides(w); churchWork(w); }
   if (w.t % 50 === 0) growHomes(w);
-  if (w.t % seasonSteps() === 0) { births(w); matches(w); quarrels(w); goodbyes(w); tell(w, { k: 'season' }); }
+  if (w.t % seasonSteps() === 0) { births(w); matches(w); quarrels(w); goodbyes(w); for (const b of w.buildings) { b.last = b.made - (b.from ?? 0); b.from = b.made; } tell(w, { k: 'season' }); }
 }
 function churchWork(w: Town) {
   const b = w.buildings.find((o) => o.kind === 'church');

@@ -49,7 +49,7 @@ Every feature serves at least one. When two clash, the lower number wins.
 
 Only what the first playable needs. Details marked (draft) are Claude's and can change.
 
-1. **Shape the town.** Drag to draw a dirt path, drag over it again to pave it, click to place a workplace or water, and pull anything up for free. Paths cost a little wood, paving costs stone, and gardens you are about to pave light up. Feel (draft): the path follows the cursor with a soft patter, a placed building lands with a thump and a puff of dust, and people start walking to it at once.
+1. **Shape the town.** Drag to draw a dirt path, drag over it again (or use Pave) to pave it, click to place a workplace or water, and pull anything up for free. Paths cost a little wood, paving costs stone, and gardens you are about to pave light up. Feel (draft): the path follows the cursor with a soft patter, a placed building lands with a thump and a puff of dust, and people start walking to it at once.
 2. **Answer an ask.** Someone waves at a real spot. Click them, see why they ask, and pick: yes (choosing what, for a shop), not yet, or no. The homes it would help light up while you choose. Feel (draft): they react straight away, walking off to start work or trudging home. "Not yet" leaves a marker at the spot until you keep the promise.
 3. **Look closer.** Click any person or building for its family, its mood with the reasons, and its history in the diary.
 
@@ -155,6 +155,7 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 | 2026-12-30 | A saved town that can't be opened is moved aside and kept, never written over | Claude's draft, for Marz to change | The player loses nothing, and saving still works |
 | 2026-12-30 | The first playable has eight family names. Galli (a sun) and Serra (a key) are spares beside the six in this document | Claude's draft, for Marz to change | Weddings and families leaving need a few to spare |
 | 2026-12-30 | The first family always asks for a farm first. It's a promise only: you choose the land | Claude's draft, for Marz to change | It teaches asking and answering in the first half minute, on something the town needs anyway |
+| 2026-12-30 | Worksites say what another one would add, a missing resource is always called by its name (never "goods"), and paving has its own button | Claude's draft, for Marz to change | First playtest, Marz: "it's not clear what adding a new worksite does as far as making more of a resource or not"; "Goods" was "vague and confused me with the quarry resource"; and they missed that roads can be paved |
 | 2026-12-30 | When a head of family dies, the heir may care about something else. When nobody in town is free to marry, a partner comes from down the coast | Claude's draft, for Marz to change | A town of 30 has too few matches, and without this it shrank to about six people in tests |
 | 2026-12-30 | The Marinos fish from the shore without a workplace of their own | Claude's draft, for Marz to change | The first playable has no harbour yet |
 | 2026-12-30 | Workers rest when the town has plenty of what they make | Claude's draft, for Marz to change | Without it, food piled up into the thousands |
