@@ -4,7 +4,7 @@ _As of 2026-12-29. Short on purpose (studio standard 5)._
 
 ## Milestone
 
-Idea stage; next: first design session. Pre-production: [pipeline status](pipeline/STATUS.md).
+Pre-production. The design is agreed (Marz, 2026-12-29: "let's go"); next: art direction and the tech review. Pipeline: [pipeline status](pipeline/STATUS.md).
 
 ## Steam checklist
 

@@ -1,6 +1,6 @@
 # Portovela — Game Design Document
 
-_Status: Idea. Started 2026-12-29. Working name. Source of truth for what the game is. The size of the finished game is in [full-game-plan.md](full-game-plan.md); how we got here is in [brainstorm.md](brainstorm.md)._
+_Status: Pre-production. Design agreed by Marz 2026-12-29. Started 2026-12-29. Working name. Source of truth for what the game is. The size of the finished game is in [full-game-plan.md](full-game-plan.md); how we got here is in [brainstorm.md](brainstorm.md)._
 
 > **Design the full game first, then cut the first playable out of it.** Marz: "the toy version should be thought of as a 5% or less version of what the final game wil be. the idea should be "what would we need to do to be a $x amount game on steam in this genre"".
 
@@ -116,24 +116,30 @@ About an hour, in plain shapes: the village, from the first tent to the church.
 
 | Question | Who answers it | Needed by |
 |---|---|---|
+| Do players care which family is which? | Marz, playing the first playable | Before anything else is built |
+| Is it worth $20? | Marz, after the first playable and the look | Before the village is finished |
+| Can web tech run 1,000 or more people on one growing map, and how is it packaged for Steam? | Tech review | Before the first build |
+| Everything marked (draft) in this file | Marz, by playing it | First playable |
 | Final name, price and release date | Marz | Steam page |
 
 ## Greenlight check
 
-Filled in at the end of the design session. Marz says go.
+Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the design, not to production.
 
-- [ ] The micro and macro loops are different, and a named hand-off connects them (or the exception is in the Decision Log).
-- [ ] Every mechanic in the first playable serves a pillar.
-- [ ] The first playable is small enough to test the top design risk first.
-- [ ] There's a clear reason to play again.
-- [ ] If multiplayer, one player alone has something worth doing.
-- [ ] An agent could start building without guessing: the main game state, what gets saved, and the controls are written down.
-- [ ] The full game is written down, and it's worth $20 beside the games in the full game plan.
+- [x] The micro and macro loops are different, and a named hand-off connects them (or the exception is in the Decision Log).
+- [x] Every mechanic in the first playable serves a pillar.
+- [x] The first playable is small enough to test the top design risk first.
+- [x] There's a clear reason to play again.
+- If multiplayer, one player alone has something worth doing: doesn't apply, it's solo.
+- [x] An agent could start building without guessing: the main game state, what gets saved, and the controls are written down.
+- [x] The full game is written down.
+- [ ] It's worth $20 beside the games in the full game plan. Can't be known yet: the first playable and the art have to prove it.
 
 ## Decision Log
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | The design is a go. The $20 question stays open. The Studio Head reviews this design PR and is in charge of merging it | Marz | "let's go. give it to the studio head who will review and then will be in charge of merging." |
 | 2026-12-29 | Other city builders, Urbek included, are background, not a target. No feature is added, dropped or changed just to differ from one; the pillars decide | Marz | "dont weight the consideration against urbek too much or we'll start making anti-patterns just to go against it" |
 | 2026-12-29 | The first playable starts with six kinds of ask (shop, room to grow, water, change a path, wedding or feud, work for a grown child) and four shops (bakery, tavern, carpenter, store) | Marz | "Yes, start with those" (recommended) |
 | 2026-12-29 | The first playable is the whole village: about an hour, six families, first tent to church, in plain shapes. Scope and pass marks are in "Scope for a first playable" | Marz | Picked "The whole village" (recommended) over a 20-minute slice. Caring about a family takes time, so a short slice couldn't tell a bad idea from too little time |
