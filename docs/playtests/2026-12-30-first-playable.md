@@ -35,3 +35,35 @@ Sent after one full playthrough, with a screenshot of the ending screen ("The be
 | The toy had other buildings, and upgrades to production | Design | Left out of the first playable on purpose; workplace upgrades are in the full game | Marz's call |
 | Not much progression, little city builder substance | Design | Workers stop at "enough", and after the church nothing asks for more | Marz's call |
 | An intro to the idea of families | Overall | | Kept as the measure for the next build |
+
+## Marz's answers after the playtest
+
+Asked which families they remember, whether they wanted to keep going after the church, and whether they ever got stuck:
+
+> that's another thing, im not sure theres a real differnce in the families exept that they show up around the time i needed to progress in a resource.
+>
+> I did want to go after the church but just to see how big it would get. seems like we are capepd at around 30 or so people and theyh wont keep growing.
+>
+> Maybe the concept of Major families and then there being others in the town that grow and behave like normal? where the families tent and then house and garden eventuall become districts as the game progresses? and the rest of the bots are just mindellsly growing and needing resources, but not necssarily impacting the map.
+
+## What the answers come to
+
+- **The first pass mark wasn't met.** The GDD asks that the player can name two families and something each did, and says that if they can't, "the family idea changes before anything else is built". Marz didn't feel a real difference between the families.
+- **Why they feel the same.** A family's trade adds one to each load its people carry from that kind of workplace, which nothing on screen says. Its want moves its mood by one step. When a head dies, the heir often wants something else. The order families arrive in is luck, so turning up when a resource was needed was chance.
+- **The town stops growing, then shrinks.** Six families at most, three children at most for each couple, and nobody else ever arrives. Three simulated towns, played on past the church:
+
+| Town | 40 min | 80 min | 120 min |
+|---|---|---|---|
+| 1 | 31 people | 28 | 18 |
+| 2 | 37 people | 24 | 32 |
+| 3 | 40 people | 27 | 16 |
+
+## The idea on the table: major families and townsfolk (Marz's idea; the details are Claude's draft, not decided)
+
+- **Major families** are few and clearly different. Each leads a trade and starts as one tent, then a house and garden, and its part of town grows into its own quarter. ("Quarter", because "district" already means the five big areas of the map.)
+- **Townsfolk** are everyone else. They have no crest and never ask for anything. They arrive while there's food, water and room, fill the quarters, work, and use up resources. Growth is limited by how well the town runs, not by a fixed number.
+- **What a family does has to be felt.** When it's with you its quarter does something no other can; when it's against you, that stops and townsfolk avoid its quarter.
+- **Reasons to say no** come from quarters wanting things that clash, such as a smithy beside a family that wants quiet.
+- **Control:** the player builds workplaces and shops, wherever they like. Families and townsfolk build their own homes.
+- **What it changes in the GDD:** pillar 4 (the family picks where), "about 12 big families, not hundreds of small ones" (the 12 stay, with ordinary people around them), and the village's six families.
+- **Still to settle in the design:** how many major families the village starts with, what each one's quarter does, and whether townsfolk choose their own quarter.
