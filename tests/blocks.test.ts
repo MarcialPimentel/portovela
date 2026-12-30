@@ -7,6 +7,7 @@ import { blocks, neighbourhood, trouble } from '../src/sim/blocks.ts';
 import { allTiles, blocked, findSpot } from '../src/sim/land.ts';
 import { pickJob } from '../src/sim/people.ts';
 import { building, holds, homes, residents, type Town } from '../src/sim/state.ts';
+import { holding } from '../src/sim/levels.ts';
 import { command, newTown, step } from '../src/sim/town.ts';
 import { join, play, rule } from '../tools/mayors.ts';
 
@@ -34,22 +35,22 @@ test('blocks side by side are one neighbourhood', () => {
   assert(command(w, { do: 'place', kind: 'block', tile: tile + 5 }).ok);
   assert.equal(neighbourhood(w, b).length, 2);
 });
-test('the player can build any shop, before any family asks', () => {
-  const w = newTown(2); w.goods.wood = w.goods.stone = 500;
+test('the player can build any shop once the town has the people, before any family asks', () => {
+  const w = newTown(2); w.goods.wood = w.goods.stone = 500; w.most = T.shopsAt;
   for (const kind of SHOPS) assert(command(w, { do: 'place', kind, tile: findSpot(w, kind, { by: homes(w)[0] }) }).ok, kind);
 });
 test('without water a block stays as it is, and says so', () => {
   const w = play(3, 'steady', 40).town; for (const g of ['wood', 'stone', 'tools', 'food'] as const) w.goods[g] = 5000;
   const dry = () => { for (const b of w.buildings.filter((o) => o.kind === 'well')) command(w, { do: 'pull', tiles: [b.tile] }); }; // a family you turn down digs its own
-  dry(); const before = blocks(w).map((b) => b.level); run(w, 4000, dry); w.goods.food = 5000;
+  dry(); const before = blocks(w).map((b) => b.level); run(w, 4000, () => { dry(); w.goods.food = 5000; });
   assert.deepEqual(blocks(w).map((b) => b.level), before); assert(blocks(w).some((b) => trouble(w, b) === 'water'));
 });
 for (const seed of [1, 2]) test(`short of food: nobody comes, some leave, the town lives on and grows again, town ${seed}`, () => {
   const w = play(seed, 'steady', 40).town, full = w.people.length;
-  let worst = full, came = 0, hungry = false;
-  play(seed, 'famine', 30, w, () => { worst = Math.min(worst, w.people.length); if (w.goods.food < 1) { hungry = true; } if (hungry && w.goods.food < w.people.length * T.settleFood && blocks(w).some((b) => trouble(w, b) === 'food')) came++; });
+  let worst = full, came = 0, hungry = false, why = '';
+  play(seed, 'famine', 30, w, () => { worst = Math.min(worst, w.people.length); if (w.goods.food < 1) { hungry = true; } if (hungry && w.lean && blocks(w).some((b) => trouble(w, b) === 'food')) { came++; why = holding(w); } });
   assert(came > 0, 'it shows on a street'); assert(worst > full * 0.4, `${full} fell to ${worst} in 30 minutes without farms`);
-  assert(w.diary.some((n) => n.k === 'short'), 'and the diary says why');
+  assert(['food', 'distance'].includes(why), 'and the top of the screen says why');
   for (let i = 0; i < 24000; i++) { step(w); if (i % 20 === 0) rule(w, 'steady'); }
   assert(w.people.length > worst, `${worst} and then ${w.people.length}`);
 });

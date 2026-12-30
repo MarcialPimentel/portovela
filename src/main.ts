@@ -2,9 +2,9 @@ import './ui/style.css';
 import { describe, did, logText, say, stock } from './log.ts';
 import { FAMILIES, type FamilyId } from './data/families.ts';
 import { place, type Kind } from './data/places.ts';
-import { seasonSteps, STEP } from './data/tuning.ts';
+import { seasonSteps, STEP, T } from './data/tuning.ts';
 import { askWords } from './data/family-words.ts';
-import { line, REFUSED } from './data/words.ts';
+import { count, line, REFUSED } from './data/words.ts';
 import * as saves from './saves.ts';
 import { blocks, trouble } from './sim/blocks.ts';
 import { around, blocked } from './sim/land.ts';
@@ -15,7 +15,7 @@ import * as sound from './sound.ts';
 import { PAINT } from './theme.ts';
 import { esc, html, missing } from './ui/bits.ts';
 import { families } from './ui/family-panels.ts';
-import { adds, cutOff, goal, sidePanel, tools, top, type Open } from './ui/panels.ts';
+import { adds, cutOff, goal, heldBack, sidePanel, tools, top, type Open } from './ui/panels.ts';
 import { icon, plate } from './ui/signs.ts';
 import { Scene } from './view/scene.ts';
 
@@ -32,7 +32,7 @@ function send(c: Command) {
   if (!r.ok) flash(REFUSED[r.why] ?? 'That can’t be done');
   return r;
 }
-const BIG = new Set(['arrive', 'home-3', 'own-home', 'wed-blessed', 'wed-eloped', 'wed-joined', 'wed-met', 'wed-away', 'birth', 'death', 'heir', 'new-want', 'relative', 'sail', 'warning', 'family-gone', 'broken', 'silent', 'kept', 'elsewhere', 'moved', 'grumble', 'feud', 'feud-tavern', 'feud-faded', 'garden-cut', 'side-with', 'side-against', 'side-undecided', 'church-start', 'short']);
+const BIG = new Set(['arrive', 'home-3', 'own-home', 'wed-blessed', 'wed-eloped', 'wed-joined', 'wed-met', 'wed-away', 'birth', 'death', 'heir', 'new-want', 'relative', 'sail', 'warning', 'family-gone', 'broken', 'silent', 'kept', 'elsewhere', 'moved', 'grumble', 'feud', 'feud-tavern', 'feud-faded', 'garden-cut', 'side-with', 'side-against', 'side-undecided', 'church-start', 'short', 'size']);
 let told = 0;
 function hear() {
   for (const n of news(town)) {
@@ -86,7 +86,7 @@ function savesList() {
 function menu() {
   cover(`<h2>Paused</h2><div class="buttons" style="margin-top:12px"><button data-do="resume">Back to town</button><button data-do="save">Save now</button><button data-do="saves">Saved towns</button><button data-do="how">How to play</button><button data-do="log">Copy my game log</button><button data-do="new">New town</button><button data-do="title">Title</button></div><p><label>Sound <input type="range" id="volume" min="0" max="1" step="0.05" value="${sound.getVolume()}"></label></p>`);
 }
-const HOW = `<h2>How to play</h2><ul class="lines"><li>Draw paths with Path: drag from a home to a farm. Drag along a path again to pave it.</li><li>Homes, shops and workplaces are yours to build. Each one needs a path that joins it to the rest.</li><li>Townsfolk come by boat to live in the homes you build, while there’s enough food. With a well nearby they improve them. A sign over a block shows what it lacks: food, water or a path.</li><li>A few major families also live here. They build their own homes, marry, grow old, and ask you for things.</li><li>When someone waves, click them. Yes, not yet or no: they act on your answer, and they remember it. “Not yet” is a promise.</li><li>Click any person, building or plate to see how they feel, and why.</li><li>Win over four families to raise the church.</li><li><b>Move</b> WASD, arrows, or drag the ground. <b>Turn</b> right drag. <b>Zoom</b> wheel. <b>Pause</b> Space. <b>Speed</b> 1, 2, 3. <b>Diary</b> J. <b>Mute</b> M. <b>Cancel</b> Escape or right click.</li></ul>`;
+const HOW = `<h2>How to play</h2><ul class="lines"><li>Draw paths with Path: drag from a home to a farm. Drag along a path again to pave it.</li><li>Homes, shops and workplaces are yours to build. Each one needs a path that joins it to the rest.</li><li>Townsfolk come by boat to live in the homes you build, while there’s enough food. With a well nearby they improve them. A sign over a block shows what it lacks: food, water or a path.</li><li>A few major families also live here. They build their own homes, marry, grow old, and ask you for things.</li><li>When someone waves, click them. Yes, not yet or no: they act on your answer, and they remember it. “Not yet” is a promise.</li><li>Click any person, building or plate to see how they feel, and why.</li><li>As the town grows it opens more: shops at ${T.shopsAt} people, worksite upgrades at ${T.upgradesAt}, the church at ${T.churchAt}. What’s open stays open.</li><li>When there’s plenty people eat better, and better homes use more food, wood and stone. When food runs low, nobody new comes until the store fills again. The line under your goal says what holds the town back.</li><li>Win over ${count(T.churchFamilies)} families to raise the church.</li><li><b>Move</b> WASD, arrows, or drag the ground. <b>Turn</b> right drag. <b>Zoom</b> wheel. <b>Pause</b> Space. <b>Speed</b> 1, 2, 3. <b>Diary</b> J. <b>Mute</b> M. <b>Cancel</b> Escape or right click.</li></ul>`;
 function finale() {
   const f = town.families.filter((o) => o.gone === undefined), best = town.diary.filter((n) => ['arrive', 'wed-blessed', 'wed-eloped', 'wed-joined', 'heir', 'relative', 'feud-settled', 'feud-tavern', 'family-gone', 'broken', 'kept', 'elsewhere', 'home-3', 'new-want'].includes(n.k)), few = best.filter((_, i) => i % Math.max(1, Math.ceil(best.length / 12)) === 0);
   cover(`<h2>The bell is ringing</h2><p>${f.filter((o) => o.side === 'with').map((o) => FAMILIES[o.id].name).join(', ')} raised the church together. This is how you all got here:</p><ul class="lines">${few.map((n) => `<li>${n.fam ? plate(n.fam, 'undecided', 28) : ''}<span>${esc(line(n))}</span></li>`).join('')}</ul><div class="buttons" style="margin-top:12px"><button data-do="resume">Keep the town going</button><button data-do="log">Copy my game log</button></div>`);
@@ -119,6 +119,7 @@ document.addEventListener('click', (e) => {
   else if (what === 'person') { open = { k: 'person', id: Number(a) }; const p = town.people.find((o) => o.id === Number(a)); if (p) scene.go(p.x, p.z); }
   else if (what === 'ask') openAsk(Number(a));
   else if (what === 'answer') { const id = rest.join(':'); if (send({ do: 'answer', ask: Number(a), choice: id }).ok) { sound.play(id.startsWith('yes') ? 'answer-yes' : id === 'later' ? 'answer-not-yet' : 'answer-no'); open = null; } }
+  else if (what === 'upgrade') { if (send({ do: 'upgrade', b: Number(a) }).ok) sound.play('place-building'); }
   else if (what === 'menu') menu();
   else if (what === 'how') cover(`${HOW}<div class="buttons" style="margin-top:12px"><button data-do="menu">Back</button></div>`);
   else if (what === 'log') copyLog(b);
@@ -270,7 +271,7 @@ function frame(now: number) {
   pin();
   if (playing && frames % 6 === 0) {
     html($('#top'), top(town, speed, !sound.getVolume())); html($('#tools'), tools(town, tool)); html($('#families'), families(town));
-    const g = goal(town, open); $('#goal').hidden = !g; if (g) html($('#goal'), `${esc(g[0])}<small>${esc(g[1])}</small>`);
+    const g = goal(town, open), slow = heldBack(town, g?.[0]); $('#goal').hidden = !g && !slow; html($('#goal'), `${g ? `${esc(g[0])}<small>${esc(g[1])}</small>` : ''}${slow ? `<small class="down">${esc(slow)}</small>` : ''}`);
     const s = sidePanel(town, open); if (!s) open = null; $('#side').hidden = !s; html($('#side'), s);
   }
   if (++frames === 2) document.documentElement.dataset.ready = 'yes'; // the website check waits for this

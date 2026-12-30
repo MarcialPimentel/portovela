@@ -13,6 +13,7 @@ export function say(w: Town, text: string) {
 /** What a command is, in words. Ask before it runs: afterwards the ask, or the building, is gone. */
 export function describe(w: Town, c: Command): string {
   if (c.do === 'place') return `build a ${PLACE[c.kind][0].toLowerCase()}`;
+  if (c.do === 'upgrade') return `upgrade a ${PLACE[building(w, c.b)?.kind ?? 'farm'][0].toLowerCase()}`;
   if (c.do === 'path') return plan(w, c.tiles).good === 'stone' ? 'pave a path' : 'draw a path';
   if (c.do === 'pull') { const kinds = [...new Set(c.tiles.map((t) => building(w, cache(w).room[t])).filter((b) => !!b))].map((b) => PLACE[b.kind][0].toLowerCase()); return `pull up ${kinds.join(', ') || 'a path'}`; }
   const a = w.asks.find((o) => o.id === c.ask);

@@ -1,10 +1,12 @@
 // Writing and reading a town. A town from an older build is upgraded a step at a time; one from a newer build is never touched.
+import { T } from '../data/tuning.ts';
 import { VERSION } from './town.ts';
 import type { Town } from './state.ts';
 export const write = (w: Town) => JSON.stringify(w);
 /** One entry per version: turns version n into n + 1 */
 export const UPGRADES: Record<number, (old: any) => any> = {
   1: (w) => ({ ...w, nextBoat: w.t }), // build 18, before townsfolk. Everything else in it still means the same
+  2: (w) => ({ ...w, most: Math.max(w.people.length, w.buildings.some((b: any) => b.kind === 'church') ? T.churchAt : 0), lean: false }), // before town sizes. A town with a church has everything open
 };
 /** `old`: it was written by an older version, and that writing must be kept as it is */
 export type Read = { town: Town; old?: true } | { why: 'newer' | 'damaged' };
