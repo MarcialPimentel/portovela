@@ -94,3 +94,9 @@ Written up for Marz to read as a proposal, `docs/next-build.md`, in its own PR.
 ## Marz on how homes get built
 
 > i dont know if we want to mark out neighborshoods vs selecting it as a city building option.
+
+## Marz on the plan
+
+> you proposed a lot of changes and made a PR24, but there was alrady a planned gameplan for the next steps of the game. I agree that changing direction to make sure this is fun before ocntinuing is necssary, but did you consider the plan first?
+
+It hadn't been compared with the plan. `docs/next-build.md` now has that comparison, line by line.
