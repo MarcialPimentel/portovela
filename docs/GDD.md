@@ -107,6 +107,7 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | The economy gets more intricate as the city grows. In the village only tools are made from other goods (metal and wood); each district adds a layer and the guild quarter is the most tangled. Draft links: finery from metal, leather and tools; leather from hides (farms), wood and tools; medicine from herbs (farms), wood and metal | Marz (the build-up); links are Claude's draft | Picked "Build up to it" (recommended) over intricate from the start. The first hour already teaches streets, families and asks |
 | 2026-12-29 | Eight goods in the whole game: food (feeds people and landmark builders), wood (homes, dirt paths), stone (paving, landmarks), metal (tools, water pipes), tools (workers do more, workplace upgrades), and from the guilds leather (boots so people walk faster, top upgrades), medicine (older people live longer, calm in crowded streets), finery (grandest homes, best price at the port) | Marz | "everything else is good" |
 | 2026-12-29 | Every good has at least two uses. Any good can be sold at the port. The player builds and upgrades workplaces, paid for with goods from another part of the city; families build and grow their own homes | Marz | "everything else is good" |
 | 2026-12-29 | No cap on how many goods go into making another. Claude's rule "nothing is made from more than two goods" is dropped | Marz | "i dont particularly agree with #1, i dont mind some intricacy". It must still not become a crafting game |
