@@ -193,7 +193,7 @@ Guildie uses three.js 0.160 and Handyland 0.186. The models carry over; copied c
 - **The game needs no server,** so it doesn't go on the hub. No server was touched for this review.
 - **Feedback button, at production only.** Studio standard 3 sends offline games' notes to one shared service on the hub. The hub's master copy has per-game inboxes but no shared one, so the first game that needs it builds it, as its own PR in the hub repo. It must accept notes from the desktop app, and the game must hold a note until there's a connection.
 - **Playtest link, optional.** The first playable is plain files, so it could sit on an unlisted page like Handyland's. That needs Marz's yes.
-- **Keep the repo private.** It is today. This one is for sale.
+- **The repo is public,** by Marz's choice on 2026-12-30: "Go ahead and make the github repo public, it's fine". This review had advised keeping it private because the game is for sale. Never put keys, passwords, the server's address or private details in it, including in PR text and logs.
 
 ## 7. Top risks
 

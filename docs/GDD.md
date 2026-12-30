@@ -156,6 +156,7 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | The GitHub repo is public. Anyone can now see the code, the models, the sounds and the plans, and copy them to look at. There's no licence, so that doesn't give anyone permission to reuse or sell them. Replaces the tech review's advice to keep it private because the game is for sale | Marz (the explanation is Claude's) | "Go ahead and make the github repo public, it's fine" |
 | 2026-12-30 | The game has a **Copy my game log** button, in the menu and on the ending: what the player did, beside what the town did | Marz | "Can we include a game log copy of player events, we did sometihng similar for my game Eruption Day". Notes: [first playtest](playtests/2026-12-30-first-playable.md) |
 | 2026-12-30 | Church builders go back to other work when stone, wood or tools run out | Claude's draft, for Marz to change | They used to wait at the church, so nobody made the tools and it stopped for good |
 | 2026-12-30 | A saved town that can't be opened is moved aside and kept, never written over | Claude's draft, for Marz to change | The player loses nothing, and saving still works |
