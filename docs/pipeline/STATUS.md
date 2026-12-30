@@ -1,12 +1,12 @@
 # Portovela — pipeline status
-_Lead and producer: Mayor Vela (Portovela lead), the city builder brainstorm session. Updated 2026-12-29._
+_Lead and producer: Mayor Vela (Portovela lead), the city builder brainstorm session. Updated 2026-12-30._
 
 | # | Stage | State | Session | Branch / PR | Output |
 |---|---|---|---|---|---|
 | 1 | Setup | done | producer | main | GDD draft, full game plan |
 | 2 | Design | done, merged | design | PRs 1 and 2 | [02-design.md](02-design.md) |
 | 3a | Art direction | done, merged | art | PR 7 | [03-art.md](03-art.md) |
-| 3b | Tech + hosting | done, merged; crowd test under way in the audio session, with the art's ink lines on; result will be in crowd-test.md. No game code before it passes | producer | PR 4 | [03-tech.md](03-tech.md) |
+| 3b | Tech + hosting | done, merged; full crowd test runs when the PC is quiet, with the art's ink lines on. It informs the full-size game and holds nothing back | producer | PR 4 | [03-tech.md](03-tech.md) |
 | 3c | Test bed plan | done, merged; target bands stay proposed until Marz has played and agreed them | producer | PR 3 | [test-bed.md](../test-bed.md) |
 | 4 | Audio direction | done, merged; Marz on the sounds: "Keep them all" | audio | PR 11 | [04-audio.md](04-audio.md) |
 
@@ -14,7 +14,7 @@ _Lead and producer: Mayor Vela (Portovela lead), the city builder brainstorm ses
 
 ## Next: the first playable
 
-The audio session runs the crowd test, then builds the first playable if it passes, with the Studio Head reviewing. Marz (2026-12-30): "proceed with the studio head and keep working until there's a palyable verison onut". Still pre-production.
+Being built now by the audio session, with the Studio Head reviewing. Marz (2026-12-30): "proceed with the studio head and keep working until there's a palyable verison onut". Still pre-production.
 
 **Website:** portovela.marz.gg, a normal public page, as soon as the first playable is reviewed and passes a hidden playthrough. Marz (2026-12-30): "not unlisted just put it up and make it live whenever it's ready and ill play it first thing in thwomonring". Set up the way Handyland is (its `docs/deploy.md`). Marz has added the address and the two repo secrets.
 
