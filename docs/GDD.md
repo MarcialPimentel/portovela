@@ -107,6 +107,8 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Families act when you turn them down: open elsewhere, marry into a family you helped, or leave for the next town. "Not yet" is a promise they hold you to. You see it coming and can win them back; one "no" never ruins a town. A reaction makes a new story or choice, never only a loss | Marz | Picked "They act on it" (recommended) over families just liking you less, which is a happiness bar players learn to ignore |
+| 2026-12-29 | An ask points at a real spot and shows why it came up. The family picks who, where and when; you pick what (for a shop, one of two kinds), or say not yet or no | Claude, shown to Marz, no objection | Answers Marz on shops opening by themselves: "a little like i wasnt in control" |
 | 2026-12-29 | About 12 big families in each town, not hundreds of small ones. Each starts in one tent and spreads as its children grow up, marry and open places of their own, so time must move fast enough to see that | Marz | Picked "About 12 big families" (recommended). A town of 1,000 people is about 250 households, too many names to care about |
 | 2026-12-29 | Project started: desktop on Steam, web tech like Guildie | Marz | Picked "Web tech, like Guildie" over the recommended Godot 4 |
 | 2026-12-29 | Aim for a $20 game, designed full size first | Marz | "Yes, aim for $20" |
