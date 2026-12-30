@@ -8,7 +8,7 @@ _Lead and producer: Mayor Vela (Portovela lead), the city builder brainstorm ses
 | 3a | Art direction | done, merged | art | PR 7 | [03-art.md](03-art.md) |
 | 3b | Tech + hosting | done, merged; crowd test not run, waits until the PC is quiet, and must run with the art's ink lines on. No game code before it passes | producer | PR 4 | [03-tech.md](03-tech.md) |
 | 3c | Test bed plan | done, merged; target bands stay proposed until Marz has played and agreed them | producer | PR 3 | [test-bed.md](../test-bed.md) |
-| 4 | Audio direction | in progress; a small set of real sounds for Marz to hear, then the plan | audio | own branch | 04-audio.md |
+| 4 | Audio direction | ready for Marz to listen; waiting on which sounds to keep or change | audio | PR 11 | 04-audio.md |
 
 **Extra for this game:** every stage works from the [full game plan](../full-game-plan.md), section 7. The wrap-up checks the result against the pillars; the price is background.
 
