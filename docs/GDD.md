@@ -107,6 +107,8 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | The player chooses the order of the middle three districts (cliff, trade port, guild quarter). The fishing village is always first and the great city always last. A district asks for more the later it opens | Marz | "I choose" (recommended) over a fixed order. Fits Marz's round 7 idea that the areas you go for are how you progress |
+| 2026-12-29 | The five districts, each with a landmark, one new problem and one thing it needs from the old city: village (church; the basics; nothing), cliff (bell tower; water uphill; water), port (customs house; ships; goods), guild quarter (guildhall; guilds that compete; workers), great city (palazzo; crowding and waste; a bit of everything) | Claude, shown to Marz, no objection | The full game plan's five towns, turned into districts |
 | 2026-12-29 | Each kind of shop has its own job and helps only the streets around it (a bakery: homes nearby eat less; a tavern: feuds nearby heal). The homes it would help light up while you choose | Marz | Picked "Streets around it" (recommended) over the whole city, where one best shop would win every time |
 | 2026-12-29 | About 12 kinds of shop, not 18 | Claude, shown to Marz, no objection | Twelve that feel different beat 18 with filler |
 | 2026-12-29 | Streets cost both land and goods. Land: a home needs open ground behind it to grow, so paving a garden keeps it small, and the family remembers. Gardens about to be paved light up while you draw | Marz | "let's do both" (land alone was recommended). In the toy, streets were free and the middle of town became one slab |
