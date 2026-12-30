@@ -107,6 +107,7 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | People grow old and die, quietly and only of old age. Hungry or unhappy people leave instead. Homes and shops pass to a child, who may want something else. Start at about four generations in a full game, a life being two to three hours of play (a guess, to tune) | Marz | Picked "Grow old and die" (recommended) over grown-ups staying for good. It keeps old streets changing and gives "the town remembers" weight |
 | 2026-12-29 | Each new city draws a different mix: about 20 families made by hand, 12 in any one city | Marz | Picked "A different mix" (recommended) over always the same 12. It is a reason to play again now that the campaign is one city |
 | 2026-12-29 | Each family has a trade and one thing it always cares about. Asks come from that plus what is happening on their street: about 10 kinds of ask instead of 60 written ones | Claude, shown to Marz, no objection | Sixty written requests run dry in a few hours |
 | 2026-12-29 | Raising a landmark needs both goods and most of your families (start at 8 of 12, to tune). Builders eat for as long as the work takes, which uses up spare stock. You can always see who is in, who is out and why, and a family that is out always has something they would come round for. This is the hand-off between the small loop and the big one | Marz | Picked "Families and goods" (recommended) over goods alone, which would let you ignore every family and still finish |
