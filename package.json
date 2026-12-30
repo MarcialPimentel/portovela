@@ -11,6 +11,7 @@
     "check": "tsc --noEmit && tsc --noEmit -p src/sim",
     "test": "node --experimental-strip-types --no-warnings --test \"tests/*.test.ts\"",
     "sim": "node --experimental-strip-types --no-warnings tools/sim.ts",
+    "walk": "node --experimental-strip-types --no-warnings tools/walk.ts",
     "build": "vite build",
     "preview": "vite preview"
   },

@@ -3,8 +3,8 @@ import { place, type Kind } from '../src/data/places.ts';
 import { seasonSteps } from '../src/data/tuning.ts';
 import { choices } from '../src/sim/asks.ts';
 import { around, beside, blocked, findSite, findSpot, ground, hasWater } from '../src/sim/land.ts';
-import { afford, building, cache, homes, W, type Building, type Town } from '../src/sim/state.ts';
-import { command, newTown, step } from '../src/sim/town.ts';
+import { afford, cache, homes, W, type Building, type Town } from '../src/sim/state.ts';
+import { command, newTown, step, type Command } from '../src/sim/town.ts';
 import { far } from '../src/sim/ways.ts';
 
 export type Mayor = 'steady' | 'yes' | 'no' | 'nobody' | 'spender' | 'sorry';
@@ -22,12 +22,14 @@ export function join(w: Town, a: Building, b: Building) {
   return [];
 }
 const has = (w: Town, k: Kind) => w.buildings.filter((b) => b.kind === k).length;
-function build(w: Town, kind: Kind, by: Building) {
+type Act = (c: Command) => boolean;
+function build(w: Town, kind: Kind, by: Building, act: Act) {
   if (!afford(w, place(kind).cost, 14)) return false; // leaves wood for the path to it
   const tile = place(kind).group === 'work' || kind === 'church' ? findSite(w, kind, by) : findSpot(w, kind, { by, street: true });
-  return !!tile && !blocked(w, kind, tile) && command(w, { do: 'place', kind, tile }).ok;
+  return !!tile && !blocked(w, kind, tile) && act({ do: 'place', kind, tile });
 }
-export function rule(w: Town, mayor: Mayor) {
+/** One look round the town. `act` lets the hidden playthrough do the same things with a mouse. */
+export function rule(w: Town, mayor: Mayor, act: Act = (c) => command(w, c).ok) {
   const home = homes(w)[0];
   if (!home) return;
   const angry = mayor === 'sorry' && w.t < seasonSteps() * 9;
@@ -35,22 +37,22 @@ export function rule(w: Town, mayor: Mayor) {
     if (mayor === 'nobody') break;
     if (w.t - a.from < 80) continue;
     const c = choices(w, a), yes = c.find((o) => o.id.startsWith('yes') && o.ok);
-    if (mayor === 'no' || angry) command(w, { do: 'answer', ask: a.id, choice: 'no' });
-    else if (yes) command(w, { do: 'answer', ask: a.id, choice: yes.id });
-    else if (!a.promised && c.some((o) => o.id === 'later')) command(w, { do: 'answer', ask: a.id, choice: 'later' });
+    if (mayor === 'no' || angry) act({ do: 'answer', ask: a.id, choice: 'no' });
+    else if (yes) act({ do: 'answer', ask: a.id, choice: yes.id });
+    else if (!a.promised && c.some((o) => o.id === 'later')) act({ do: 'answer', ask: a.id, choice: 'later' });
   }
   if (mayor === 'spender' && w.t < seasonSteps() * 2) { // every plank into paths that lead nowhere
     const row = Array.from({ length: 40 }, (_, i) => home.tile - 6 * W - 20 + i).filter((t) => !w.streets[t]);
-    if (row.length) command(w, { do: 'path', tiles: row });
+    if (row.length) act({ do: 'path', tiles: row });
     return;
   }
   const people = w.people.length, wanted: [Kind, number][] = [['farm', 1], ['lumber', 1], ['farm', people > 9 ? 2 : 1], ['quarry', people > 5 ? 1 : 0], ['farm', people > 20 ? 3 : 1], ['mine', people > 10 ? 1 : 0], ['smithy', people > 10 ? 1 : 0], ['lumber', people > 14 ? 2 : 1], ['church', people > 12 ? 1 : 0], ['farm', people > 32 ? 4 : 1], ['quarry', people > 22 ? 2 : 1]];
   const dry = homes(w).find((h) => h.level > 0 && !hasWater(w, h));
   // join up whatever has no street to the first farm
   const hub = w.buildings.find((b) => b.kind === 'farm') ?? home;
-  for (const b of w.buildings) if (b !== hub && !b.shut && far(w, b, hub) === Infinity) { const t = join(w, b, hub); if (t.length && w.goods.wood >= t.length) command(w, { do: 'path', tiles: t }); break; }
-  for (const [k, n] of wanted) if (has(w, k) < n) { build(w, k, k === 'smithy' ? building(w, home.id)! : home); break; }
-  if (dry) build(w, 'well', dry);
+  for (const b of w.buildings) if (b !== hub && !b.shut && far(w, b, hub) === Infinity) { const t = join(w, b, hub); if (t.length) { if (w.goods.wood >= t.length) act({ do: 'path', tiles: t }); break; } }
+  for (const [k, n] of wanted) if (has(w, k) < n) { build(w, k, home, act); break; }
+  if (dry && has(w, 'well') < homes(w).length / 3) build(w, 'well', dry, act);
 }
 export type Report = { town: Town; church: number; heir: number; asks: number; gap: number; most: number; kinds: Record<string, number>; reacted: number; refused: number; gone: number; left: number; hungry: number };
 /** Plays a town for so many minutes at normal speed */

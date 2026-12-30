@@ -1,0 +1,77 @@
+// Plays the built game hidden and muted with a real mouse, from the first tent to the church, then saves, reloads and carries on.
+// npm run walk [-- firefox] [-- <address>]. A stand-in mayor picks what to do; every choice is made by clicking and dragging.
+import { mkdirSync } from 'node:fs';
+import { firefox, type Page } from 'playwright-core';
+import { preview } from 'vite';
+import { place, type Kind } from '../src/data/places.ts';
+import { tx, tz, type Town } from '../src/sim/state.ts';
+import { command, type Command } from '../src/sim/town.ts';
+import { hidden, noMouseLock } from './browser.ts';
+import { rule } from './mayors.ts';
+
+const args = process.argv.slice(2), fox = args.includes('firefox'), given = args.find((a) => a.startsWith('http')), shots = args.find((a) => a.startsWith('shots='))?.slice(6), errors: string[] = [], began = Date.now();
+const server = given ? undefined : await preview({ preview: { port: fox ? 5417 : 5416 }, logLevel: 'error' }), url = given ?? `http://localhost:${fox ? 5417 : 5416}/`;
+const browser = fox ? await firefox.launch({ headless: true, channel: 'moz-firefox', firefoxUserPrefs: { 'media.volume_scale': '0.0' } }) : await hidden();
+const context = await browser.newContext({ viewport: { width: 1600, height: 900 } });
+await noMouseLock(context);
+const p = await context.newPage(); p.setDefaultTimeout(8000);
+p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+const fail = (why: string): never => { throw new Error(why); };
+const town = (page: Page): Promise<Town> => page.evaluate(() => JSON.parse(JSON.stringify(window.portovela.town)));
+/** Puts a tile in the middle of the picture at once and says where it is on the screen */
+const see = (t: number, dist = 40) => p.evaluate(([x, z, d]) => { const s = window.portovela.scene; Object.assign(s.goal, { x, z, dist: d, yaw: 0, pitch: 1.2 }); Object.assign(s.look, s.goal); return new Promise<{ x: number; y: number }>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(s.onScreen(x, 0, z))))); }, [tx(t), tz(t), dist]);
+const where = (t: number) => p.evaluate(([x, z]) => window.portovela.scene.onScreen(x, 0, z), [tx(t), tz(t)]);
+const picture = async (name: string) => { if (shots) { mkdirSync(shots, { recursive: true }); await p.screenshot({ path: `${shots}/${name}.png` }); } };
+const held = () => p.evaluate(() => window.portovela.tool);
+async function act(c: Command) {
+  if (c.do === 'answer') {
+    const el = p.locator(`#pins [data-do="ask:${c.ask}"]`);
+    await el.evaluate((e: HTMLElement) => e.click()); // pins hop, so a mouse would chase them
+    await p.locator(`#side [data-do="answer:${c.ask}:${c.choice}"]`).click({ timeout: 5000 });
+  } else if (c.do === 'place') {
+    const [a, b] = place(c.kind as Kind).size, t = c.tile + Math.floor((a - 1) / 2) + Math.floor((b - 1) / 2) * 256;
+    await p.click(`#tools [data-do="tool:${c.kind}"]`);
+    const s = await see(t); await p.mouse.move(s.x, s.y); await p.mouse.down(); await p.mouse.up();
+    if (await held()) await p.keyboard.press('Escape');
+  } else if (c.do === 'path') {
+    const runs: number[][] = [];
+    for (const t of c.tiles) { const r = runs.at(-1), e = r?.at(-1); if (r && e !== undefined && Math.abs(tx(e) - tx(t)) + Math.abs(tz(e) - tz(t)) === 1) r.push(t); else runs.push([t]); }
+    if (await held() !== 'path') await p.click('#tools [data-do="tool:path"]');
+    for (const r of runs) { await see(r[Math.floor(r.length / 2)], 55); const a = await where(r[0]); await p.mouse.move(a.x, a.y); await p.mouse.down(); for (const t of r.slice(1)) { const o = await where(t); await p.mouse.move(o.x, o.y); } await p.mouse.up(); }
+    await p.keyboard.press('Escape');
+  }
+}
+try {
+  await p.goto(url); await p.waitForSelector('html[data-ready=yes]', { timeout: 30_000 });
+  await p.click('[data-do=new]'); await p.keyboard.press('Space');
+  let w = await town(p), clicks = 0, missed = 0;
+  while (!w.church) {
+    if (w.t > 80 * 600) fail(`no church after 80 minutes: ${JSON.stringify(w.families.map((f) => [f.id, f.side]))}`);
+    if (Date.now() - began > 500_000) fail(`too slow: minute ${(w.t / 600).toFixed(0)}`);
+    const todo: Command[] = []; rule(w, 'steady', (c) => { todo.push(c); return command(w, c).ok; });
+    for (const c of todo) { const before = await town(p); await act(c); clicks++; const after = await town(p); if (JSON.stringify(before.streets) + before.buildings.length + before.asks.length + before.diary.length === JSON.stringify(after.streets) + after.buildings.length + after.asks.length + after.diary.length) missed++; }
+    await p.evaluate(() => window.portovela.step(60));
+    w = await town(p);
+    if (w.t % 6000 < 60) await picture(`minute-${Math.round(w.t / 600)}`);
+  }
+  console.log(`church at minute ${(w.t / 600).toFixed(0)} of town time, ${clicks} things done by hand, ${missed} missed, ${w.people.length} people, ${w.buildings.length} buildings`);
+  if (missed > clicks * 0.05) fail('too many clicks did nothing');
+  if (!(await p.locator('#cover h2').textContent())?.includes('bell')) fail('no ending'); await picture('church');
+  await p.click('#cover [data-do=resume]');
+  // how smooth is it at the village's real size, running at top speed?
+  await p.evaluate(() => { const s = window.portovela.scene; Object.assign(s.goal, { x: 127, z: 126, dist: 48, yaw: 0.35, pitch: 0.9 }); }); await p.keyboard.press('3');
+  const smooth = await p.evaluate(() => new Promise<{ fps: number; worst: number }>((done) => { const gaps: number[] = []; let last = 0; const f = (n: number) => { if (last) gaps.push(n - last); last = n; if (gaps.length < 480) requestAnimationFrame(f); else done({ fps: 1000 / (gaps.reduce((a, b) => a + b) / gaps.length), worst: Math.max(...gaps) }); }; requestAnimationFrame(f); }));
+  console.log(`${smooth.fps.toFixed(0)} frames a second at speed 3, longest frame ${smooth.worst.toFixed(0)} ms`);
+  await p.keyboard.press('Space'); await picture('after');
+  await p.click('#top [data-do=menu]'); await p.click('#cover [data-do=save]');
+  const saved = JSON.stringify(await town(p));
+  await p.reload(); await p.waitForSelector('html[data-ready=yes]', { timeout: 30_000 });
+  await p.click('[data-do=saves]'); await p.click('[data-do="load:hand"]'); await p.keyboard.press('Space');
+  const back = await town(p), old = JSON.parse(saved) as Town;
+  await p.evaluate((n) => window.portovela.step(n), 3000);
+  if (back.t - old.t > 60 || back.church !== old.church || back.diary.length < old.diary.length) fail(`the save came back different: ${old.t} ${back.t}`);
+  console.log(`saved, reloaded and ran on for two more seasons`);
+} catch (e) { errors.push(String(e)); await picture('failed'); }
+await browser.close(); await server?.close();
+console.log(errors.length ? `FAIL\n${errors.join('\n')}` : `PASS in ${((Date.now() - began) / 1000).toFixed(0)} s`);
+process.exit(errors.length ? 1 : 0);

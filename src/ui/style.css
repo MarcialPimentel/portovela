@@ -1,9 +1,37 @@
 @import './theme.css';
-@font-face { font-family: 'Merienda'; font-weight: 700; src: url(./fonts/merienda-latin-700-normal.woff2) }
-@font-face { font-family: 'Merienda'; font-weight: 800; src: url(./fonts/merienda-latin-800-normal.woff2) }
-@font-face { font-family: 'Alegreya Sans'; font-weight: 500; src: url(./fonts/alegreya-sans-latin-500-normal.woff2) }
-@font-face { font-family: 'Alegreya Sans'; font-weight: 800; src: url(./fonts/alegreya-sans-latin-800-normal.woff2) }
-html, body { margin: 0; height: 100%; background: var(--sea); color: var(--ink); font: 500 18px/1.35 var(--body) }
-.start { min-height: 100%; display: grid; place-content: center; text-align: center; gap: 8px; padding: 20px }
-.start h1 { font: 800 52px/1.1 var(--display); margin: 0 }
-.start p { margin: 0 }
+@font-face { font-family: 'Merienda'; font-weight: 700; font-display: swap; src: url(./fonts/merienda-latin-700-normal.woff2) }
+@font-face { font-family: 'Merienda'; font-weight: 800; font-display: swap; src: url(./fonts/merienda-latin-800-normal.woff2) }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 500; font-display: swap; src: url(./fonts/alegreya-sans-latin-500-normal.woff2) }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 800; font-display: swap; src: url(./fonts/alegreya-sans-latin-800-normal.woff2) }
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--table); color: var(--ink); font: 500 18px/1.3 var(--body); user-select: none; -webkit-user-select: none }
+canvas { position: fixed; inset: 0; display: block; touch-action: none }
+button { font: 800 17px/1.15 var(--body); color: var(--ink); background: var(--glaze); border: var(--line); border-radius: 12px; padding: 8px 12px; cursor: pointer; box-shadow: var(--shadow) }
+button:hover:not(:disabled) { background: var(--sea) } button:active:not(:disabled) { transform: translateY(2px); box-shadow: none }
+button:focus-visible { outline: 4px solid var(--lemon); outline-offset: 1px }
+button:disabled { opacity: .55; cursor: default; box-shadow: none } button[aria-pressed=true] { background: var(--lemon) }
+h2 { font: 800 24px/1.15 var(--display); margin: 0 } h3 { font: 700 17px/1.2 var(--display); margin: 14px 0 4px } p { margin: 6px 0 }
+.panel { position: fixed; background: var(--glaze); border: var(--line); border-radius: var(--round); box-shadow: var(--shadow) }
+#top { top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 5px 12px; white-space: nowrap; max-width: calc(100vw - 20px) }
+#top .good { display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 19px; min-width: 58px } #top .good.low { color: var(--brick) }
+#top .season { display: grid; gap: 3px; font: 700 15px var(--display) } #top .season i { display: block; height: 6px; width: 84px; border: 1.5px solid var(--ink); border-radius: 4px; background: linear-gradient(90deg, var(--lemon) var(--part), var(--glaze) 0) }
+#top .speed { display: flex; gap: 4px } #top button { padding: 6px 10px; min-width: 38px }
+#goal { top: 74px; left: 50%; transform: translateX(-50%); padding: 7px 16px; max-width: min(560px, calc(100vw - 180px)); text-align: center; font-weight: 800 } #goal small { display: block; font-weight: 500; font-size: 16px; color: var(--muted) }
+#families { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); display: grid; gap: 8px }
+#families button { border-radius: 50%; padding: 3px; width: 62px; height: 62px; position: relative } #families svg { width: 100%; height: 100%; display: block }
+#families button.asks { background: var(--lemon); animation: rock 1.1s infinite ease-in-out } #families span { position: absolute; left: 66px; top: 17px; background: var(--glaze); border: var(--line); border-radius: 8px; padding: 1px 8px; white-space: nowrap; display: none; pointer-events: none } #families button:hover span, #families button.asks span { display: block }
+@keyframes rock { 50% { transform: rotate(9deg) } 0%, 100% { transform: rotate(-9deg) } }
+#tools { bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; max-width: calc(100vw - 20px) }
+#tools button { display: grid; justify-items: center; gap: 1px; width: 78px; padding: 5px 2px; font-size: 15px } #tools small { font-weight: 500; font-size: 14px; min-height: 16px; display: flex; gap: 3px; align-items: center } #tools .short { color: var(--brick) }
+#side { right: 10px; top: 74px; width: min(350px, calc(100vw - 20px)); max-height: calc(100vh - 200px); overflow: auto; padding: 14px 16px } #side .head { display: flex; gap: 12px; align-items: center; padding-right: 30px } #side .head svg { flex: none }
+#side .x { position: absolute; right: 8px; top: 8px; padding: 4px 10px } #side .says { font: 700 18px/1.35 var(--display); margin: 12px 0 8px } #side .answers { display: grid; gap: 8px; margin-top: 12px } #side .answers button { text-align: left; display: flex; justify-content: space-between; gap: 10px; align-items: center } #side .answers small { font-weight: 500; font-size: 15px; display: flex; gap: 6px; align-items: center }
+.up { color: var(--leaf) } .down { color: var(--brick) } .muted { color: var(--muted) } ul { margin: 4px 0; padding: 0; list-style: none } li { padding: 3px 0 } li button { padding: 3px 9px; font-size: 16px; box-shadow: none } .lines li { display: flex; gap: 8px; border-top: 1px solid var(--sea); font-size: 17px; line-height: 1.25 } .lines small { color: var(--muted); flex: none; width: 66px }
+#news { position: fixed; left: 12px; bottom: 12px; width: min(330px, calc(50vw - 420px)); min-width: 250px; display: grid; gap: 6px; pointer-events: none } #news button { pointer-events: auto; text-align: left; display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 16px; padding: 6px 10px; animation: rise .25s } #news svg { flex: none } @keyframes rise { from { transform: translateY(12px); opacity: 0 } }
+#pins { position: fixed; inset: 0; pointer-events: none; overflow: hidden } #pins button { position: absolute; pointer-events: auto; width: 58px; height: 58px; margin: -72px 0 0 -29px; padding: 5px; border-radius: 50%; background: var(--lemon); animation: hop 1s infinite ease-in-out } #pins button svg { width: 100%; height: 100%; display: block } #pins button::after { content: ''; position: absolute; left: 50%; bottom: -13px; margin-left: -9px; border: 9px solid transparent; border-top: 13px solid var(--ink); border-bottom: 0 } #pins button.kept { background: var(--glaze); border-style: dashed; animation: none; width: 48px; height: 48px; margin: -62px 0 0 -24px } @keyframes hop { 40% { transform: translateY(-7px) } }
+#tip { position: fixed; pointer-events: none; padding: 3px 9px; margin: 18px 0 0 18px; font-weight: 800; font-size: 16px; white-space: nowrap; border-radius: 8px; background: var(--glaze); border: var(--line) } #tip.bad { color: var(--brick) }
+#cover { position: fixed; inset: 0; display: grid; place-items: center; background: rgb(31 63 134 / .22); overflow: auto; padding: 14px } #cover > div { background: var(--glaze); border: 5px solid var(--ink); outline: 10px solid var(--glaze); box-shadow: 0 0 0 14px var(--ink), 0 14px 40px rgb(31 63 134 / .4); margin: 16px; text-align: center }
+#cover .plate { border-radius: 50%; width: min(560px, 86vmin); aspect-ratio: 1; display: grid; place-content: center; gap: 10px; padding: 8% } #cover .plate h1 { font: 800 clamp(34px, 8vmin, 58px)/1.05 var(--display); margin: 0 } #cover .card { border-radius: 26px; width: min(560px, 90vw); padding: 24px 28px } #cover .buttons { display: grid; gap: 9px; justify-items: center } #cover .buttons button { min-width: 220px } #cover .card .lines { text-align: left; max-height: 40vh; overflow: auto } #cover input { accent-color: var(--ink) }
+[hidden] { display: none !important }
+@media (max-width: 1150px) { #news { bottom: 118px } #tools button { width: 66px } #top { gap: 8px } #top .good { min-width: 46px } }
+@media (max-width: 760px) { #tools { left: 0; right: 0; bottom: 0; transform: none; overflow-x: auto; border-radius: 0; max-width: none } #top { left: 0; right: 0; top: 0; transform: none; overflow-x: auto; border-radius: 0; max-width: none } #families button { width: 46px; height: 46px } #families span { display: none !important } #goal { top: 62px; max-width: calc(100vw - 20px) } #side { top: auto; bottom: 112px; max-height: 48vh } #news { display: none } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
