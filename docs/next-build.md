@@ -1,6 +1,6 @@
-# The next build: general population + major families
+# Version 2 of the village: general population + major families
 
-_Proposal, 2026-12-30. Marz's direction after the first playtest; the details are Claude's draft. Nothing here is decided until Marz says so, and until then the [GDD](GDD.md) stands._
+_Agreed by Marz, 2026-12-30: "yes lets update and tell mayor vela to make the separate build sessions to get to the v2 of the game live". The numbers, strengths and wants are Claude's draft, to tune by playing. The [GDD](GDD.md)'s Decision Log has the decisions._
 
 Marz: "Maybe the concept of Major families and then there being others in the town that grow and behave like normal?" and "neighborhoods or houses that get bilt to support the population [...] kinda clashes with our thoughts with families unless we go a "general population + major families" route".
 
@@ -25,7 +25,7 @@ The [full game plan](full-game-plan.md) stays the plan. Its build order starts w
 | Landmarks need goods and most families (8 of 12) | They also need a town of a certain size | **Adds to the plan** |
 | The village has six families | Four. The other two come with later districts | **Changes the plan** |
 
-The last five rows change how the plan's pieces work. Its shape, size and order stay. If Marz agrees, the plan's sections 2, 3 and 4 are updated in this PR, so there is only ever one plan.
+The last five rows change how the plan's pieces work. Its shape, size and order stay. The plan was updated to match on 2026-12-30.
 
 ### Were Marz's concerns already covered later in the plan?
 
@@ -127,16 +127,16 @@ As decided on 2026-12-29: five landmarks, an ending at the palazzo, then the cit
 - The town was still growing when Marz stopped, and they wanted it to.
 - In simulated towns, always saying yes never keeps all four families, and the town doesn't shrink over two hours.
 
-## What this replaces in the GDD
+## What this replaced in the GDD
 
-- **Pillar 4,** "the family picks who, where and when; you pick what". Proposed: "You build the town, they push back".
+- **Pillar 4,** "the family picks who, where and when; you pick what". Now: "You build the town, they push back".
 - Shops only come from a family's ask.
 - Six families in the village, with four needed for the church.
 - "About 12 big families, not hundreds of small ones" becomes 12 major families among ordinary townsfolk.
 - People rest once the town has plenty. Marz's toy piled up 12,600 food that way, so the size steps, upgrades and landmarks have to be worth spending on.
 
-## Marz decides
+## Settled by Marz's yes
 
-1. **What the church needs.** a) A big enough town and three of the four families (Claude's pick). b) A big enough town only.
-2. **Homes.** a) Homes are a building option: you place a block, people move in and improve it (Claude's pick, after Marz: "i dont know if we want to mark out neighborshoods vs selecting it as a city building option"). b) You place every house one at a time. c) You drag to mark out an area and people build in it.
-3. **Major families' plots.** a) You choose (Claude's pick). b) They choose, as now.
+- **The church needs** a big enough town and three of the four families.
+- **Homes** are a building option: you place a block, people move in and improve it.
+- **Major families' plots** are chosen by the player.

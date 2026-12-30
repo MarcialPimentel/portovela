@@ -6,9 +6,9 @@ _Status: Pre-production. Design agreed by Marz 2026-12-29. Started 2026-12-29. W
 
 ## Pitch
 
-- **One sentence:** You are the mayor of a small harbour town, who shapes its streets, work and water, in a world where the families decide the rest: they ask, you answer, and the town remembers.
+- **One sentence:** You are the mayor of a small harbour town, who shapes its streets, work and water, in a world where a few major families push back: they ask, you answer, and the town remembers.
 - **Feels like:** SimCity 2000 (stories that come out of how you built), Banished (keeping people fed and warm), Stardew Valley (knowing everyone by name). Reference points only.
-- **The twist that makes it ours:** every building belongs to a family you can follow from a tent to a palazzo.
+- **The twist that makes it ours:** a few major families you can follow from a tent to a palazzo, each with its own part of town, pulling a growing city in different directions.
 
 ## Player fantasy
 
@@ -18,10 +18,10 @@ You set a town up well, step back, and it comes alive in ways you didn't plan bu
 
 Every feature serves at least one. When two clash, the lower number wins.
 
-1. **You know these people.** About 12 families with names, histories and memories. _Test: can the player name a family after an hour, and say something about them?_
+1. **You know these people.** About 12 major families with names, histories and memories, among ordinary townsfolk. _Test: can the player name a family after an hour, and say something about them?_
 2. **The town is alive.** Families act for their own reasons. _Test: did something happen that the player didn't order?_
 3. **You can always see why.** Every surprise has a reason you can find on screen. _Test: can a player explain it after one look?_
-4. **They ask, you answer.** The family picks who, where and when; you pick what. _Test: does the player feel in charge without placing every building?_
+4. **You build the town, they push back.** You place the homes, shops and worksites; the major families ask, and a yes to one costs another. _Test: did the player say no and mean it?_
 5. **A town, not a spreadsheet.** Eight goods, no recipe hunting, no crafting game. _Test: is the player looking at the streets, not the numbers?_
 
 ## Platform and session
@@ -40,7 +40,7 @@ Every feature serves at least one. When two clash, the lower number wins.
 | **Macro** (across sessions) | Tycoon | Win over enough families and stock enough goods → raise the landmark together → open the next district |
 | **Endgame** | Tycoon | After the palazzo, new stretches of coast made by the game |
 
-- **Hand-off:** families on your side, plus goods. Answering asks and running the town earns both; a landmark needs both (start at 8 of 12 families).
+- **Hand-off:** families on your side, plus goods. Answering asks and running the town earns both; a landmark needs both, and a town of a certain size (start at 8 of 12 families, and three of four in the village).
 - **Sinks:** feeding landmark builders, stone for landmarks, paving, workplace upgrades, and what each new district takes from the old city. The port buys any spare good. The toy had no sinks late on: Marz ended with 12,600 food.
 - **The bottleneck (draft):** land and working hands. Streets, gardens and workplaces compete for the same ground, and a new district pulls workers out of the old one.
 - **Known traps:** Management: too much to look after. One family waiting at a time, never more than three, and families run their own homes and shops. Tycoon: dead time waiting for stock. Time can be sped up (draft), and asks keep coming while stock builds.
@@ -50,16 +50,17 @@ Every feature serves at least one. When two clash, the lower number wins.
 Only what the first playable needs. Details marked (draft) are Claude's and can change.
 
 1. **Shape the town.** Drag to draw a dirt path, drag over it again (or use Pave) to pave it, click to place a workplace or water, and pull anything up for free. Paths cost a little wood, paving costs stone, and gardens you are about to pave light up. Feel (draft): the path follows the cursor with a soft patter, a placed building lands with a thump and a puff of dust, and people start walking to it at once.
-2. **Answer an ask.** Someone waves at a real spot. Click them, see why they ask, and pick: yes (choosing what, for a shop), not yet, or no. The homes it would help light up while you choose. Feel (draft): they react straight away, walking off to start work or trudging home. "Not yet" leaves a marker at the spot until you keep the promise.
+2. **Answer an ask.** Someone waves at a real spot. Click them, see why they ask, who gains and who pays, and pick: yes, not yet, or no. Feel (draft): they react straight away, walking off to start work or trudging home. "Not yet" leaves a marker at the spot until you keep the promise.
 3. **Look closer.** Click any person or building for its family, its mood with the reasons, and its history in the diary.
+4. **Grow the town.** Homes are in the build bar: place a block and townsfolk move in and improve it. Build any worksite or shop, anywhere, anytime. Choose the plot for each major family when its boat lands. Rules, families and numbers: [next-build.md](next-build.md).
 
-**What families do by themselves:** arrive in tents, pick the land beside a path near their work, build and grow homes, walk to work carrying goods, marry, have children, grow old and die, and act on your answers.
+**What people do by themselves:** townsfolk arrive while there's food and water, and improve the homes you placed. Major families grow from a tent on the plot you chose. Everyone walks to work, carries what they make, marries, has children, grows old and dies. Major families act on your answers.
 
-**Six kinds of ask:** open a shop here; more room to grow; water for our street; change this path (too noisy, too far, through our garden); bless a marriage or settle a feud; work for a grown child.
+**Six kinds of ask, each costing somebody else something:** a shop near us; more room to grow; water for our street; change this path (too noisy, too far, through our garden); bless a marriage or settle a feud; work for a grown child.
 
 **Four shops, each helping only the streets around it:** bakery (homes eat less), tavern (feuds heal, families meet and marry), carpenter (homes grow faster), store (people fetch goods from nearer by).
 
-**The six families (draft; names, trades and wants are Claude's):**
+**The six families (draft; names, trades and wants are Claude's).** Rosa, Marino, Ferro and Conti are the village's four, with the strengths and wants in [next-build.md](next-build.md), which wins where this table differs. Bellini and Vitale arrive with later districts. A family can only be upset about something the player can fix.
 
 | Family | Trade | Always cares about |
 |---|---|---|
@@ -75,7 +76,7 @@ Only what the first playable needs. Details marked (draft) are Claude's and can 
 **No dead ends (draft).** With no game over, the player must always have a way forward:
 
 - **Wood:** anyone without work they can reach (a job with no path to it doesn't count) gathers a little driftwood and food by hand, slowly and without needing a path. The food is enough for them to live on (draft). Spending every last plank on paths costs time, never the town.
-- **Families:** a new family arrives about two seasons after one leaves, undecided about you. A family only leaves when another is waiting to take its place; otherwise it stays, shutters closed, and can still be won back. So there are always enough families to reach four of six for the church, or eight of 12 in the full game. The first playable needs two spare families beyond its six.
+- **Families:** a new family arrives about two seasons after one leaves, undecided about you. A family only leaves when another is waiting to take its place; otherwise it stays, shutters closed, and can still be won back. So there are always enough families to reach three of four for the church, or eight of 12 in the full game. The village keeps two spare families beyond its four.
 
 **Starting numbers (draft, all to tune):** a season is about 2.5 minutes; a life is about 45 minutes in the first playable and two to three hours in the full game; show stages of life (child, young, grown, elder), never years. Food, wood, metal, tools and walking speeds start from the toy's numbers block.
 
@@ -110,6 +111,10 @@ It is set in Guildie's Portovela and built on its models, by Marz's choice: "thi
 
 Clay, wood and a lute: things you touch sound like glazed clay, shutters and earth; a recorder calls when a family wants you, a lute gives your answer, and the bell is the town's voice. Nothing is told by sound alone. No music in the first playable. Sound list, licences and music plan: [pipeline/04-audio.md](pipeline/04-audio.md). Listen: [audio/listen.html](audio/listen.html).
 
+## Scope for version 2 of the village
+
+The village again, changed after Marz's first playtest: [next-build.md](next-build.md) has what's in, what waits and how we'll know it worked. The first playable below was the starting point.
+
 ## Scope for a first playable
 
 About an hour, in plain shapes: the village, from the first tent to the church.
@@ -129,7 +134,7 @@ About an hour, in plain shapes: the village, from the first tent to the church.
 
 | Question | Who answers it | Needed by |
 |---|---|---|
-| Do players care which family is which? | Marz, playing the first playable | Before anything else is built |
+| Do players care which family is which? The first playable's answer was no (2026-12-30) | Marz, playing version 2 | Before the look or a second district |
 | Can web tech run 1,000 or more people on one growing map, and how is it packaged for Steam? | Tech review, then the crowd test | Before building past the village |
 | Everything marked (draft) in this file | Marz, by playing it | First playable |
 | Final name, price and release date | Marz | Steam page |
@@ -159,6 +164,12 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 | 2026-12-30 | Worksites say what another one would add, a missing resource is always called by its name (never "goods"), and paving has its own button | Claude's draft, for Marz to change | First playtest, Marz: "it's not clear what adding a new worksite does as far as making more of a resource or not"; "Goods" was "vague and confused me with the quarry resource"; and they missed that roads can be paved |
 | 2026-12-30 | When a head of family dies, the heir may care about something else. When nobody in town is free to marry, a partner comes from down the coast | Claude's draft, for Marz to change | A town of 30 has too few matches, and without this it shrank to about six people in tests |
 | 2026-12-30 | The Marinos fish from the shore without a workplace of their own | Claude's draft, for Marz to change | The first playable has no harbour yet |
+| 2026-12-30 | **General population and major families.** Ordinary townsfolk fill the town; a few major families, four in the village and about 12 in the end, each have their own part of it and a strength no other has. Replaces six families in the village and every building belonging to a family | Marz (the four and their strengths are Claude's draft) | Marz's idea: "general population + major families". They saw no "real differnce in the families exept that they show up around the time i needed to progress in a resource". Agreed: "yes lets update and tell mayor vela to make the separate build sessions to get to the v2 of the game live" |
+| 2026-12-30 | The player builds everything: homes from the build bar as a block that people move into, and any shop or worksite, anywhere, anytime. The player also chooses each major family's plot. Replaces shops coming only from a family's ask, and pillar 4's "the family picks who, where and when" | Marz (blocks and plots are Claude's picks, agreed) | "players should have control to build any of the things"; on homes, "selecting it as a city building option" |
+| 2026-12-30 | No fixed caps on people, children or stock. Food, water and distance limit growth, and town sizes open new things. Replaces workers resting when the town has plenty | Marz (the three limits are Claude's picks, agreed) | "im not sur why we would put hard limits around numbers [...] part of the fun with the toy is that hte numbers would go uyp" |
+| 2026-12-30 | The church needs a town of about 100 as well as materials and three of the four major families. Later landmarks need a town of a certain size too | Marz agreed; Claude's pick | Growing the town and winning over families lead to the same goal. The ending and the endless city after it stay as decided |
+| 2026-12-30 | A family can only be upset about something the player can fix, and every ask shows who gains and who pays | Marz (the second half is Claude's pick, agreed) | Being upset about "something i can't change or control [...] seemed silly"; "almost no reason to say no to a family" |
+| 2026-12-30 | One simple upgrade for each worksite comes into the village, earlier than planned. The look still comes next, once this version is fun | Marz agreed; Claude's pick | "Even the toy had improved roads, other buildings, upgrades to the resource production" |
 | 2026-12-30 | Workers rest when the town has plenty of what they make | Claude's draft, for Marz to change | Without it, food piled up into the thousands |
 | 2026-12-30 | A line at the top says what to do next until the church is up. It never stops you doing something else | Claude's draft, for Marz to change | It stands in for a proper introduction in this build |
 | 2026-12-30 | Towns are kept in the browser: three automatic saves that take turns, one by hand, and the last town you left. A town from a newer build is never written over | Claude's draft, for Marz to change | The website version has no server |

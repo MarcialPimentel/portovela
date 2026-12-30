@@ -1,6 +1,6 @@
 # The Portovela city builder: from toy to full game
 
-_2026-12-29, updated after the design session. Sections 3 to 5 follow the [GDD's Decision Log](GDD.md#decision-log), which says who decided what and wins if they differ. The price and the release date are Marz's calls. How we got here: [brainstorm notes](brainstorm.md)._
+_2026-12-29, updated after the design session, and on 2026-12-30 after Marz's first playtest ([what changed and why](next-build.md)). Sections 3 to 5 follow the [GDD's Decision Log](GDD.md#decision-log), which says who decided what and wins if they differ. The price and the release date are Marz's calls. How we got here: [brainstorm notes](brainstorm.md)._
 
 Marz: "the toy version should be thought of as a 5% or less version of what the final game wil be. the idea should be "what would we need to do to be a $x amount game on steam in this genre" and how do we take my suggestions and intial design and blwo it up into it's own game."
 
@@ -27,10 +27,11 @@ Its store page promises organic growth, buildings that appear because of what is
 
 **What we'd do that its page doesn't mention: people.** In the toy, homes have family names, moods with reasons, and a diary. Blown up, that becomes the game:
 
-> **Every building belongs to a family. They ask, you answer, and the town remembers.**
+> **You build the city. A few major families push back, and the town remembers.**
 
 - A family arrives in a tent and can end up in a palazzo, or leave.
-- Families ask for things: a shop, a street, a well, a feud settled. You say yes, no or not yet, and it changes what they do next. This also answers Marz's control worry about the bakery and the tavern.
+- Around them live ordinary townsfolk, who fill the homes you place and make the city big. Each neighbourhood near a major family belongs to its part of town.
+- Major families ask for things that cost somebody else. You say yes, no or not yet, and it changes what they do next. You build the shops yourself, which answers Marz's control worry about the bakery and the tavern.
 - Years later you can click a building and read how it got there.
 
 ## 3. Marz's ideas, blown up
@@ -40,8 +41,8 @@ Its store page promises organic growth, buildings that appear because of what is
 | "food -> shelter -> tools -> improvements -> expansion" | Five steps, once | The village's arc; each new district then leans on what came before |
 | "build 1 getting tiers of upgrades to make things that other builds or systems will need" | One upgrade | Workplace upgrades paid for with goods from another part of the city. Eight goods in the whole game |
 | "i dont mind some intricacy" | None | Goods depend on each other more with each district; the guild quarter is the most tangled |
-| Homes "popping up by themselves and im just doing the higher level things" | Tents to big homes | About 12 families who marry, have children, grow old and hold grudges |
-| "lack of control of a bakery vs tavern" | Six shops, all the same effect | About 12 shops, each helping the streets around it. The family picks who, where and when; you pick what |
+| Homes "popping up by themselves and im just doing the higher level things" | Tents to big homes | You place blocks of homes; townsfolk move in and improve them. About 12 major families marry, have children, grow old and hold grudges |
+| "lack of control of a bakery vs tavern" | Six shops, all the same effect | About 12 shops, each helping the streets around it. You build any of them, anywhere |
 | "having to get water to far away places" | Pump and tower | Water uphill to the cliff, over real hills. Waste comes in the great city |
 | "feeding them more and better then protecting them" | Not in the toy | Food also feeds landmark builders. Storms are left out for now |
 | Professions as "districits as one major city" | Four trades | The guild quarter: smiths, tanners and alchemists |
@@ -50,11 +51,11 @@ Its store page promises organic growth, buildings that appear because of what is
 
 ## 4. The shape of the full game
 
-**One city that keeps growing, on one map, with the same families throughout.** Raising a landmark takes goods and most of your families, and opens the next district. Each district needs one clear thing from the city you already have.
+**One city that keeps growing, on one map, with the same families throughout.** Raising a landmark takes goods, most of your major families and a town of a certain size, and opens the next district. Each district needs one clear thing from the city you already have.
 
 | District | Landmark (already modelled) | New problem | Needs from the old city |
 |---|---|---|---|
-| Fishing village (always first) | Church | The basics, and getting to know families. **This is the demo** | Nothing |
+| Fishing village (always first) | Church | The basics, and the first four major families. **This is the demo** | Nothing |
 | Cliff (you choose when) | Bell tower | Water has to go uphill | Water |
 | Trade port (you choose when) | Customs house | Ships want your best goods | Goods |
 | Guild quarter (you choose when) | Guildhall | Guilds that need each other but compete | Workers |
@@ -67,12 +68,12 @@ Its store page promises organic growth, buildings that appear because of what is
 | Play time | 6 to 10 minutes | About 10 hours to the fifth landmark, then on |
 | Land | 1 small map | 1 large map in 5 districts, plus generated coast |
 | Generations | None | About 4 |
-| Families | A name on each home | About 20 made by hand, 12 in a city |
+| Major families | A name on each home | About 20 made by hand, 12 in a city, four of them in the village |
 | Things you place | 8 | About 40 |
 | Goods | 4 | 8 |
 | Shops | 6, same effect | About 12, each different |
 | Kinds of family ask | 0 | About 10, varied by family and place |
-| People in a city | 230 was Marz's highest | 1,000 or more, all on one map |
+| People in a city | 230 was Marz's highest | 1,000 or more, mostly townsfolk, all on one map |
 
 By play time the toy is under 2% of this, which fits "5% or less".
 
@@ -84,7 +85,7 @@ Also expected on Steam: saves, difficulty settings, a photo mode, achievements (
 
 | Step | What | Stop or change course if |
 |---|---|---|
-| 1 | **Prove the hook, in plain shapes.** The village, about an hour, six families | Marz can't name two families and something each did, or asks feel like pop-ups to click away |
+| 1 | **Prove the hook, in plain shapes.** The village, about an hour. **Tried once, 2026-12-30: the families felt the same, so it's being built again** as [version 2](next-build.md), with four major families and townsfolk | Marz can't say what each family is good for, or never means a no |
 | 2 | **The look**, on the village only, with Guildie's models | Marz doesn't like how it looks, or can't tell the families apart in the streets |
 | 3 | **The village finished**, with saves and sound. This is the demo | Strangers don't finish it or wishlist it |
 | 4 | **One middle district** | Going back to rework the village feels like a chore |
