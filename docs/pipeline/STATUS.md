@@ -12,9 +12,13 @@ _Lead and producer: Mayor Vela (Portovela lead), the city builder brainstorm ses
 
 **Extra for this game:** every stage works from the [full game plan](../full-game-plan.md), section 7. The wrap-up checks the result against the pillars; the price is background.
 
-## Next: the first playable
+## Next: version 2 of the village
 
-Being built now by the audio session, with the Studio Head reviewing. Marz (2026-12-30): "proceed with the studio head and keep working until there's a palyable verison onut". Still pre-production.
+Marz played the first playable on 2026-12-30 and agreed a changed [version 2](../next-build.md): "yes lets update and tell mayor vela to make the separate build sessions to get to the v2 of the game live". The Portovela lead runs the build sessions.
+
+## Done: the first playable
+
+Built by the audio session, with the Studio Head reviewing, and live since 2026-12-30. Marz (2026-12-30): "proceed with the studio head and keep working until there's a palyable verison onut". Still pre-production.
 
 **Website:** portovela.marz.gg, a normal public page, as soon as the first playable is reviewed and passes a hidden playthrough. Marz (2026-12-30): "not unlisted just put it up and make it live whenever it's ready and ill play it first thing in thwomonring". Set up the way Handyland is (its `docs/deploy.md`). Marz has added the address and the two repo secrets.
 
