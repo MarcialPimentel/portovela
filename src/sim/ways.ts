@@ -30,6 +30,12 @@ export function leaveBy(w: Town, from: Building, to: Building) {
   return best;
 }
 export function far(w: Town, from: Building, to: Building) { const d = leaveBy(w, from, to); return d < 0 ? Infinity : wayTo(w, to).get(d)!; }
+/** The dirt still on the way between two buildings, or nothing when no street joins them */
+export function dirtOn(w: Town, from: Building, to: Building) {
+  const out: number[] = [];
+  for (let t = leaveBy(w, from, to); t >= 0; t = onward(w, t, to)) if (w.streets[t] === 1) out.push(t);
+  return out;
+}
 /** The next street tile towards a destination, or -1 when there is none */
 export function onward(w: Town, tile: number, to: Building) {
   const m = wayTo(w, to);

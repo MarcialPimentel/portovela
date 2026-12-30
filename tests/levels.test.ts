@@ -9,12 +9,12 @@ import { findSite, findSpot } from '../src/sim/land.ts';
 import { holding, locked, nextSize, upgradeCost } from '../src/sim/levels.ts';
 import { read } from '../src/sim/save.ts';
 import { hands, homes, residents } from '../src/sim/state.ts';
-import { command, newTown, step } from '../src/sim/town.ts';
-import { play } from '../tools/mayors.ts';
+import { command, step } from '../src/sim/town.ts';
+import { begin, play } from '../tools/mayors.ts';
 Object.assign(globalThis, { addEventListener() {} });
 
 test('shops, upgrades and the church open with the town’s size, and stay open if it shrinks', () => {
-  const w = newTown(2); Object.assign(w.goods, { wood: 5000, stone: 5000, tools: 500 });
+  const w = begin(2); Object.assign(w.goods, { wood: 5000, stone: 5000, tools: 500 });
   const by = homes(w)[0], shop = () => command(w, { do: 'place', kind: SHOPS[0], tile: findSpot(w, SHOPS[0], { by }) }), church = () => command(w, { do: 'place', kind: 'church', tile: findSite(w, 'church', by) });
   assert(command(w, { do: 'place', kind: 'farm', tile: findSite(w, 'farm', by) }).ok);
   const farm = w.buildings.find((b) => b.kind === 'farm')!, up = () => command(w, { do: 'upgrade', b: farm.id });
@@ -32,7 +32,7 @@ test('an upgraded worksite brings home bigger loads', () => {
   assert(made(true) > made(false) * 1.2, `${made(true)} against ${made(false)}`);
 });
 test('the screen always says what the next size opens and what holds growth back', async () => {
-  const { heldBack, sidePanel, top } = await import('../src/ui/panels.ts'), w = play(1, 'steady', 6).town;
+  const { heldBack, sidePanel, top } = await import('../src/ui/panels.ts'), w = play(1, 'steady', 12).town;
   assert.match(top(w, 1, false), /Shops at 30 people/);
   w.lean = true; assert(['food', 'distance'].includes(holding(w))); assert.match(heldBack(w), /^Growth is held back by (food|distance)\. ./);
   w.lean = false; for (const b of blocks(w)) for (const p of residents(w, b)) p.home = b.id;

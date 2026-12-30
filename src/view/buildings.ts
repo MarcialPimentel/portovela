@@ -44,6 +44,10 @@ export function shape(b: Building, side: Side): { solid: Part; lit: Part | null 
       for (let i = 0; i < 6; i++) out.push(box(1.7, 0.16 + (i % 2) * 0.05, 0.26, 0.45, 0.09, -1.2 + i * 0.48, i % 2 ? P.field : P.field2));
       out.push(box(0.8, 0.7, 1, -0.98, 0.35, -0.8, P.wall), roof(1.05, 0.45, 1.25, -0.98, 0.7, -0.8, P.roof), tube(0.22, 0.4, -1, 0.2, 0.4, P.field, 0.12), tube(0.22, 0.4, -0.7, 0.2, 0.85, P.field, 0.12));
       break;
+    case 'jetty': // a stand-in: planks on posts, with a drying rack
+      out.push(box(1.9, 0.12, 1.9, 0, 0.3, 0, P.wood), box(0.06, 0.8, 0.06, -0.6, 0.75, -0.4, P.darkWood), box(0.06, 0.8, 0.06, 0.6, 0.75, -0.4, P.darkWood), box(1.3, 0.06, 0.06, 0, 1.1, -0.4, P.darkWood), box(0.4, 0.3, 0.3, 0.5, 0.5, 0.5, P.clay));
+      for (const [x, z] of [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]]) out.push(box(0.14, 0.5, 0.14, x, 0.2, z, P.darkWood));
+      break;
     case 'lumber':
       out.push(box(1, 0.7, 0.8, -0.3, 0.35, -0.4, P.wood), roof(1.3, 0.4, 1.1, -0.3, 0.7, -0.4, P.tree2));
       for (const [x, y] of [[0.3, 0.12], [0.55, 0.12], [0.42, 0.33]]) out.push(paint(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 8).rotateX(Math.PI / 2).translate(x, y, 0.35), P.wood));

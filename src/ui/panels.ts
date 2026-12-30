@@ -1,22 +1,23 @@
 // Menus as plain HTML. Each piece is written again only when its text changes, so buttons keep their focus.
 import { FAMILIES, type FamilyId } from '../data/families.ts';
-import { SIDE, The } from '../data/family-words.ts';
+import { SIDE, the, The, WANT } from '../data/family-words.ts';
 import { BUILD, place, type Good, type Kind } from '../data/places.ts';
 import { T, seasonSteps } from '../data/tuning.ts';
 import { blockCost, blocks, neighbourhood, trouble } from '../sim/blocks.ts';
+import { estateOf, highest, stoppedBy } from '../sim/estates.ts';
 import { side } from '../sim/feelings.ts';
 import { hasWater } from '../sim/land.ts';
 import { holding, locked, nextSize, reached, upgradable, upgradeCost } from '../sim/levels.ts';
 import { growCost, leaves } from '../sim/lives.ts';
 import { meal, raising, workers } from '../sim/people.ts';
-import { building, doorsteps, dwellings, hands, here, holds, homes, isShop, residents, stage, type Building, type Town } from '../sim/state.ts';
+import { building, doorsteps, dwellings, family, hands, here, holds, homes, isShop, residents, stage, type Building, type Town } from '../sim/state.ts';
 import { far } from '../sim/ways.ts';
 import { count, doing, HOLD, HOME, nameOf, OPENS, PLACE, REFUSED } from '../data/words.ts';
 import { cap, CLOSE as x, esc, lines, missing, price, season } from './bits.ts';
-import { askPanel, familyPanel } from './family-panels.ts';
+import { askPanel, familyPanel, landedPanel } from './family-panels.ts';
 import { icon, plate } from './signs.ts';
 
-export type Open = { k: 'ask'; id: number } | { k: 'family'; id: FamilyId } | { k: 'person'; id: number } | { k: 'building'; id: number } | { k: 'diary' } | null;
+export type Open = { k: 'ask'; id: number } | { k: 'family'; id: FamilyId } | { k: 'person'; id: number } | { k: 'building'; id: number } | { k: 'diary' } | { k: 'landed' } | null;
 
 export function top(w: Town, speed: number, muted: boolean) {
   const part = Math.round(((w.t % seasonSteps()) / seasonSteps()) * 20) * 5, n = w.people.length;
@@ -40,9 +41,10 @@ export function tools(w: Town, tool: string) {
 /** What to do next, for someone who has never played */
 export function goal(w: Town, open: Open): [string, string] | null {
   const has = (k: Kind) => w.buildings.find((b) => b.kind === k), home = homes(w)[0], farm = has('farm'), first = w.asks.find((a) => a.kind === 'farm' && !a.promised);
-  if (!home) return null;
+  if (w.landed && open?.k !== 'landed' && (!home || w.t < seasonSteps() * 6)) return [`${The(w.landed.id)} have landed.`, 'Click their plate on the left to see what they want, then choose their plot.'];
+  if (!home) return w.landed ? ['Choose their plot.', `They want ${WANT[w.landed.want]}.`] : null;
   const reached = (k: Kind) => w.buildings.some((b) => b.kind === k && dwellings(w).some((h) => far(w, h, b) < Infinity));
-  if (w.t < 75 && !farm) return ['A family is coming ashore.', 'Give them a moment.'];
+  if (w.families.length === 1 && w.t < w.families[0].came + 75 && !farm) return ['A family is coming ashore.', 'Give them a moment.'];
   if (first && open?.k !== 'ask') return ['Someone wants to talk to you.', 'Click the person waving, or their plate on the left.'];
   if (first) return ['Answer them.', 'Every answer is remembered.'];
   if (!farm) return ['Build a farm.', 'Choose Farm below, then click some open grass near their tent.'];
@@ -112,9 +114,12 @@ function upgrade(w: Town, b: Building) {
 /** What a block is waiting for */
 function blockWords(w: Town, b: Building, n: number) {
   const why = trouble(w, b), next = b.level < 3 ? `${HOME[b.level + 1]}s` : '', lack = next && missing(w, blockCost(w, b), leaves(b));
+  const id = stoppedBy(w, b);
   if (why === 'path') return 'No street joins it to any work, so nobody moves in. Choose Path and join it to the rest.';
   if (why === 'food') return residents(w, b).some((p) => p.hunger >= 3) ? 'People here are going hungry. If it goes on, some will leave. The town needs more food.' : `Food is short, so nobody new comes. The town has ${Math.floor(w.goods.food)} and wants ${w.people.length * T.easeFood} in store.`;
   if (why === 'water') return `No water, so it can’t improve. Dig a well by a street near here.`;
+  if (id) return family(w, id)!.side === 'against' ? `It won’t improve while ${the(id)} are against you.` : `Nobody builds higher than a house until ${the(id)} are with you.`;
+  if (b.level === 2 && highest(w) < 3) return 'Nobody here knows how to build higher yet. A family that does will come.';
   if (n < holds(b) * 0.75) return 'More townsfolk are on their way by boat.';
   return !next ? 'It’s as good as homes get.' : lack ? `To become ${next}, it’s waiting for ${lack}.` : `It has all it needs, and will become ${next} soon.`;
 }
@@ -122,6 +127,7 @@ export function sidePanel(w: Town, open: Open): string {
   if (!open) return '';
   if (open.k === 'diary') return `${x}<h2>Diary</h2>${lines([...w.diary].filter((n) => n.k !== 'ask' && n.k !== 'placed').reverse().slice(0, 80)) || '<p>Nothing yet.</p>'}`;
   if (open.k === 'ask') return askPanel(w, open.id);
+  if (open.k === 'landed') return landedPanel(w);
   if (open.k === 'family') return familyPanel(w, open.id);
   if (open.k === 'person') {
     const p = w.people.find((o) => o.id === open.id);
@@ -139,7 +145,7 @@ export function sidePanel(w: Town, open: Open): string {
     body = b.shut ? '<p>The shutters are closed. You can pull it up.</p>' : `<p>${all.length} of ${holds(b)} people. ${esc(next)}</p><ul>${all.map((p) => `<li><button data-do="person:${p.id}">${esc(p.name)}</button></li>`).join('')}</ul>`;
   } else if (b.kind === 'block') {
     const all = residents(w, b), near = neighbourhood(w, b);
-    body = `<p>${all.length} of ${holds(b)} people, in ${T.blockHomes} homes.${near.length > 1 ? ` It’s one neighbourhood with the ${near.length === 2 ? 'block' : `${near.length - 1} blocks`} beside it: ${near.reduce((n, o) => n + residents(w, o).length, 0)} people in all.` : ''}</p><p class="${trouble(w, b) ? 'down' : 'muted'}">${esc(blockWords(w, b, all.length))}</p><ul class="names">${all.map((p) => `<li><button data-do="person:${p.id}">${esc(p.name)}</button></li>`).join('')}</ul>`;
+    body = `<p>${all.length} of ${holds(b)} people, in ${T.blockHomes} homes.${near.length > 1 ? ` It’s one neighbourhood with the ${near.length === 2 ? 'block' : `${near.length - 1} blocks`} beside it: ${near.reduce((n, o) => n + residents(w, o).length, 0)} people in all.` : ''}${estateOf(w, b) ? ` It’s part of <button data-do="family:${estateOf(w, b)}">${esc(the(estateOf(w, b)))}’ estate</button>.` : ''}</p><p class="${trouble(w, b) ? 'down' : 'muted'}">${esc(blockWords(w, b, all.length))}</p><ul class="names">${all.map((p) => `<li><button data-do="person:${p.id}">${esc(p.name)}</button></li>`).join('')}</ul>`;
   } else if (b.kind === 'church') {
     body = w.church ? '<p>Its bell rings at the end of every season.</p>' : `<p>${Math.floor((b.work / T.churchWork) * 100)}% built. ${stalled(w, b) || 'Builders are at work.'}</p>${cutLine(w, b)}<ul>${here(w).map((f) => `<li>${plate(f.id, f.side, 30)} <button data-do="family:${f.id}">${FAMILIES[f.id].name}</button> ${SIDE[f.side]}</li>`).join('')}</ul>`;
   } else {

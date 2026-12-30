@@ -13,7 +13,7 @@ test('the game log tells what the player and the town did, in order, and survive
   const text = logText(w, 'Build 1'), lines = text.split('\n').slice(4), seasons = lines.map((l) => Number(/^S(\d+) \| (town|\d+:\d\d) \| ./.exec(l)?.[1]));
   assert(!/undefined|NaN|\[object/.test(text), text);
   assert(seasons.every((n, i) => n >= (seasons[i - 1] ?? 1)), 'in order');
-  for (const part of [/build a farm/, /draw a path \(\d+ tiles?\)/, /answer the \w+ about the shop: “Yes, a /, /came ashore/, /tried to build a mine, but/]) assert.match(text, part);
+  for (const part of [/build a farm/, /draw a path \(\d+ tiles?\)/, /answer the \w+ about (?:the shop|water|work): “Yes, a /, /choose a plot for the Rosas/, /came ashore/, /tried to build a mine, but/]) assert.match(text, part);
   assert.equal(lines.filter((l) => /You said yes to/.test(l)).length, 0, 'answers are told once');
 });
 test('a town from before the log still gives its diary, answers included', () => {

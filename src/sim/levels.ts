@@ -2,6 +2,7 @@
 import { place, type Cost, type Kind } from '../data/places.ts';
 import { T } from '../data/tuning.ts';
 import { building, holds, residents, type Building, type Town } from './state.ts';
+import { strength } from './estates.ts';
 import { blocks, foodShort, trouble } from './blocks.ts';
 import { DIRT, far } from './ways.ts';
 
@@ -15,8 +16,8 @@ const wants = (what: Kind | 'upgrade'): Size | undefined => (what === 'upgrade' 
 /** Why the town can't build this yet (a key in REFUSED, words.ts), or '' when it can */
 export function locked(w: Town, what: Kind | 'upgrade'): string { const s = wants(what); return s && !reached(w, s) ? s : ''; }
 
-/** What an upgrade costs. The one place for its price: a family that makes it cheaper or dearer changes `times` here. */
-export function upgradeCost(_w: Town): Cost { const times = 1; return { tools: Math.ceil(T.upTools * times) }; }
+/** What an upgrade costs. The one place for its price: the smiths make it cheaper or dearer. */
+export function upgradeCost(w: Town): Cost { const times = { 1: T.forgeCheap, 0: 1, '-1': T.forgeDear }[strength(w, 'forge')]!; return { tools: Math.ceil(T.upTools * times) }; }
 export const upgradable = (b: Building) => place(b.kind).group === 'work' && !b.up;
 
 /** What's holding the town's growth back right now, or '' while boats bring people. 'homes': only the lack of a new block */

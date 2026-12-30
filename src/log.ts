@@ -16,6 +16,8 @@ export function describe(w: Town, c: Command): string {
   if (c.do === 'upgrade') return `upgrade a ${PLACE[building(w, c.b)?.kind ?? 'farm'][0].toLowerCase()}`;
   if (c.do === 'path') return plan(w, c.tiles).good === 'stone' ? 'pave a path' : 'draw a path';
   if (c.do === 'pull') { const kinds = [...new Set(c.tiles.map((t) => building(w, cache(w).room[t])).filter((b) => !!b))].map((b) => PLACE[b.kind][0].toLowerCase()); return `pull up ${kinds.join(', ') || 'a path'}`; }
+  if (c.do === 'plot') return w.landed?.id === c.fam ? `choose a plot for ${the(c.fam)}` : `move ${the(c.fam)} to another plot`;
+  if (c.do === 'undo') return `take back a favour to ${the(c.fam)}`;
   const a = w.asks.find((o) => o.id === c.ask);
   return a ? `answer ${the(a.fam)} about ${ABOUT[a.kind]}: “${choiceWords(c.choice, a)}”` : 'answer';
 }
@@ -23,7 +25,7 @@ export const did = (w: Town, what: string, r: Result) => say(w, r.ok ? `${what}$
 export const stock = (w: Town) => `${Object.entries(w.goods).map(([g, n]) => `${g} ${Math.floor(n)}`).join(', ')}, people ${w.people.length} (${w.people.filter((p) => !p.fam).length} townsfolk), with you ${here(w).filter((f) => f.side === 'with').length} of ${here(w).length} families`;
 
 // your own answers and buildings are already in the log, in your words
-const YOURS = new Set(['yes', 'no', 'promise', 'feud-settled', 'placed', 'pulled']);
+const YOURS = new Set(['yes', 'no', 'promise', 'feud-settled', 'placed', 'pulled', 'takenback', 'resettled']);
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 export function logText(w: Town, build: string) {
   const log = w.log ?? [], from = log[0]?.[0] ?? Infinity, season = (t: number) => `S${Math.floor(seasons(t)) + 1}`;
