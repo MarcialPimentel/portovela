@@ -1,0 +1,2 @@
+# Scripts are copied from this PC to a Linux server, which needs Linux line endings.
+*.sh text eol=lf
