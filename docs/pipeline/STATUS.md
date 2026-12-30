@@ -6,8 +6,8 @@ _Producer session: the city builder brainstorm. Updated 2026-12-29._
 | 1 | Setup | done | producer | main | GDD draft, full game plan |
 | 2 | Design | done, merged | design | PRs 1 and 2 | [02-design.md](02-design.md) |
 | 3a | Art direction | in progress, live with Marz | art | own branch | 03-art.md |
-| 3b | Tech + hosting | in progress; crowd test waits until the PC is quiet | producer | pipeline-tech | 03-tech.md |
-| 3c | Test bed plan | in progress | producer | pipeline-test-bed | test-bed.md |
+| 3b | Tech + hosting | done, PR open; crowd test not run, waits until the PC is quiet | producer | pipeline-tech, PR 4 | 03-tech.md |
+| 3c | Test bed plan | done, PR open | producer | pipeline-test-bed, PR 3 | test-bed.md |
 | 4 | Audio direction | not started | | | 04-audio.md |
 
 **Extra for this game:** every stage works from the [full game plan](../full-game-plan.md), section 7. The wrap-up checks the result against its section 1.
@@ -15,6 +15,8 @@ _Producer session: the city builder brainstorm. Updated 2026-12-29._
 ## Waiting on Marz
 
 - The look, in the art session. Marz said go on stage 3 (2026-12-29): "either way im good but make sure you're follwoing the studio workflow".
+- What happens when a family's last grown-up dies with no child (PR 3).
+- Which slower computer or Steam Deck can be used for testing (PR 4).
 
 ## Decisions so far (full list in the GDD Decision Log)
 
