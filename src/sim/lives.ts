@@ -1,17 +1,17 @@
 // Arriving, building homes, marrying, being born, growing old, handing over, leaving.
 import { FAMILIES, FIRST_NAMES, WANTS, type FamilyId } from '../data/families.ts';
-import { GROW, HOLDS, type Cost, type Kind } from '../data/places.ts';
+import { GROW, type Cost, type Kind } from '../data/places.ts';
 import { seasonSteps, T } from '../data/tuning.ts';
 import { pick, roll } from './chance.ts';
 import { findSpot, freeAround, hasWater, helped, meets } from './land.ts';
 import { goHome, goIn } from './people.ts';
-import { afford, at, building, changed, family, here, homes, inSeasons, lived, members, newId, residents, seasons, secs, spend, stage, tell, write, type Building, type Person, type Town } from './state.ts';
+import { afford, at, building, changed, family, here, holds, homes, inSeasons, lived, members, newId, residents, seasons, secs, spend, stage, tell, write, type Building, type Person, type Town } from './state.ts';
 
 export const landing = (w: Town) => { const { x, z, rows } = w.land, i = 27; return at(x + i, z + rows.findIndex((r) => r[i] === '.')); };
-export function newPerson(w: Town, fam: FamilyId, home: number, age: number, parents: number[] = []): Person {
+export function newPerson(w: Town, fam: FamilyId | undefined, home: number, age: number, parents: number[] = []): Person {
   const used = new Set(w.people.map((p) => p.name)), free = FIRST_NAMES.filter((n) => !used.has(n)), born = w.t - Math.round(age * T.life * seasonSteps());
   const p: Person = {
-    id: newId(w), name: pick(w.luck, free.length ? free : FIRST_NAMES), fam, born, dies: born + Math.round(T.life * seasonSteps() * (0.92 + roll(w.luck) * 0.2)), parents, partner: 0, home, job: 0,
+    id: newId(w), name: pick(w.luck, free.length ? free : FIRST_NAMES), ...(fam ? { fam } : {}), born, dies: born + Math.round(T.life * seasonSteps() * (0.92 + roll(w.luck) * 0.2)), parents, partner: 0, home, job: 0,
     x: 0, z: 0, doing: 'in', inside: home, goal: 0, next: -1, then: '', until: w.t + secs(2), carry: '', load: 0, meal: w.t + secs(T.meal * (0.5 + roll(w.luck))), hunger: 0,
   };
   goIn(w, p, building(w, home));
@@ -70,9 +70,9 @@ const touches = (w: Town, b: Building) => { const [x, z] = [b.tile % 256, Math.f
 /** A young couple in a full house, or in someone else's, puts up a tent of their own */
 function split(w: Town, b: Building, all: Person[]) {
   const pairs = all.filter((p) => p.partner && p.id < p.partner && all.some((q) => q.id === p.partner));
-  if (pairs.length < 2 && !(all.length > HOLDS[b.level] && b.level > 1 && pairs.length)) return;
+  if (pairs.length < 2 && !(all.length > holds(b) && b.level > 1 && pairs.length)) return;
   if (pairs.length < 2 || w.goods.wood < 8) return;
-  const p = pairs.sort((x, y) => y.born - x.born)[0], fam = p.fam, spot = findSpot(w, 'home', { fam, want: family(w, fam)?.want, by: b, street: true });
+  const p = pairs.sort((x, y) => y.born - x.born)[0], fam = p.fam!, spot = findSpot(w, 'home', { fam, want: family(w, fam)?.want, by: b, street: true });
   if (!spot) return;
   w.goods.wood -= 8;
   const home = put(w, 'home', spot, fam), q = w.people.find((o) => o.id === p.partner)!;
@@ -82,7 +82,7 @@ function split(w: Town, b: Building, all: Person[]) {
 
 /** `who` joins the other's family and house */
 export function marry(w: Town, stays: Person, goes: Person, how: 'blessed' | 'eloped' | 'joined' | 'met') {
-  const from = goes.fam, to = stays.fam;
+  const from = goes.fam!, to = stays.fam!;
   stays.partner = goes.id; goes.partner = stays.id;
   goes.fam = to; goes.home = stays.home; goes.job = 0;
   if (goes.doing !== 'wave') goHome(w, goes);
@@ -96,10 +96,10 @@ export const single = (w: Town, p: Person) => !p.partner && (stage(w, p) === 'gr
 export function matches(w: Town) {
   for (const p of [...w.people]) {
     const home = building(w, p.home);
-    if (!home || !single(w, p) || lived(w, p) < 0.28 || lived(w, p) > 0.6 || p.doing === 'wave' || w.asks.some((a) => a.who === p.id || a.otherWho === p.id)) continue;
+    if (!p.fam || !home || !single(w, p) || lived(w, p) < 0.28 || lived(w, p) > 0.6 || p.doing === 'wave' || w.asks.some((a) => a.who === p.id || a.otherWho === p.id)) continue;
     if (roll(w.luck) > T.match * (helped(w, 'tavern', home) ? 2 : 1)) continue;
-    const q = w.people.find((o) => o.fam !== p.fam && single(w, o) && o.doing !== 'wave' && Math.abs(lived(w, o) - lived(w, p)) < 0.25 && !w.feuds.some((f) => (f.a === p.fam && f.b === o.fam) || (f.b === p.fam && f.a === o.fam)) && !w.asks.some((a) => a.who === o.id || a.otherWho === o.id));
-    if (q) { if (members(w, p.fam).length > members(w, q.fam).length) marry(w, q, p, 'met'); else marry(w, p, q, 'met'); continue; }
+    const q = w.people.find((o) => o.fam && o.fam !== p.fam && single(w, o) && o.doing !== 'wave' && Math.abs(lived(w, o) - lived(w, p)) < 0.25 && !w.feuds.some((f) => (f.a === p.fam && f.b === o.fam) || (f.b === p.fam && f.a === o.fam)) && !w.asks.some((a) => a.who === o.id || a.otherWho === o.id));
+    if (q) { if (members(w, p.fam).length > members(w, q.fam!).length) marry(w, q, p, 'met'); else marry(w, p, q, 'met'); continue; }
     const c = newPerson(w, p.fam, p.home, Math.max(0.24, lived(w, p) - 0.03)), shore = landing(w);
     c.partner = p.id; p.partner = c.id; c.x = shore % 256; c.z = Math.floor(shore / 256) + 1; goHome(w, c);
     write(w, { k: 'wed-away', fam: p.fam, who: p.name, also: c.name, b: p.home, tile: shore, big: true });
@@ -109,23 +109,24 @@ export function births(w: Town) {
   for (const p of [...w.people]) {
     const q = w.people.find((o) => o.id === p.partner), home = building(w, p.home);
     if (!q || q.id < p.id || !home || q.home !== p.home || lived(w, p) > 0.66 || lived(w, q) > 0.66) continue;
-    if (w.people.filter((c) => c.parents.includes(p.id)).length >= T.children || residents(w, home).length >= HOLDS[home.level] || w.goods.food < w.people.length * 2) continue;
+    if (residents(w, home).length >= holds(home) || w.goods.food < w.people.length * 2) continue;
     if (roll(w.luck) > T.birth) continue;
     const c = newPerson(w, p.fam, p.home, 0, [p.id, q.id]);
-    write(w, { k: 'birth', fam: p.fam, who: c.name, also: p.name, what: q.name, b: home.id, big: true });
+    if (p.fam) write(w, { k: 'birth', fam: p.fam, who: c.name, also: p.name, what: q.name, b: home.id, big: true });
   }
 }
-function remove(w: Town, p: Person) {
+export function remove(w: Town, p: Person) {
   w.people.splice(w.people.indexOf(p), 1);
-  w.dead.push({ id: p.id, name: p.name, fam: p.fam, parents: p.parents, partner: p.partner, born: p.born, died: w.t });
+  if (p.fam) w.dead.push({ id: p.id, name: p.name, fam: p.fam, parents: p.parents, partner: p.partner, born: p.born, died: w.t });
   const q = w.people.find((o) => o.id === p.partner);
   if (q) q.partner = 0;
 }
 export function deaths(w: Town) {
   for (const p of [...w.people]) {
     if (w.t < p.dies || p.doing === 'wave') continue;
-    const f = family(w, p.fam), led = f?.head === p.id;
     remove(w, p);
+    if (!p.fam) continue;
+    const led = family(w, p.fam)?.head === p.id;
     write(w, { k: 'death', fam: p.fam, who: p.name, b: p.home, big: true });
     headless(w, p.fam, led ? p : undefined);
   }
@@ -151,15 +152,10 @@ export function headless(w: Town, id: FamilyId, after?: Person) {
   write(w, { k: 'relative', fam: id, who: r.name, also: after?.name, b: home.id, tile: shore, big: true });
 }
 export function sail(w: Town, p: Person, why: string, ask?: string) {
-  const id = p.fam;
+  const id = p.fam!;
   remove(w, p);
   write(w, { k: 'sail', fam: id, who: p.name, why, what: ask, tile: landing(w), big: true });
   headless(w, id);
-}
-/** Hungry people give up on the town, one at a time. The last grown-up is replaced by a relative (draft rule). */
-export function hungerLeaves(w: Town) {
-  const p = w.people.find((o) => o.hunger >= 16 && stage(w, o) !== 'child' && o.doing !== 'wave');
-  if (p) { p.hunger = 0; sail(w, p, 'hungry'); }
 }
 /** A family against you for several seasons warns you, then leaves for good, but only when another is waiting to come */
 export function goodbyes(w: Town) {

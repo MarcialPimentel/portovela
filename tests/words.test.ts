@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { askWords, choiceWords, line, reason, REASON } from '../src/data/words.ts';
+import { askWords, choiceWords, reason, REASON } from '../src/data/family-words.ts';
+import { line } from '../src/data/words.ts';
 import { choices } from '../src/sim/asks.ts';
 import { standing } from '../src/sim/feelings.ts';
 import { here } from '../src/sim/state.ts';

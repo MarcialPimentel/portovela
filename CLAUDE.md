@@ -30,4 +30,6 @@ The studio standards in `GameDev\CLAUDE.md` (its own look, feedback button, test
 - `npm run check`: types. `src/sim/` is also checked without browser types, so the rules can never touch the screen
 - `npm run test`: the rules
 - `npm run build`: the finished game, in `dist/`
+- `npm run sim -- steady 120 4`: four towns played by a stand-in player for two hours each, with no screen
+- `node --experimental-strip-types tools/speed.ts`: how long the rules take at 100, 200 and 400 people
 - `npm run walk` (after a build): a hidden browser plays from the first tent to the church by clicking and dragging, then saves and reloads. `npm run walk -- firefox` does it in Firefox

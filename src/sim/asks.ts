@@ -7,7 +7,7 @@ import { mood, remember } from './feelings.ts';
 import { findSite, findSpot, freeAround, hasWater, helped } from './land.ts';
 import { marry, put, sail, single } from './lives.ts';
 import { goHome, stroll, workers } from './people.ts';
-import { afford, apart, building, cache, changed, family, footprint, here, homes, inSeasons, isShop, lived, members, newId, seasons, secs, spend, stage, write, type Ask, type Building, type Person, type Reaction, type Town } from './state.ts';
+import { afford, apart, building, cache, changed, doorsteps, dwellings, family, footprint, here, homes, inSeasons, isShop, lived, members, newId, seasons, secs, spend, stage, W, write, type Ask, type Building, type Person, type Reaction, type Town } from './state.ts';
 import { doors, far, leaveBy, onward } from './ways.ts';
 
 type Draft = Pick<Ask, 'kind' | 'tile' | 'b' | 'what' | 'n'> & { who?: number; other?: FamilyId; otherWho?: number; weight: number };
@@ -25,18 +25,18 @@ function dirtWay(w: Town, home: Building) {
   for (let t = leaveBy(w, home, job); t >= 0; t = onward(w, t, job)) if (w.streets[t] === 1) out.push(t);
   return out.slice(0, 10);
 }
-/** Lost garden tiles whose street can go without cutting anyone off */
+/** Lost garden tiles whose street can go without cutting anyone off: without them, one piece of street must still serve every building the whole did */
 function mendable(w: Town, b: Building) {
-  const back = b.lost.filter((t) => w.streets[t]);
-  if (!back.length) return [];
-  const reach = () => w.buildings.map((x) => w.buildings.filter((y) => y !== x && far(w, x, y) < Infinity).length).join();
-  const before = reach(), kept = back.map((t) => w.streets[t]);
-  for (const t of back) delete w.streets[t];
-  changed(w);
-  const same = reach() === before;
-  back.forEach((t, i) => { w.streets[t] = kept[i]; });
-  changed(w);
-  return same ? back : [];
+  const back = b.lost.filter((t) => w.streets[t]), room = cache(w).room, sides = [-W, -1, 1, W];
+  const piece = (from: number, without: number[]) => { const out = new Set([from]); for (const t of out) for (const s of sides) if (w.streets[t + s] && !without.includes(t + s)) out.add(t + s); return out; };
+  const served = (tiles: Set<number>) => { const out = new Set<number>(); for (const t of tiles) for (const s of sides) if (room[t + s]) out.add(room[t + s]); return out; };
+  for (const t of back) {
+    const whole = piece(t, []), all = [...served(whole)], seen = new Set(back);
+    let same = !all.length;
+    for (const o of whole) if (!same && !seen.has(o)) { const p = piece(o, back), s = served(p); for (const q of p) seen.add(q); same = all.every((id) => s.has(id)); }
+    if (!same) return [];
+  }
+  return back;
 }
 function drafts(w: Town, id: FamilyId): Draft[] {
   const home = main(w, id), out: Draft[] = [], shopsHere = w.buildings.filter((b) => isShop(b.kind) && !b.shut);
@@ -46,17 +46,17 @@ function drafts(w: Town, id: FamilyId): Draft[] {
     const lacking = SHOPS.filter((s) => !shopsHere.some((b) => b.kind === s && apart(b, home) <= T.reach));
     const first = lacking.filter((s) => trade !== 'fish' && trade.includes(s)), rest = lacking.filter((s) => !first.includes(s)).sort((a, b) => shopsHere.filter((x) => x.kind === a).length - shopsHere.filter((x) => x.kind === b).length);
     const what = [...first, ...rest].slice(0, 2), tile = what.length > 1 ? findSpot(w, 'store', { by: home, street: true }) : 0;
-    if (tile) out.push({ kind: 'shop', tile, b: home.id, what, n: homes(w).filter((b) => apart(b, { kind: 'store', tile }) <= T.reach).length, weight: 3 });
+    if (tile) out.push({ kind: 'shop', tile, b: home.id, what, n: doorsteps(dwellings(w).filter((b) => apart(b, { kind: 'store', tile }) <= T.reach)), weight: 3 });
   }
   const small = homes(w, id).find((b) => b.level > 0 && b.level < 3 && b.garden.length < T.garden * (b.level + 1)), land = small ? freeAround(w, small.tile, 3).length : 0;
   if (small && land >= 2) out.push({ kind: 'room', tile: freeAround(w, small.tile, 3)[0], b: small.id, what: [], n: small.garden.length, weight: 1.4 });
-  if (home.level > 0 && !hasWater(w, home)) { const tile = findSpot(w, 'well', { by: home, street: true }); if (tile) out.push({ kind: 'water', tile, b: home.id, what: [], n: homes(w).filter((b) => !hasWater(w, b)).length, weight: 3.5 }); }
+  if (home.level > 0 && !hasWater(w, home)) { const tile = findSpot(w, 'well', { by: home, street: true }); if (tile) out.push({ kind: 'water', tile, b: home.id, what: [], n: doorsteps(dwellings(w).filter((b) => !hasWater(w, b))), weight: 3.5 }); }
   const dirt = w.goods.stone > 0 ? dirtWay(w, home) : [];
   if (dirt.length >= 5) out.push({ kind: 'pave', tile: dirt[0], b: home.id, what: [], n: dirt.length, weight: id === 'conti' ? 2.5 : 1.2 });
   for (const b of homes(w, id)) { const back = mendable(w, b); if (back.length) { out.push({ kind: 'garden', tile: back[0], b: b.id, what: [], n: back.length, weight: 3 }); break; } }
   const free = members(w, id).filter((p) => single(w, p));
   for (const p of free) {
-    const match = w.people.filter((q) => q.fam !== id && single(w, q) && !feuding(w, id, q.fam) && Math.abs(lived(w, p) - lived(w, q)) < 0.3 && members(w, q.fam).length + members(w, id).length > 4 && here(w).some((f) => f.id === q.fam));
+    const match = w.people.filter((q) => q.fam && q.fam !== id && single(w, q) && !feuding(w, id, q.fam) && Math.abs(lived(w, p) - lived(w, q)) < 0.3 && members(w, q.fam!).length + members(w, id).length > 4 && here(w).some((f) => f.id === q.fam));
     if (!match.length) continue;
     const q = pick(w.luck, match), met = helped(w, 'tavern', home) ? 2 : 1;
     out.push({ kind: 'wedding', tile: home.tile, b: home.id, who: p.id, other: q.fam, otherWho: q.id, what: [], n: 0, weight: 1.6 * met });
@@ -168,7 +168,7 @@ export function answer(w: Town, askId: number, choice: string): boolean {
 }
 /** Which of the two moves in with the other: the one whose family can spare them */
 function wed(w: Town, p: Person, q: Person, how: 'blessed' | 'eloped' | 'joined') {
-  const np = members(w, p.fam).length, nq = members(w, q.fam).length;
+  const np = members(w, p.fam!).length, nq = members(w, q.fam!).length;
   if (np > nq) marry(w, q, p, how); else marry(w, p, q, how);
 }
 function settle(w: Town, a: Ask, b?: Building, what?: string) {
@@ -189,6 +189,7 @@ function met(w: Town, a: Ask) {
   if (!home) return false;
   if (a.kind === 'farm' || a.kind === 'work') { const k = (a.what[0] ?? 'farm') as Kind; return w.buildings.some((b) => b.kind === k && far(w, home, b) < Infinity && workers(w, b) < place(k).hands!); }
   if (a.kind === 'water') return hasWater(w, home);
+  if (a.kind === 'shop') return w.buildings.some((b) => a.what.includes(b.kind) && b.grew >= a.from && apart(b, home) <= T.reach); // the player built it themselves
   if (a.kind === 'room') return home.garden.length >= T.garden * (home.level + 1);
   if (a.kind === 'pave') return a.n > 0 && doors(w, home).some((t) => w.streets[t] === 2) && !dirtWay(w, home).length;
   return false;

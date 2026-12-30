@@ -17,6 +17,6 @@ test('a church some homes cannot walk to says so', async () => {
   assert.equal(cutOff(w, c).length, 1); assert.match(sidePanel(w, { k: 'building', id: c.id }), /1 of \d+ homes has no street to here/);
   const cheat = w.buildings.find((b) => b.kind === 'farm')!, was = own.tile; // still beside a farm, so it isn't simply cut off
   cheat.tile = own.tile + 2; w.streets[own.tile + 512] = 1; w.streets[own.tile + 513] = 1; w.streets[own.tile + 514] = 1; (await import('../src/sim/state.ts')).changed(w); assert.equal(own.tile, was);
-  assert.match(goal(w, null)![0], /^1 of \d+ homes has no street to the church/);
+  w.goods.food = 5000; assert.match(goal(w, null)![0], /^1 of \d+ homes has no street to the church/);
   w.goods.stone = 0; assert.match(stalled(w, c), /no stone left/); w.goods.stone = 50; w.goods.wood = 50; w.goods.tools = 5; w.goods.food = 1; assert.match(stalled(w, c), /food is short/);
 });

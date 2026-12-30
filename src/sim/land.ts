@@ -55,7 +55,7 @@ export function meets(w: Town, fam: FamilyId, want: Want, home: { kind: Kind; ti
     case 'address': return around('home', home.tile, 1).some((t) => w.streets[t] === 2) || within(8, (b) => b.kind === 'church' || b.kind === 'well') > 0;
     case 'sea': return around('home', home.tile, 6).some((t) => ground(w, t) === '~');
     case 'work': return w.buildings.some((b) => place(b.kind).group === 'work' && apart(b, home) <= 10);
-    case 'busy': return within(9, (b) => (b.kind === 'home' && !b.shut) || isShop(b.kind)) >= 3;
+    case 'busy': return within(9, (b) => (place(b.kind).group === 'home' && !b.shut) || isShop(b.kind)) >= 3;
   }
 }
 /** The best ground for a family's home or shop. They like a street, their want, and being near `by`. Never on a garden. */

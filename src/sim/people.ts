@@ -1,28 +1,27 @@
 // Walking, working, carrying, eating. Nobody is ever stuck: anyone without a street or a job gathers by hand.
 import { FAMILIES } from '../data/families.ts';
-import { HOLDS, place, type Good } from '../data/places.ts';
-import { T } from '../data/tuning.ts';
+import { place, type Good } from '../data/places.ts';
+import { STOCK, T } from '../data/tuning.ts';
 import { roll } from './chance.ts';
 import { side } from './feelings.ts';
 import { allTiles, ground, helped } from './land.ts';
 import { afford, building, cache, centre, secs, spend, stage, tell, tx, tz, type Building, type Person, type Town } from './state.ts';
 import { DIRT, far, leaveBy, onward, wayTo } from './ways.ts';
 
-const target: Record<Good, (people: number) => number> = { food: (n) => 15 + n * 5, wood: () => 90, stone: () => 70, metal: () => 14, tools: () => 16 };
-const need = (w: Town, g: Good) => {
-  const share = w.goods[g] / target[g](w.people.length);
-  return Math.max(0, 1.5 - share) * (g === 'food' && w.goods.food < w.people.length * 1.5 ? 3 : 1);
+/** How much the town wants more of something. It falls as stock grows and never reaches nothing, so nobody stops because there's "enough". */
+export const need = (w: Town, g: Good) => {
+  const share = w.goods[g] / (STOCK[g][0] + STOCK[g][1] * w.people.length);
+  return (share < 1 ? 1.5 - share : 0.5 / share) * (g === 'food' && w.goods.food < w.people.length * 1.5 ? 3 : 1);
 };
-/** How much is enough: past this, people stop making more */
-export const plenty = (w: Town, g: Good) => Math.ceil(target[g](w.people.length) * 1.5);
 export const workers = (w: Town, b: Building) => w.people.filter((p) => p.job === b.id).length;
-const tradeOf = (p: Person, b: Building) => { const t = FAMILIES[p.fam].trade; return t !== 'fish' && t.includes(b.kind); };
+const fishes = (p: Person) => !!p.fam && FAMILIES[p.fam].trade === 'fish';
+const tradeOf = (p: Person, b: Building) => { if (!p.fam) return false; const t = FAMILIES[p.fam].trade; return t !== 'fish' && t.includes(b.kind); };
 
 /** What should this person do next? They like their family's trade, a short walk, and whatever the town is short of. */
 export function pickJob(w: Town, p: Person): number {
   const home = building(w, p.home);
   if (!home || stage(w, p) === 'child') return 0;
-  let best = 0, top = FAMILIES[p.fam].trade === 'fish' ? need(w, 'food') * 0.24 : 0;
+  let best = 0, top = fishes(p) ? need(w, 'food') * 0.24 : 0;
   for (const b of w.buildings) {
     const spec = place(b.kind);
     if (!spec.hands || b.shut) continue;
@@ -31,11 +30,12 @@ export function pickJob(w: Town, p: Person): number {
     const d = far(w, home, b);
     if (d === Infinity) continue;
     let s = 0;
-    if (spec.group === 'shop') s = b.fam === p.fam ? 3 : 0;
-    else if (spec.group === 'church') s = raising(w, b) && afford(w, PIECE) && side(w, p.fam) === 'with' && others.filter((q) => q.fam === p.fam).length < 2 && w.goods.food > w.people.length ? 2 : 0;
+    if (spec.group === 'shop') s = !b.fam || b.fam === p.fam ? 3 : 0; // the player's shops take anyone
+    else if (spec.group === 'church') s = raising(w, b) && afford(w, PIECE) && (!p.fam || (side(w, p.fam) === 'with' && others.filter((q) => q.fam === p.fam).length < 2)) && w.goods.food > w.people.length ? 2 : 0;
     else if (spec.makes) {
       if (spec.uses && !afford(w, spec.uses)) continue;
       s = (need(w, spec.makes) * (spec.load! + (tradeOf(p, b) ? 1 : 0))) / (T.workTime + (2 * d) / DIRT / T.walk);
+      if (!others.length && w.goods[spec.makes] < 1 && w.goods.food > w.people.length) s *= T.firstHand; // or farms, with their bigger loads, would always win and the church would wait on tools
     }
     if (p.job === b.id) s *= 1.2;
     if (s > top) { top = s; best = b.id; }
@@ -77,12 +77,13 @@ function drop(w: Town, p: Person, from: Building) {
   return all.map((b) => ({ b, d: far(w, from, b) })).filter((o) => o.d < Infinity).sort((a, b) => a.d - b.d || a.b.id - b.b.id)[0]?.b;
 }
 function gather(w: Town, p: Person) {
-  const fish = FAMILIES[p.fam].trade === 'fish', food = p.hunger > 1 || w.goods.food < w.people.length * 3 || (fish && need(w, 'food') > 0.3);
-  if (!food && w.goods.wood > 60) return idle(w, p); // the town has enough
+  const fish = fishes(p), low = w.goods.food < w.people.length * 3 || (fish && need(w, 'food') > 0.3);
+  const food = p.hunger > 1 || (low && !(w.goods.wood < T.handWood && roll(w.luck) < 0.5)); // or a town with no wood could never build its first farm
+  if (!food && roll(w.luck) < T.rest) return idle(w, p);
   const want = food ? (fish ? '.' : 'T.') : 'T', near = allTiles(w).filter((t) => want.includes(ground(w, t)) && Math.hypot(tx(t) - p.x, tz(t) - p.z) < 26);
   if (!near.length) return goIn(w, p, building(w, p.home), 5);
   near.sort((a, b) => Math.hypot(tx(a) - p.x, tz(a) - p.z) - Math.hypot(tx(b) - p.x, tz(b) - p.z) || a - b);
-  p.load = food ? (fish ? 4 : 2) : 1; p.carry = '';
+  p.load = food ? (fish ? T.handFish : T.handFood) : 1; p.carry = '';
   stroll(p, near[Math.floor(roll(w.luck) * Math.min(near.length, 14))], 'gather');
 }
 /** Nothing needs doing: a walk, a chat at the tavern or by the church */
@@ -127,7 +128,7 @@ function arrive(w: Town, p: Person, b: Building) {
 }
 export function stepPerson(w: Town, p: Person) {
   if (w.t >= p.meal) {
-    const home = building(w, p.home), bite = home && helped(w, 'bakery', home) ? 0.6 : 1;
+    const home = building(w, p.home), bite = home && helped(w, 'bakery', home) ? T.bite * T.baker : T.bite;
     p.meal = w.t + secs(T.meal);
     if (w.goods.food >= bite) { w.goods.food -= bite; p.hunger = Math.max(0, p.hunger - 2); } else p.hunger++;
   }
@@ -154,4 +155,3 @@ export function stepPerson(w: Town, p: Person) {
   const on = onward(w, p.next, goal);
   if (on < 0) goHome(w, p); else p.next = on;
 }
-export const holds = (b: Building) => HOLDS[b.level];
