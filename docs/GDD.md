@@ -27,10 +27,10 @@ Every feature serves at least one. When two clash, the lower number wins.
 ## Platform and session
 
 - **Platform and tech:** desktop, sold on Steam at a target of $20. Web tech like Guildie's: TypeScript, Vite and Three.js. The tech review must prove 1,000 or more moving people and settle how it's packaged for Steam.
-- **Session length:** about 30 to 60 minutes; about 10 hours for the campaign, then endless.
-- **Players:** solo.
+- **Session length:** about 30 to 60 minutes; about 10 hours to the fifth landmark, then the city keeps growing.
+- **Players:** solo, offline. No accounts or server.
 
-**Studio rules this bends:** short sessions (7) and players needing each other (10). A city builder is a long, solo game. The design session confirms the reasons or finds a better answer.
+**Studio rules this bends, agreed by Marz:** short sessions (7): a city takes hours, so asks come every two or three minutes, you can save and leave at any moment, and the diary reminds you where you were. Players needing each other (10): it's solo, so the families need each other instead.
 
 ## Loops [design]
 
@@ -65,7 +65,7 @@ Marz's order for a town: "food -> shelter -> tools -> improvements -> expansion"
 
 ## Playing alone
 
-It's a solo game.
+It's a solo, offline game.
 
 ## Look [setup brief]
 
@@ -106,6 +106,8 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Two studio rules are bent on purpose: short sessions (7) and players needing each other (10). It is a long solo game, played 30 to 60 minutes at a time | Marz | "Yes, that's right". Kept from 7: a new ask every two or three minutes, save and leave at any moment, the diary reminds you where you were. Kept from 10: the families need each other |
+| 2026-12-29 | No online part: no accounts, no server, no shared world. The in-game feedback button (studio standard 3) comes at production and is the only thing that needs a connection | Marz | "Yes, that's right" |
 | 2026-12-29 | Pillar order: "You know these people" is first, the other four keep their order. When two clash, the higher one wins | Marz | Picked "Make it first" (recommended). The town growing by itself is what Urbek already does; knowing the families is ours |
 | 2026-12-29 | After the last landmark the city keeps growing on new stretches of coast made by the game, each mixing problems already met and asking for more. Built last; the ending stands without them | Marz | "Keep growing" (recommended) over the story ending there. Marz kept building the toy to 230 people "for fun" after winning |
 | 2026-12-29 | The ending: the whole city turns out for the palazzo, then the game plays the city's story back from its diary | Claude, shown to Marz, no objection | The payoff for "the town remembers" |
