@@ -26,6 +26,7 @@ export type Town = {
   streets: Record<number, 1 | 2>; buildings: Building[]; goods: Record<Good, number>;
   people: Person[]; dead: Dead[]; families: Family[]; waiting: FamilyId[]; nextFamily: number;
   asks: Ask[]; nextAsk: number; reactions: Reaction[]; feuds: Feud[]; ties: [FamilyId, FamilyId][]; diary: Note[]; church: number;
+  played?: number; log?: [t: number, played: number, text: string][]; // for the copied game log only: the rules never read these
 };
 export type News = { k: string; fam?: FamilyId; tile?: number; b?: number };
 

@@ -1,6 +1,6 @@
 // Plays the built game hidden and muted with a real mouse, from the first tent to the church, then saves, reloads and carries on.
 // npm run walk [-- firefox] [-- <address>]. A stand-in mayor picks what to do; every choice is made by clicking and dragging.
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { firefox, type Page } from 'playwright-core';
 import { preview } from 'vite';
 import { place, type Kind } from '../src/data/places.ts';
@@ -60,6 +60,16 @@ try {
   console.log(`church at minute ${(w.t / 600).toFixed(0)} of town time, ${clicks} things done by hand, ${missed} missed, ${w.people.length} people, ${w.buildings.length} buildings`);
   if (missed > clicks * 0.05) fail('too many clicks did nothing');
   if (!(await p.locator('#cover h2').textContent())?.includes('bell')) fail('no ending'); await picture('church');
+  // a pretend clipboard, so this never touches the real one
+  const copy = async () => { await p.click('#cover [data-do=log]'); return p.evaluate(() => (window as { copied?: string }).copied ?? ''); };
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { (window as { copied?: string }).copied = t; } } }));
+  const log = await copy();
+  if (!/build a farm/.test(log) || !/new season: food/.test(log) || !/bell rang/.test(log)) fail(`the game log is missing things: ${log.slice(0, 400)}`);
+  if (shots) writeFileSync(`${shots}/log.txt`, log);
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }));
+  await p.click('#cover [data-do=log]');
+  if (!(await p.locator('#log').inputValue()).includes('bell rang')) fail('no log to copy by hand');
+  await picture('log-by-hand'); await p.click('#cover [data-do=menu]'); await picture('menu');
   await p.click('#cover [data-do=resume]');
   // how smooth is it at the village's real size, running at top speed?
   await p.evaluate(() => { const s = window.portovela.scene; Object.assign(s.goal, { x: 127, z: 126, dist: 48, yaw: 0.35, pitch: 0.9 }); }); await p.keyboard.press('3');
