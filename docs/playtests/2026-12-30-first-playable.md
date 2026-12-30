@@ -90,3 +90,7 @@ Written up for Marz to read as a proposal, `docs/next-build.md`, in its own PR.
 ## Marz on town levels
 
 > yea a lot of games will have a progression in the town, so like a new age or a new level of town based on a city hall, etc. not saying we need that but giving an example
+
+## Marz on how homes get built
+
+> i dont know if we want to mark out neighborshoods vs selecting it as a city building option.
