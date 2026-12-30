@@ -41,7 +41,8 @@ export function arrive(w: Town, id: FamilyId) {
   return true;
 }
 
-export const SPARE = 5; // what a home leaves in the stores when it grows
+/** What a home leaves in the stores when it grows: enough for you to build with. A tent may take nearly all of it. */
+export const leaves = (b: Building) => (b.level ? T.spare : 5);
 /** What a home's next stage costs. A carpenter nearby halves it */
 export const growCost = (w: Town, b: Building): Cost => Object.fromEntries(Object.entries(GROW[b.level]).map(([g, n]) => [g, Math.ceil(n * (helped(w, 'carpenter', b) ? 0.5 : 1))]));
 /** Homes go up by themselves. A tent becomes a cottage on the best ground by a street; later stages need open ground, wood and water. */
@@ -52,7 +53,7 @@ export function growHomes(w: Town) {
     split(w, b, all);
     if (b.level >= 3 || seasons(w.t - b.grew) < (b.level ? T.growEvery : 0.25) * quick) continue;
     const cost = growCost(w, b);
-    if (!afford(w, cost, SPARE)) continue;
+    if (!afford(w, cost, leaves(b))) continue;
     if (b.level === 0) {
       const want = family(w, b.fam!)!.want, spot = findSpot(w, 'home', { fam: b.fam, want, by: b, street: true, garden: 4 });
       const stays = touches(w, b) && (meets(w, b.fam!, want, b) || !spot || !meets(w, b.fam!, want, { kind: 'home', tile: spot, id: b.id }));

@@ -3,8 +3,8 @@ import { GROW, place, type Cost } from '../data/places.ts';
 import { T } from '../data/tuning.ts';
 import { roll } from './chance.ts';
 import { hasWater, helped } from './land.ts';
-import { landing, newPerson, remove, sail, SPARE } from './lives.ts';
-import { goHome } from './people.ts';
+import { landing, newPerson, remove, sail, leaves } from './lives.ts';
+import { feast, goHome } from './people.ts';
 import { afford, holds, lived, residents, seasons, secs, spend, stage, tell, tx, tz, write, type Building, type Person, type Town } from './state.ts';
 import { doors, far } from './ways.ts';
 
@@ -16,7 +16,9 @@ export function neighbourhood(w: Town, b: Building) {
   return out;
 }
 /** Too little in store for the town to take more people */
-export const foodShort = (w: Town) => w.goods.food < w.people.length * T.settleFood;
+export const foodShort = (w: Town) => w.lean;
+/** Lean times start when the store runs low and end only once it has filled again, so they don't come and go every moment */
+export function taste(w: Town) { w.lean = w.goods.food < w.people.length * (w.lean ? T.easeFood : T.settleFood); }
 export type Trouble = '' | 'path' | 'food' | 'water';
 /** The one thing holding a block back, worst first. It shows over the block and in its panel. */
 export function trouble(w: Town, b: Building): Trouble {
@@ -28,10 +30,11 @@ export function trouble(w: Town, b: Building): Trouble {
 export const blockCost = (w: Town, b: Building): Cost => Object.fromEntries(Object.entries(GROW[b.level]).map(([g, n]) => [g, Math.ceil(n * T.blockGrow * (helped(w, 'carpenter', b) ? 0.5 : 1))]));
 /** People improve their own block, a stage at a time, once it's nearly full. Without water it stays as tents. */
 export function growBlocks(w: Town) {
+  if (foodShort(w)) return; // better homes eat more, so nobody builds one the town can't feed
   for (const b of blocks(w)) {
     if (b.level >= 3 || seasons(w.t - b.grew) < T.growEvery * (helped(w, 'carpenter', b) ? 0.5 : 1) || !hasWater(w, b)) continue;
     const all = residents(w, b), cost = blockCost(w, b);
-    if (all.length < holds(b) * 0.75 || all.some((p) => p.hunger > 2) || !afford(w, cost, SPARE)) continue;
+    if (all.length < holds(b) * 0.75 || all.some((p) => p.hunger > 2) || !afford(w, cost, leaves(b))) continue;
     spend(w, cost); b.level++; b.grew = w.t;
     tell(w, { k: 'home-block', b: b.id });
   }
@@ -43,6 +46,7 @@ export function boats(w: Town) {
   w.nextBoat = w.t + secs(T.boatEvery);
   const had = (p: Person, meals: number) => p.hunger >= meals && stage(w, p) !== 'child' && p.doing !== 'wave', tired = w.people.find((p) => !p.fam && had(p, T.giveUp));
   if (tired) {
+    w.nextBoat = w.t + secs(T.leaveEvery); // slower than they come, so there's time to put it right
     for (const p of [tired, ...w.people.filter((o) => o.id === tired.partner || (o.parents.includes(tired.id) && stage(w, o) === 'child'))]) remove(w, p);
     tell(w, { k: 'townsfolk-out', tile: landing(w) });
     if (!w.diary.some((n) => n.k === 'short' && seasons(w.t - n.t) < 1)) write(w, { k: 'short', big: true });
@@ -54,7 +58,7 @@ export function boats(w: Town) {
   let b: Building | undefined, room = 0;
   for (const o of blocks(w)) { const free = holds(o) - residents(w, o).length; if (free > room && trouble(w, o) !== 'path') { b = o; room = free; } }
   if (!b) return;
-  const n = Math.min(room, 2 + Math.floor(roll(w.luck) * 3)), shore = landing(w), grown: Person[] = [];
+  const n = Math.min(room, Math.floor((2 + roll(w.luck) * 3) * feast(w))), shore = landing(w), grown: Person[] = [];
   for (let i = 0; i < n; i++) {
     const p = i < 2 ? newPerson(w, undefined, b.id, 0.25 + roll(w.luck) * 0.3) : newPerson(w, undefined, b.id, roll(w.luck) * 0.14, grown.map((o) => o.id));
     if (i < 2) grown.push(p);

@@ -27,7 +27,7 @@ test('a saved town carries on exactly as the one that never stopped', () => {
 });
 test('a save from a newer build or a broken one is refused, not guessed at', () => {
   const text = write(newTown(1));
-  assert.deepEqual(read(text.replace('"version":2', '"version":99')), { why: 'newer' });
+  assert.deepEqual(read(text.replace(/"version":\d+/, '"version":99')), { why: 'newer' });
   for (const bad of ['', '{}', 'null', text.slice(0, 900), text.replace('"people"', '"poeple"')]) assert.deepEqual(read(bad), { why: 'damaged' });
 });
 test('the first minute: a family lands, asks for a farm, gets one and eats from it', () => {

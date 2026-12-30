@@ -6,7 +6,7 @@ import { STEP, T, seasonSteps } from '../data/tuning.ts';
 export const W = 256; // tile = z * W + x. The village sits in the middle, so land can be added on any side later
 export const tx = (t: number) => t % W, tz = (t: number) => Math.floor(t / W), at = (x: number, z: number) => z * W + x;
 export type Land = { x: number; z: number; w: number; h: number; rows: string[] }; // ~ sea . sand , grass T forest R rock O ore
-export type Building = { id: number; kind: Kind; tile: number; fam?: FamilyId; level: number; garden: number[]; lost: number[]; grew: number; shut?: true; work: number; made: number; from?: number; last?: number }; // from: made when the season began. last: made in the season before
+export type Building = { id: number; kind: Kind; tile: number; fam?: FamilyId; level: number; garden: number[]; lost: number[]; grew: number; shut?: true; up?: true; work: number; made: number; from?: number; last?: number }; // from: made when the season began. last: made in the season before. up: upgraded
 export type Person = {
   id: number; name: string; fam?: FamilyId; born: number; dies: number; parents: number[]; partner: number; home: number; job: number;
   x: number; z: number; doing: 'in' | 'walk' | 'stroll' | 'work' | 'gather' | 'wave'; inside: number; goal: number; next: number; then: 'gather' | 'home' | 'wave' | 'play' | '';
@@ -24,7 +24,8 @@ export type Feud = { a: FamilyId; b: FamilyId; since: number; why: string };
 export type Town = {
   version: number; name: string; luck: { seed: number }; t: number; ids: number; land: Land;
   streets: Record<number, 1 | 2>; buildings: Building[]; goods: Record<Good, number>;
-  people: Person[]; dead: Dead[]; families: Family[]; waiting: FamilyId[]; nextFamily: number; nextBoat: number;
+  people: Person[]; dead: Dead[]; families: Family[]; waiting: FamilyId[]; nextFamily: number; nextBoat: number; most: number; lean: boolean; // lean: food is short, until the store has filled again. most: the most people it ever had, which is what opens things
+ 
   asks: Ask[]; nextAsk: number; reactions: Reaction[]; feuds: Feud[]; ties: [FamilyId, FamilyId][]; diary: Note[]; church: number;
   played?: number; log?: [t: number, played: number, text: string][]; // for the copied game log only: the rules never read these
 };
@@ -72,6 +73,8 @@ export const dwellings = (w: Town) => w.buildings.filter((b) => place(b.kind).gr
 export const doorsteps = (list: Building[]) => list.reduce((n, b) => n + (b.kind === 'block' ? T.blockHomes : 1), 0);
 /** How many people a home or a block has room for */
 export const holds = (b: Building) => HOLDS[b.level] * (b.kind === 'block' ? T.blockHomes : 1);
+/** Places for workers */
+export const hands = (b: Building) => (place(b.kind).hands ?? 0) + (b.up ? T.upHands : 0);
 export const residents = (w: Town, b: Building) => w.people.filter((p) => p.home === b.id);
 export const afford = (w: Town, c: Cost, spare = 0) => (Object.keys(c) as Good[]).every((g) => w.goods[g] >= c[g]! + spare);
 export const spend = (w: Town, c: Cost) => { for (const g of Object.keys(c) as Good[]) w.goods[g] -= c[g]!; };

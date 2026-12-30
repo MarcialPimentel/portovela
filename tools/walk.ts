@@ -12,7 +12,7 @@ import { rule } from './mayors.ts';
 const args = process.argv.slice(2), fox = args.includes('firefox'), given = args.find((a) => a.startsWith('http')), shots = args.find((a) => a.startsWith('shots='))?.slice(6), errors: string[] = [], began = Date.now();
 const server = given ? undefined : await preview({ preview: { port: 0 }, logLevel: 'error' }), url = given ?? server!.resolvedUrls!.local[0];
 const browser = fox ? await firefox.launch({ headless: true, channel: 'moz-firefox', firefoxUserPrefs: { 'media.volume_scale': '0.0' } }) : await hidden();
-const context = await browser.newContext({ viewport: { width: 1600, height: 900 } });
+const context = await browser.newContext({ viewport: { width: Number(args.find((a) => a.startsWith('wide='))?.slice(5) ?? 1600), height: 900 } });
 await noMouseLock(context);
 const p = await context.newPage(); p.setDefaultTimeout(8000);
 const seed = Number(args.find((o) => o.startsWith('town='))?.slice(5) ?? Math.floor(Math.random() * 1e6)); // printed, so a failure can be played again
@@ -25,6 +25,7 @@ const town = (page: Page): Promise<Town> => page.evaluate(() => JSON.parse(JSON.
 const see = (t: number, dist = 40) => p.evaluate(([x, z, d]) => { const s = window.portovela.scene; Object.assign(s.goal, { x, z, dist: d, yaw: 0, pitch: 1.2 }); Object.assign(s.look, s.goal); return new Promise<{ x: number; y: number }>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(s.onScreen(x, 0, z))))); }, [tx(t), tz(t), dist]);
 const where = (t: number) => p.evaluate(([x, z]) => window.portovela.scene.onScreen(x, 0, z), [tx(t), tz(t)]);
 const picture = async (name: string) => { if (shots) { mkdirSync(shots, { recursive: true }); await p.screenshot({ path: `${shots}/${name}.png` }); } };
+let upgrades = 0;
 const held = () => p.evaluate(() => window.portovela.tool);
 async function act(c: Command) {
   if (c.do === 'answer') {
@@ -36,6 +37,10 @@ async function act(c: Command) {
     await p.click(`#tools [data-do="tool:${c.kind}"]`);
     const s = await see(t); await p.mouse.move(s.x, s.y); await p.mouse.down(); await p.mouse.up();
     if (await held()) await p.keyboard.press('Escape');
+  } else if (c.do === 'upgrade') {
+    const b = (await town(p)).buildings.find((o) => o.id === c.b)!, [x, z] = place(b.kind).size;
+    for (let i = 0; i < x * z; i++) { const s = await see(b.tile + (i % x) + Math.floor(i / x) * 256); await p.mouse.click(s.x, s.y); const link = p.locator(`#side [data-do="building:${c.b}"]`), up = p.locator(`#side [data-do="upgrade:${c.b}"]`); await p.waitForTimeout(120); if (!(await up.count()) && await link.count()) { await link.first().click(); await p.waitForTimeout(120); } /* a worker stood in front of it */ if (await up.count()) { if (!upgrades++) await picture('upgrade'); await up.click(); break; } }
+    await p.keyboard.press('Escape');
   } else if (c.do === 'path') {
     const runs: number[][] = [];
     for (const t of c.tiles) { const r = runs.at(-1), e = r?.at(-1); if (r && e !== undefined && Math.abs(tx(e) - tx(t)) + Math.abs(tz(e) - tz(t)) === 1) r.push(t); else runs.push([t]); }
@@ -48,7 +53,9 @@ async function act(c: Command) {
 try {
   await p.goto(url); await p.waitForSelector('html[data-ready=yes]', { timeout: 30_000 });
   await p.click('[data-do=new]'); await p.keyboard.press('Space');
-  let w = await town(p), clicks = 0, missed = 0;
+  await p.locator('#top', { hasText: 'Shops at 30 people' }).waitFor(); // what the next size opens
+  if (!/30 people/.test(await p.textContent('#tools [data-do="tool:store"]') ?? '')) fail('a shut shop does not say when it opens');
+  let w = await town(p), clicks = 0, missed = 0; const slow = new Set<string>();
   while (!w.church) {
     if (w.t > 80 * 600) fail(`no church after 80 minutes, ${missed} of ${clicks} clicks missed, work ${w.buildings.find((b) => b.kind === 'church')?.work}, ${JSON.stringify(w.goods)}: ${JSON.stringify(w.families.map((f) => [f.id, f.side]))}`);
     if (Date.now() - began > 500_000) fail(`too slow: minute ${(w.t / 600).toFixed(0)}`);
@@ -56,9 +63,12 @@ try {
     for (const c of todo) { const before = await town(p); await act(c); clicks++; const after = await town(p); if (JSON.stringify(before.streets) + before.buildings.length + before.asks.length + before.diary.length === JSON.stringify(after.streets) + after.buildings.length + after.asks.length + after.diary.length) { missed++; if (missed < 4) console.log('missed', JSON.stringify(c), await p.textContent('#tip'), await held(), await p.locator('#cover').isVisible()); } }
     await p.evaluate(() => window.portovela.step(60));
     w = await town(p);
+    const said = /held back by (\w+)/.exec(await p.textContent('#goal') ?? '')?.[1]; if (said && !slow.has(said)) { slow.add(said); await picture(`held-${said}`); }
     if (w.t % 6000 < 60) await picture(`minute-${Math.round(w.t / 600)}`);
   }
   console.log(`church at minute ${(w.t / 600).toFixed(0)} of town time, ${clicks} things done by hand, ${missed} missed, ${w.people.length} people, ${w.buildings.length} buildings`);
+  console.log(`${upgrades} upgrades bought by hand; the screen said growth was held back by: ${[...slow].join(', ')}`);
+  if (!upgrades || !slow.size) fail('no upgrade was bought, or nothing ever held growth back');
   if (missed > clicks * 0.05) fail('too many clicks did nothing');
   if (!(await p.locator('#cover h2').textContent())?.includes('bell')) fail('no ending'); await picture('church');
   // a pretend clipboard, so this never touches the real one

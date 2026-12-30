@@ -5,9 +5,10 @@ import { T } from '../data/tuning.ts';
 import { pick, roll } from './chance.ts';
 import { mood, remember } from './feelings.ts';
 import { findSite, findSpot, freeAround, hasWater, helped } from './land.ts';
+import { locked } from './levels.ts';
 import { marry, put, sail, single } from './lives.ts';
 import { goHome, stroll, workers } from './people.ts';
-import { afford, apart, building, cache, changed, doorsteps, dwellings, family, footprint, here, homes, inSeasons, isShop, lived, members, newId, seasons, secs, spend, stage, W, write, type Ask, type Building, type Person, type Reaction, type Town } from './state.ts';
+import { afford, apart, building, cache, changed, doorsteps, dwellings, family, footprint, hands, here, homes, inSeasons, isShop, lived, members, newId, seasons, secs, spend, stage, W, write, type Ask, type Building, type Person, type Reaction, type Town } from './state.ts';
 import { doors, far, leaveBy, onward } from './ways.ts';
 
 type Draft = Pick<Ask, 'kind' | 'tile' | 'b' | 'what' | 'n'> & { who?: number; other?: FamilyId; otherWho?: number; weight: number };
@@ -42,7 +43,7 @@ function drafts(w: Town, id: FamilyId): Draft[] {
   const home = main(w, id), out: Draft[] = [], shopsHere = w.buildings.filter((b) => isShop(b.kind) && !b.shut);
   if (!home) return out;
   const grownUps = adults(w, id), trade = FAMILIES[id].trade;
-  if (grownUps.length >= 3 && home.level > 0 && here(w).length > 1 && !shopsHere.some((b) => b.fam === id)) {
+  if (!locked(w, 'store') && grownUps.length >= 3 && home.level > 0 && here(w).length > 1 && !shopsHere.some((b) => b.fam === id)) {
     const lacking = SHOPS.filter((s) => !shopsHere.some((b) => b.kind === s && apart(b, home) <= T.reach));
     const first = lacking.filter((s) => trade !== 'fish' && trade.includes(s)), rest = lacking.filter((s) => !first.includes(s)).sort((a, b) => shopsHere.filter((x) => x.kind === a).length - shopsHere.filter((x) => x.kind === b).length);
     const what = [...first, ...rest].slice(0, 2), tile = what.length > 1 ? findSpot(w, 'store', { by: home, street: true }) : 0;
@@ -70,7 +71,7 @@ function drafts(w: Town, id: FamilyId): Draft[] {
 }
 /** The workplace a family would like: their own trade first, then whatever the town hasn't got */
 function workWanted(w: Town, id: FamilyId, idle: boolean): Kind | undefined {
-  const trade = FAMILIES[id].trade, has = (k: Kind) => w.buildings.some((b) => b.kind === k), full = (k: Kind) => w.buildings.filter((b) => b.kind === k).every((b) => workers(w, b) >= place(k).hands!);
+  const trade = FAMILIES[id].trade, has = (k: Kind) => w.buildings.some((b) => b.kind === k), full = (k: Kind) => w.buildings.filter((b) => b.kind === k).every((b) => workers(w, b) >= hands(b));
   const order: Kind[] = ['farm', 'lumber', 'quarry', 'mine', 'smithy'], ok = (k: Kind) => (k !== 'mine' || has('quarry')) && (k !== 'smithy' || has('mine'));
   const own = trade === 'fish' ? undefined : trade.find((k) => order.includes(k) && ok(k) && !has(k));
   if (own) return own;
@@ -187,7 +188,7 @@ function refuse(w: Town, a: Ask, how: 'no' | 'broken' | 'silent') {
 function met(w: Town, a: Ask) {
   const home = building(w, a.b);
   if (!home) return false;
-  if (a.kind === 'farm' || a.kind === 'work') { const k = (a.what[0] ?? 'farm') as Kind; return w.buildings.some((b) => b.kind === k && far(w, home, b) < Infinity && workers(w, b) < place(k).hands!); }
+  if (a.kind === 'farm' || a.kind === 'work') { const k = (a.what[0] ?? 'farm') as Kind; return w.buildings.some((b) => b.kind === k && far(w, home, b) < Infinity && workers(w, b) < hands(b)); }
   if (a.kind === 'water') return hasWater(w, home);
   if (a.kind === 'shop') return w.buildings.some((b) => a.what.includes(b.kind) && b.grew >= a.from && apart(b, home) <= T.reach); // the player built it themselves
   if (a.kind === 'room') return home.garden.length >= T.garden * (home.level + 1);

@@ -4,7 +4,8 @@ import { seasonSteps } from '../src/data/tuning.ts';
 import { choices } from '../src/sim/asks.ts';
 import { around, beside, blocked, findSite, findSpot, ground, hasWater } from '../src/sim/land.ts';
 import { blocks, foodShort, trouble } from '../src/sim/blocks.ts';
-import { afford, apart, cache, dwellings, holds, homes, residents, stage, W, type Building, type Town } from '../src/sim/state.ts';
+import { afford, apart, cache, dwellings, hands, holds, homes, residents, stage, W, type Building, type Town } from '../src/sim/state.ts';
+import { locked, upgradable, upgradeCost } from '../src/sim/levels.ts';
 import { need, workers } from '../src/sim/people.ts';
 import { command, newTown, step, type Command } from '../src/sim/town.ts';
 import { far } from '../src/sim/ways.ts';
@@ -50,9 +51,9 @@ export function rule(w: Town, mayor: Mayor, act: Act = (c) => command(w, c).ok) 
   }
   const people = w.people.length, room = blocks(w).reduce((n, b) => n + holds(b) - residents(w, b).length, 0);
   // when people have no work: another place that makes what the town is shortest of
-  const full = (k: Kind) => w.buildings.filter((b) => b.kind === k).every((b) => workers(w, b) >= place(k).hands!), idle = w.people.filter((p) => !p.job && stage(w, p) !== 'child').length;
+  const full = (k: Kind) => w.buildings.filter((b) => b.kind === k).every((b) => workers(w, b) >= hands(b)), idle = w.people.filter((p) => !p.job && stage(w, p) !== 'child').length;
   const more = foodShort(w) && people > 9 && full('farm') ? 'farm' : idle > 2 ? (['farm', 'lumber', 'quarry', 'mine', 'smithy'] as Kind[]).filter((k) => has(w, k) && full(k)).sort((a, b) => need(w, place(b).makes!) - need(w, place(a).makes!))[0] : undefined;
-  const wanted: [Kind, number][] = [['farm', 1], ['lumber', 1], ['farm', people > 9 ? 2 : 1], ['quarry', people > 5 ? 1 : 0], ['block', room < 4 && !foodShort(w) ? blocks(w).length + 1 : 0], ['mine', people > 10 ? 1 : 0], ['smithy', people > 10 ? 1 : 0], ['church', people > 12 ? 1 : 0], ...(more ? [[more, has(w, more) + 1] as [Kind, number]] : []), ['store', Math.floor(people / 40)], ['bakery', Math.floor(people / 50)], ['carpenter', Math.floor(people / 60)], ['tavern', Math.floor(people / 60)]];
+  const wanted: [Kind, number][] = [['farm', 1], ['lumber', 1], ['farm', people > 9 ? 2 : 1], ['quarry', people > 5 ? 1 : 0], ['block', room < 4 && !foodShort(w) ? blocks(w).length + 1 : 0], ['mine', people > 10 ? 1 : 0], ['smithy', people > 10 ? 1 : 0], ['church', locked(w, 'church') ? 0 : 1], ...(more ? [[more, has(w, more) + 1] as [Kind, number]] : []), ...(locked(w, 'store') ? [] : ([['bakery', Math.floor(people / 30)], ['store', Math.floor(people / 40)], ['carpenter', Math.floor(people / 60)], ['tavern', Math.floor(people / 60)]] as [Kind, number][]))];
   if (mayor === 'famine' && w.t > 24000) { const farms = w.buildings.filter((b) => b.kind === 'farm').slice(1); if (farms.length) act({ do: 'pull', tiles: farms.map((b) => b.tile) }); for (const o of wanted) if (o[0] === 'farm') o[1] = 0; }
   const dry = [...homes(w).filter((h) => h.level > 0 && !hasWater(w, h)), ...blocks(w).filter((b) => trouble(w, b) === 'water')][0];
   // join every home to every place it can't walk to. Two streets that touch the same building aren't joined: nobody walks through it
@@ -61,6 +62,8 @@ export function rule(w: Town, mayor: Mayor, act: Act = (c) => command(w, c).ok) 
   for (const [a, b] of cut.length ? [cut[0], cut[(w.t / 20) % cut.length | 0]] : []) { const t = join(w, a, b); if (t.length) { if (w.goods.wood >= t.length) act({ do: 'path', tiles: t }); break; } }
   // what it can't pay for, or has no ground for, waits while the next thing is tried
   for (const [k, n] of wanted) if (has(w, k) < n && (build(w, k, home, act) || !afford(w, place(k).cost, 14))) break;
+  const best = locked(w, 'upgrade') || !afford(w, upgradeCost(w)) ? undefined : w.buildings.filter((b) => upgradable(b) && workers(w, b) >= hands(b)).sort((a, b) => need(w, place(b.kind).makes!) - need(w, place(a.kind).makes!))[0];
+  if (best) act({ do: 'upgrade', b: best.id });
   if (dry && w.buildings.every((b) => b.kind !== 'well' || apart(b, dry) > 4)) build(w, 'well', dry, act);
 }
 export type Report = { town: Town; church: number; heir: number; asks: number; gap: number; most: number; kinds: Record<string, number>; reacted: number; refused: number; gone: number; left: number; hungry: number };

@@ -5,7 +5,7 @@ import { STOCK, T } from '../data/tuning.ts';
 import { roll } from './chance.ts';
 import { side } from './feelings.ts';
 import { allTiles, ground, helped } from './land.ts';
-import { afford, building, cache, centre, secs, spend, stage, tell, tx, tz, type Building, type Person, type Town } from './state.ts';
+import { afford, building, cache, centre, hands, secs, spend, stage, tell, tx, tz, type Building, type Person, type Town } from './state.ts';
 import { DIRT, far, leaveBy, onward, wayTo } from './ways.ts';
 
 /** How much the town wants more of something. It falls as stock grows and never reaches nothing, so nobody stops because there's "enough". */
@@ -16,6 +16,7 @@ export const need = (w: Town, g: Good) => {
 export const workers = (w: Town, b: Building) => w.people.filter((p) => p.job === b.id).length;
 const fishes = (p: Person) => !!p.fam && FAMILIES[p.fam].trade === 'fish';
 const tradeOf = (p: Person, b: Building) => { if (!p.fam) return false; const t = FAMILIES[p.fam].trade; return t !== 'fish' && t.includes(b.kind); };
+const carries = (p: Person, b: Building) => place(b.kind).load! + (tradeOf(p, b) ? 1 : 0) + (b.up ? T.upLoad : 0);
 
 /** What should this person do next? They like their family's trade, a short walk, and whatever the town is short of. */
 export function pickJob(w: Town, p: Person): number {
@@ -26,7 +27,7 @@ export function pickJob(w: Town, p: Person): number {
     const spec = place(b.kind);
     if (!spec.hands || b.shut) continue;
     const others = w.people.filter((q) => q.job === b.id && q !== p);
-    if (others.length >= spec.hands) continue;
+    if (others.length >= hands(b)) continue;
     const d = far(w, home, b);
     if (d === Infinity) continue;
     let s = 0;
@@ -34,7 +35,7 @@ export function pickJob(w: Town, p: Person): number {
     else if (spec.group === 'church') s = raising(w, b) && afford(w, PIECE) && (!p.fam || (side(w, p.fam) === 'with' && others.filter((q) => q.fam === p.fam).length < 2)) && w.goods.food > w.people.length ? 2 : 0;
     else if (spec.makes) {
       if (spec.uses && !afford(w, spec.uses)) continue;
-      s = (need(w, spec.makes) * (spec.load! + (tradeOf(p, b) ? 1 : 0))) / (T.workTime + (2 * d) / DIRT / T.walk);
+      s = (need(w, spec.makes) * carries(p, b)) / (T.workTime + (2 * d) / DIRT / T.walk);
       if (!others.length && w.goods[spec.makes] < 1 && w.goods.food > w.people.length) s *= T.firstHand; // or farms, with their bigger loads, would always win and the church would wait on tools
     }
     if (p.job === b.id) s *= 1.2;
@@ -115,8 +116,8 @@ function finishWork(w: Town, p: Person) {
     if (raising(w, b) && afford(w, PIECE)) { spend(w, PIECE); b.work++; tell(w, { k: 'piece', b: b.id }); }
   } else if (spec.makes) {
     if (spec.uses) { if (!afford(w, spec.uses)) return; spend(w, spec.uses); }
-    p.carry = spec.makes; p.load = spec.load! + (tradeOf(p, b) ? 1 : 0);
-    if (spec.makes !== 'tools' && w.goods.tools >= 0.05) { w.goods.tools -= 0.05; p.load++; } // tools do more work, and wear out
+    p.carry = spec.makes; p.load = carries(p, b);
+    if (spec.makes !== 'tools' && w.goods.tools >= T.wear) { w.goods.tools -= T.wear; p.load++; } // tools do more work, and wear out
     b.made += p.load;
   }
 }
@@ -126,10 +127,17 @@ function arrive(w: Town, p: Person, b: Building) {
     goIn(w, p, b, long * (0.85 + roll(w.luck) * 0.3)); p.doing = 'work';
   } else goIn(w, p, b);
 }
+/** With plenty in store people live better: bigger meals, warmer homes. How many times more they use, up to `T.feast` */
+export const lavish = (w: Town, g: 'food' | 'wood' | 'stone') => Math.max(1, Math.min(T.feast, w.goods[g] / (g === 'food' ? w.people.length * T.plenty : (STOCK[g][0] + STOCK[g][1] * w.people.length) * 1.5)));
+/** Good news travels: the better people eat, the fuller the boats (blocks.ts) */
+export const feast = (w: Town) => lavish(w, 'food');
+/** What one person eats at a meal. In lean times everyone eats plainly, so a town can always climb out. */
+export const meal = (w: Town, home?: Building) => T.bite * (home && helped(w, 'bakery', home) ? T.baker : 1) * (w.lean ? 1 : (1 + T.table * (home?.level ?? 0)) * feast(w));
 export function stepPerson(w: Town, p: Person) {
   if (w.t >= p.meal) {
-    const home = building(w, p.home), bite = home && helped(w, 'bakery', home) ? T.bite * T.baker : T.bite;
+    const home = building(w, p.home), bite = meal(w, home);
     p.meal = w.t + secs(T.meal);
+    if (home?.level) for (const [g, n] of [['wood', T.fire], ['stone', T.mend]] as const) if (w.goods[g] >= T.spare + n * home.level * lavish(w, g)) w.goods[g] -= n * home.level * lavish(w, g); // better homes take more keeping. With none left they only wait longer to improve
     if (w.goods.food >= bite) { w.goods.food -= bite; p.hunger = Math.max(0, p.hunger - 2); } else p.hunger++;
   }
   if (p.doing === 'wave') return;
