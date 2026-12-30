@@ -1,10 +1,10 @@
 # Portovela: audio hand-over (stage 4)
 
-_2026-12-29. Marz: "sure lets make some simple audio". Everything here is (draft) until Marz has listened; the picks go in the [GDD's Decision Log](../GDD.md#decision-log)._
+_2026-12-29. Marz: "sure lets make some simple audio". Marz on the 12 sounds and the village loop (2026-12-30): "Keep them all". Parts marked (draft) are Claude's proposals. Picks are in the [GDD's Decision Log](../GDD.md#decision-log)._
 
 **Listen:** open [listen.html](../audio/listen.html) with a double-click. It works offline. **Files:** [samples](../audio/samples).
 
-**Claude can't hear these.** They were measured and looked at as pictures, never listened to. Marz's ears decide.
+**Claude can't hear these.** They were measured and looked at as pictures. Marz's ears decide, and Marz kept them all.
 
 ## The idea in one line (draft)
 
@@ -58,7 +58,9 @@ A prompt to paste into Suno if Marz ever wants to try it. Nothing has been gener
 
 > Instrumental. Renaissance Italian harbour village, solo lute with soft recorder answering, light hand drum, quiet viol underneath. D major, 84 bpm, sunny, neighbourly, gently playful, small room, close and dry. No vocals, no choir, no orchestra, no epic build.
 
-## What Marz should listen for
+## What to listen for in the game
+
+Marz kept every sound as it is. These are still worth a second listen once they play in the real game.
 
 1. **The gulls (1)** are the biggest risk: they're made in code, because the library has no free gulls. If they or the waves sound fake, the library has real sea recordings by FilmCow. Their licence allows use in a sold game but isn't CC0, so that needs Marz's yes. Real gulls would need a free download.
 2. **Drawing a path (8):** you'll hear it most. Is it still pleasant after a minute?

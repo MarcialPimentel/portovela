@@ -106,7 +106,7 @@ It is set in Guildie's Portovela and built on its models, by Marz's choice: "thi
 
 ## Sound
 
-Clay, wood and a lute (draft, until Marz has listened): things you touch sound like glazed clay, shutters and earth; a recorder calls when a family wants you, a lute gives your answer, and the bell is the town's voice. Nothing is told by sound alone. No music in the first playable. Sound list, licences and music plan: [pipeline/04-audio.md](pipeline/04-audio.md). Listen: [audio/listen.html](audio/listen.html).
+Clay, wood and a lute: things you touch sound like glazed clay, shutters and earth; a recorder calls when a family wants you, a lute gives your answer, and the bell is the town's voice. Nothing is told by sound alone. No music in the first playable. Sound list, licences and music plan: [pipeline/04-audio.md](pipeline/04-audio.md). Listen: [audio/listen.html](audio/listen.html).
 
 ## Scope for a first playable
 
@@ -150,6 +150,8 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | Build the first playable, with the Studio Head reviewing. The crowd test still comes before any game code. This is a go for the pre-production playable, not a move to production | Marz (the last two sentences are Claude's reading) | "proceed with the studio head and keep working until there's a palyable verison onut" |
+| 2026-12-30 | The first 12 sounds and the village loop stay as they are, with a little recorder tune for each family | Marz | "Keep them all" |
 | 2026-12-29 | Audio direction goes ahead, kept simple: a small set of real sounds to listen to. The sounds themselves are Claude's (draft) until Marz picks | Marz | "sure lets make some simple audio" |
 | 2026-12-29 | The $20 question counts for less. $20 stays the rough aim for the game's size, but it is not a pass mark at any step. Work is judged by the pillars and by Marz playing it | Marz (what it changes is Claude's reading) | "we can weigh the $20 request less" |
 | 2026-12-29 | Models are made in Blender by script, with Meshy tried for about five showpieces. Ask Marz before spending credits on each | Marz | Picked "Blender, plus Meshy for a few stars" over the recommended Blender alone |
