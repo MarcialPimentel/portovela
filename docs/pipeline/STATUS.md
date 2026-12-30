@@ -16,11 +16,10 @@ _Lead and producer: Mayor Vela (Portovela lead), the city builder brainstorm ses
 
 The audio session runs the crowd test, then builds the first playable if it passes, with the Studio Head reviewing. Marz (2026-12-30): "proceed with the studio head and keep working until there's a palyable verison onut". Still pre-production.
 
-**Website:** portovela.marz.gg, a normal public page, as soon as the first playable is reviewed and passes a hidden playthrough. Marz (2026-12-30): "not unlisted just put it up and make it live whenever it's ready and ill play it first thing in thwomonring". Set up the way Handyland is (its `docs/deploy.md`).
+**Website:** portovela.marz.gg, a normal public page, as soon as the first playable is reviewed and passes a hidden playthrough. Marz (2026-12-30): "not unlisted just put it up and make it live whenever it's ready and ill play it first thing in thwomonring". Set up the way Handyland is (its `docs/deploy.md`). Marz has added the address and the two repo secrets.
 
 ## Waiting on Marz
 
-- For the website: the `portovela` A record in SiteGround. (The two repo secrets are in.)
 - Which slower computer or Steam Deck can be used for testing (PR 4).
 
 ## Decisions so far (full list in the GDD Decision Log)
