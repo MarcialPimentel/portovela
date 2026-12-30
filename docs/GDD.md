@@ -151,6 +151,7 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | The first playable goes online at portovela.marz.gg, unlisted, as soon as it's ready: reviewed by the Studio Head and through a hidden playthrough. Anyone with the link can play. Still pre-production; nothing on Steam | Marz | "Yes, put it up", over playing it on their own PC first |
 | 2026-12-30 | When a family's last grown-up dies with no child, a relative arrives by boat and the family name lives on | Marz (treating people who leave one by one from hunger the same way is Claude's draft) | Picked "A relative arrives" (recommended) over the family being gone for good. The game is about knowing these families |
 | 2026-12-30 | Build the first playable, with the Studio Head reviewing. The crowd test still comes before any game code. This is a go for the pre-production playable, not a move to production | Marz (the last two sentences are Claude's reading) | "proceed with the studio head and keep working until there's a palyable verison onut" |
 | 2026-12-30 | The first 12 sounds and the village loop stay as they are, with a little recorder tune for each family | Marz | "Keep them all" |
