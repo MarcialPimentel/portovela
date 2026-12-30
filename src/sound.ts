@@ -13,6 +13,8 @@ export function wake() {
 }
 export const getVolume = () => volume;
 export function setVolume(v: number) { volume = v; if (ctx) out.gain.setTargetAtTime(v, ctx.currentTime, 0.03); try { localStorage.setItem('portovela:volume', String(v)); } catch { /* private window */ } }
+let loud = volume || 0.7;
+export function mute() { if (volume) { loud = volume; setVolume(0); } else setVolume(loud); }
 const last = new Map<string, number>();
 export function play(n: string, level = 1, takes = 0) {
   if (!ctx || !volume) return;

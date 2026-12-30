@@ -29,7 +29,7 @@ export function put(w: Town, kind: Kind, tile: number, fam?: FamilyId): Building
 export function arrive(w: Town, id: FamilyId) {
   const shore = landing(w), near = homes(w), by = { kind: 'home' as const, tile: near.length ? near[Math.floor(roll(w.luck) * near.length)].tile : shore - 256 * 5 };
   const spot = findSpot(w, 'home', { fam: id, want: FAMILIES[id].want, by });
-  if (!spot) return;
+  if (!spot) return false;
   const home = put(w, 'home', spot, id);
   const a = newPerson(w, id, home.id, T.arriveAge + roll(w.luck) * 0.08), b = newPerson(w, id, home.id, T.arriveAge + roll(w.luck) * 0.12);
   a.partner = b.id; b.partner = a.id;
@@ -38,6 +38,7 @@ export function arrive(w: Town, id: FamilyId) {
   for (const p of [a, b, ...kids]) { p.x = shore % 256 + roll(w.luck) * 2; p.z = Math.floor(shore / 256) + 1; goHome(w, p); }
   w.families.push({ id, want: FAMILIES[id].want, came: w.t, head: a.id, memory: [], side: 'undecided', bad: 0, warned: false, lastAsk: w.t, asked: 0 });
   write(w, { k: 'arrive', fam: id, who: a.name, also: b.name, b: home.id, tile: shore, big: true });
+  return true;
 }
 
 /** Homes go up by themselves. A tent becomes a cottage on the best ground by a street; later stages need open ground, wood and water. */
@@ -177,6 +178,7 @@ export function goodbyes(w: Town) {
 }
 export function newcomers(w: Town) {
   if (w.t < w.nextFamily || !w.waiting.length || here(w).length >= T.families || w.goods.food < 5) return;
-  arrive(w, w.waiting.shift()!);
+  if (!arrive(w, w.waiting[0])) { w.nextFamily = inSeasons(w, 0.2); return; } // no room yet: they wait and try again
+  w.waiting.shift();
   w.nextFamily = inSeasons(w, T.arriveEvery);
 }

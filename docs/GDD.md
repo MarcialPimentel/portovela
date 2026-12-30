@@ -151,6 +151,8 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | Church builders go back to other work when stone, wood or tools run out | Claude's draft, for Marz to change | They used to wait at the church, so nobody made the tools and it stopped for good |
+| 2026-12-30 | A saved town that can't be opened is moved aside and kept, never written over | Claude's draft, for Marz to change | The player loses nothing, and saving still works |
 | 2026-12-30 | The first playable has eight family names. Galli (a sun) and Serra (a key) are spares beside the six in this document | Claude's draft, for Marz to change | Weddings and families leaving need a few to spare |
 | 2026-12-30 | The first family always asks for a farm first. It's a promise only: you choose the land | Claude's draft, for Marz to change | It teaches asking and answering in the first half minute, on something the town needs anyway |
 | 2026-12-30 | When a head of family dies, the heir may care about something else. When nobody in town is free to marry, a partner comes from down the coast | Claude's draft, for Marz to change | A town of 30 has too few matches, and without this it shrank to about six people in tests |

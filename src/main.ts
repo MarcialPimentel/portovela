@@ -4,12 +4,12 @@ import { place, type Kind } from './data/places.ts';
 import { seasonSteps, STEP } from './data/tuning.ts';
 import { askWords, line, PLACE, REFUSED } from './data/words.ts';
 import * as saves from './saves.ts';
-import { blocked } from './sim/land.ts';
+import { around, blocked } from './sim/land.ts';
 import { at, building, cache, centre, footprint, homes, tx, tz, type Note, type Town } from './sim/state.ts';
 import { command, newTown, news, plan, step, type Command } from './sim/town.ts';
 import * as sound from './sound.ts';
 import { PAINT } from './theme.ts';
-import { esc, families, goal, html, sidePanel, tools, top, type Open } from './ui/panels.ts';
+import { cutOff, esc, families, goal, html, sidePanel, tools, top, type Open } from './ui/panels.ts';
 import { plate } from './ui/signs.ts';
 import { Scene } from './view/scene.ts';
 
@@ -69,16 +69,16 @@ const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60000); ret
 function cover(inner: string, kind = 'card') { covered = true; const c = $('#cover'); c.hidden = false; html(c, `<div class="${kind}" role="dialog">${inner}</div>`); c.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); }
 function title() {
   playing = false; $('#ui').hidden = true;
-  const all = saves.slots(), good = all.find((s) => 'town' in s.read), newer = all.some((s) => 'why' in s.read && s.read.why === 'newer');
-  cover(`<h1>Portovela</h1><p>You shape the town. Its families decide the rest.</p><div class="buttons">${good ? `<button data-do="load:${good.id}">Continue (${ago(good.at)})</button>` : ''}<button data-do="new">New town</button>${all.length > 1 ? '<button data-do="saves">Saved towns</button>' : ''}</div>${newer ? '<p class="down">A town here was saved by a newer build. Refresh the page to open it.</p>' : ''}<p class="muted"><small>An early build, in plain shapes. Towns are kept in this browser.</small></p>`, 'plate');
+  const all = saves.slots(), good = all.find((s) => 'town' in s.read), bad = (why: string) => all.some((s) => 'why' in s.read && s.read.why === why);
+  cover(`<h1>Portovela</h1><p>You shape the town. Its families decide the rest.</p><div class="buttons">${good ? `<button data-do="load:${good.id}">Continue (${ago(good.at)})</button>` : ''}<button data-do="new">New town</button>${all.length > (good ? 1 : 0) ? '<button data-do="saves">Saved towns</button>' : ''}</div>${bad('newer') ? '<p class="down">A town here was saved by a newer build. Refresh the page to open it.</p>' : ''}${bad('damaged') ? '<p class="down">A saved town is damaged and can’t be opened. It’s kept, and nothing else is affected.</p>' : ''}<p class="muted"><small>An early build, in plain shapes. Towns are kept in this browser.</small></p>`, 'plate');
 }
 function savesList() {
-  cover(`<h2>Saved towns</h2><ul class="lines">${saves.slots().map((s) => `<li><small>${s.id === 'hand' ? 'By hand' : s.id === 'before' ? 'Last town' : 'Automatic'}</small><span>${'town' in s.read ? `Season ${Math.floor(s.read.town.t / seasonSteps()) + 1}, ${s.read.town.people.length} people, ${ago(s.at)} <button data-do="load:${s.id}">Open</button>` : s.read.why === 'newer' ? 'Made by a newer build. Refresh the page to open it.' : 'This one is damaged and can’t be opened.'}</span></li>`).join('') || '<li>None yet.</li>'}</ul><div class="buttons"><button data-do="${playing ? 'menu' : 'title'}">Back</button></div>`);
+  cover(`<h2>Saved towns</h2><ul class="lines">${saves.slots().map((s) => `<li><small>${s.id === 'hand' ? 'By hand' : s.id === 'before' ? 'Last town' : s.id.startsWith('kept') ? 'Kept' : 'Automatic'}</small><span>${'town' in s.read ? `Season ${Math.floor(s.read.town.t / seasonSteps()) + 1}, ${s.read.town.people.length} people, ${ago(s.at)} <button data-do="load:${s.id}">Open</button>` : s.read.why === 'newer' ? 'Made by a newer build. Refresh the page to open it.' : 'This one is damaged and can’t be opened.'}</span></li>`).join('') || '<li>None yet.</li>'}</ul><div class="buttons"><button data-do="${playing ? 'menu' : 'title'}">Back</button></div>`);
 }
 function menu() {
   cover(`<h2>Paused</h2><div class="buttons" style="margin-top:12px"><button data-do="resume">Back to town</button><button data-do="save">Save now</button><button data-do="saves">Saved towns</button><button data-do="how">How to play</button><button data-do="new">New town</button><button data-do="title">Title</button></div><p><label>Sound <input type="range" id="volume" min="0" max="1" step="0.05" value="${sound.getVolume()}"></label></p>`);
 }
-const HOW = `<h2>How to play</h2><ul class="lines"><li>Draw paths with Path: drag from a home to a farm. Drag along a path again to pave it.</li><li>Families build their own homes, find work, marry and grow old. Workplaces only work when a path joins them to homes.</li><li>When someone waves, click them. Yes, not yet or no: they act on your answer, and they remember it. “Not yet” is a promise.</li><li>Click any person, building or plate to see how they feel, and why.</li><li>Win over four families to raise the church.</li><li><b>Move</b> WASD, arrows, or drag the ground. <b>Turn</b> right drag. <b>Zoom</b> wheel. <b>Pause</b> Space. <b>Speed</b> 1, 2, 3. <b>Diary</b> J. <b>Cancel</b> Escape or right click.</li></ul>`;
+const HOW = `<h2>How to play</h2><ul class="lines"><li>Draw paths with Path: drag from a home to a farm. Drag along a path again to pave it.</li><li>Families build their own homes, find work, marry and grow old. Workplaces only work when a path joins them to homes.</li><li>When someone waves, click them. Yes, not yet or no: they act on your answer, and they remember it. “Not yet” is a promise.</li><li>Click any person, building or plate to see how they feel, and why.</li><li>Win over four families to raise the church.</li><li><b>Move</b> WASD, arrows, or drag the ground. <b>Turn</b> right drag. <b>Zoom</b> wheel. <b>Pause</b> Space. <b>Speed</b> 1, 2, 3. <b>Diary</b> J. <b>Mute</b> M. <b>Cancel</b> Escape or right click.</li></ul>`;
 function finale() {
   const f = town.families.filter((o) => o.gone === undefined), best = town.diary.filter((n) => ['arrive', 'wed-blessed', 'wed-eloped', 'wed-joined', 'heir', 'relative', 'feud-settled', 'feud-tavern', 'family-gone', 'broken', 'kept', 'elsewhere', 'home-3', 'new-want'].includes(n.k)), few = best.filter((_, i) => i % Math.max(1, Math.ceil(best.length / 12)) === 0);
   cover(`<h2>The bell is ringing</h2><p>${f.filter((o) => o.side === 'with').map((o) => FAMILIES[o.id].name).join(', ')} raised the church together. This is how you all got here:</p><ul class="lines">${few.map((n) => `<li>${n.fam ? plate(n.fam, 'undecided', 28) : ''}<span>${esc(line(n))}</span></li>`).join('')}</ul><div class="buttons" style="margin-top:12px"><button data-do="resume">Keep the town going</button></div>`);
@@ -93,7 +93,8 @@ document.addEventListener('click', (e) => {
   const [what, a = '', ...rest] = b.dataset.do!.split(':');
   if (what !== 'answer' && what !== 'tool') sound.play('menu-click', 0.5, 3);
   if (what === 'speed') speed = Number(a);
-  else if (what === 'tool') { tool = tool === a ? '' : a; open = null; sound.play('menu-click', 0.5, 3); }
+  else if (what === 'mute') sound.mute();
+  else if (what === 'tool') { fixing = a === 'path' && open?.k === 'building' ? open.id : 0; tool = tool === a ? '' : a; open = null; sound.play('menu-click', 0.5, 3); }
   else if (what === 'close') open = null;
   else if (what === 'diary') open = open?.k === 'diary' ? null : { k: 'diary' };
   else if (what === 'crest') { const ask = town.asks.find((o) => o.fam === a && !o.promised); if (ask) openAsk(ask.id); else { open = { k: 'family', id: a as FamilyId }; const h = homes(town, a as FamilyId)[0]; if (h) { const c = centre(h); scene.go(c.x, c.z); } } }
@@ -104,7 +105,7 @@ document.addEventListener('click', (e) => {
   else if (what === 'menu') menu();
   else if (what === 'how') cover(`${HOW}<div class="buttons" style="margin-top:12px"><button data-do="menu">Back</button></div>`);
   else if (what === 'resume') { covered = false; $('#cover').hidden = true; }
-  else if (what === 'save') { const ok = saves.saveByHand(town); covered = false; $('#cover').hidden = true; flash(ok ? 'Saved' : 'Couldn’t save: this browser won’t allow it, or a newer build’s town is there'); if (ok) $('#tip').classList.remove('bad'); }
+  else if (what === 'save') { const ok = saves.saveByHand(town); covered = false; $('#cover').hidden = true; flash(ok ? 'Saved' : 'This browser won’t let the game save'); if (ok) $('#tip').classList.remove('bad'); }
   else if (what === 'saves') savesList();
   else if (what === 'title') { autosave(); title(); }
   else if (what === 'new') { if (playing) saves.keepBefore(town); else { const s = saves.slots().find((o) => 'town' in o.read); if (s && 'town' in s.read) saves.keepBefore(s.read.town); } start(newTown(Math.floor(Math.random() * 2 ** 31)), true); }
@@ -165,19 +166,24 @@ addEventListener('keydown', (e) => {
   if (covered) return;
   if (e.code === 'Space') { e.preventDefault(); if (speed) { before = speed; speed = 0; } else speed = before; }
   else if ('123'.includes(e.key)) speed = Number(e.key);
+  else if (e.key.toLowerCase() === 'm') { sound.wake(); sound.mute(); }
   else if (e.key.toLowerCase() === 'j') open = open?.k === 'diary' ? null : { k: 'diary' };
   else keys.add(e.code);
 });
 addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => { keys.clear(); drag = null; });
 
 // --- each frame
+function lit() {
+  const b = building(town, open?.k === 'building' ? open.id : tool === 'path' ? fixing : 0);
+  return b ? [{ tiles: cutOff(town, b).flatMap((h) => around('home', h.tile, 1)), colour: PAINT.lemon }] : [];
+}
 function preview() {
   const t = scene.tileAt(mouse.x, mouse.y), over = document.elementFromPoint(mouse.x, mouse.y) === canvas;
   if (performance.now() < flashing) { scene.hint([]); return; }
-  if (!tool || covered || t < 0 || (!over && !drag)) { scene.hint([]); tip(''); return; }
+  if (!tool || covered || t < 0 || (!over && !drag)) { scene.hint(lit()); tip(''); return; }
   if (tool === 'path') {
     const tiles = drag?.tiles ?? [t], p = plan(town, tiles), n = p.tiles.length, enough = Math.floor(town.goods[p.good]), c = cache(town), gardens = p.tiles.filter((o) => c.garden[o]);
-    scene.hint([{ tiles: tiles.filter((o) => !p.tiles.includes(o) && !town.streets[o]), colour: PAINT.bad }, { tiles: p.tiles.slice(0, enough).filter((o) => !c.garden[o]), colour: p.good === 'wood' ? PAINT.dirt : PAINT.glaze }, { tiles: gardens, colour: PAINT.lemon }, { tiles: p.tiles.slice(enough), colour: PAINT.bad }]);
+    scene.hint([...lit(), { tiles: tiles.filter((o) => !p.tiles.includes(o) && !town.streets[o]), colour: PAINT.bad }, { tiles: p.tiles.slice(0, enough).filter((o) => !c.garden[o]), colour: p.good === 'wood' ? PAINT.dirt : PAINT.glaze }, { tiles: gardens, colour: PAINT.lemon }, { tiles: p.tiles.slice(enough), colour: PAINT.bad }]);
     const owner = gardens.length ? building(town, c.garden[gardens[0]])?.fam : undefined;
     tip(owner ? `Through the ${FAMILIES[owner].name} garden! ${n} ${p.good}` : n ? `${p.good === 'stone' ? 'Pave: ' : ''}${n} ${p.good}${n > enough ? `, you have ${enough}` : ''}` : drag ? '' : 'Drag to draw', n > enough || !!owner);
   } else if (tool === 'pull') { scene.hint([{ tiles: (drag?.tiles ?? [t]).filter((o) => town.streets[o] || cache(town).room[o]), colour: PAINT.bad }]); tip('Pull up'); }
@@ -205,6 +211,7 @@ function mark() {
   else if (open?.k === 'building') { const b = building(town, open.id); scene.select(b && { ...centre(b), r: place(b.kind).size[0] * 1.5 }); }
   else if (open?.k === 'ask') { const a = town.asks.find((o) => o.id === (open as { id: number }).id); const p = a && !a.promised && town.people.find((o) => o.id === a.who), s = p && scene.crowd.seen(p); scene.select(s ? { x: s.x, z: s.z, r: 1 } : a && { x: tx(a.tile), z: tz(a.tile), r: 1.6 }); } else scene.select();
 }
+let fixing = 0; // the building whose cut-off homes stay lit while you draw them a path
 let last = 0, owed = 0, frames = 0;
 function frame(now: number) {
   requestAnimationFrame(frame);
@@ -223,7 +230,7 @@ function frame(now: number) {
   scene.draw(dt, run, dusk);
   pin();
   if (playing && frames % 6 === 0) {
-    html($('#top'), top(town, speed)); html($('#tools'), tools(town, tool)); html($('#families'), families(town));
+    html($('#top'), top(town, speed, !sound.getVolume())); html($('#tools'), tools(town, tool)); html($('#families'), families(town));
     const g = goal(town, open); $('#goal').hidden = !g; if (g) html($('#goal'), `${esc(g[0])}<small>${esc(g[1])}</small>`);
     const s = sidePanel(town, open); if (!s) open = null; $('#side').hidden = !s; html($('#side'), s);
   }

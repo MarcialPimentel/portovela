@@ -3,24 +3,27 @@ import { read, write, type Read } from './sim/save.ts';
 import type { Town } from './sim/state.ts';
 const KEY = 'portovela:', AUTO = ['auto-0', 'auto-1', 'auto-2'];
 export type Slot = { id: string; at: number; read: Read };
+const raw = (id: string) => { try { return localStorage.getItem(KEY + id); } catch { return null; } };
 function open(id: string): Slot | undefined {
-  let raw: string | null = null;
-  try { raw = localStorage.getItem(KEY + id); } catch { return; }
-  if (!raw) return;
-  try { const o = JSON.parse(raw); return { id, at: Number(o.at) || 0, read: read(o.town) }; } catch { return { id, at: 0, read: { why: 'damaged' } }; }
+  const text = raw(id);
+  if (!text) return;
+  try { const o = JSON.parse(text); return { id, at: Number(o.at) || 0, read: read(o.town) }; } catch { return { id, at: 0, read: { why: 'damaged' } }; }
 }
+const kept = () => { try { return Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}kept-`)).map((k) => k.slice(KEY.length)); } catch { return []; } };
 /** Newest first, damaged and newer ones included so the player is told about them */
-export const slots = () => [...AUTO, 'hand', 'before'].map(open).filter((s) => !!s).sort((a, b) => b.at - a.at);
-/** Never writes over a town made by a newer build */
+export const slots = () => [...AUTO, 'hand', 'before', ...kept()].map(open).filter((s) => !!s).sort((a, b) => b.at - a.at);
 function put(id: string, w: Town) {
-  const old = open(id)?.read;
-  if (old && 'why' in old && old.why === 'newer') return false;
-  try { localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), town: write(w) })); return true; } catch { return false; }
+  try {
+    const old = open(id);
+    if (old && 'why' in old.read) localStorage.setItem(`${KEY}kept-${id}-${Date.now()}`, raw(id)!); // one we can't read is moved aside, never written over
+    localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), town: write(w) }));
+    return true;
+  } catch { return false; }
 }
 export const saveByHand = (w: Town) => put('hand', w);
-/** Writes over the oldest automatic save that isn't from a newer build */
+/** Takes an empty place or the oldest one, and leaves unreadable ones until last */
 export function saveAuto(w: Town) {
-  const old = AUTO.map((id) => ({ id, s: open(id) })).filter(({ s }) => !s || !('why' in s.read) || s.read.why !== 'newer').sort((a, b) => (a.s?.at ?? 0) - (b.s?.at ?? 0))[0];
-  return !!old && put(old.id, w);
+  const age = (id: string) => { const s = open(id); return !s ? -1 : 'why' in s.read ? Infinity : s.at; };
+  return put(AUTO.map((id) => ({ id, n: age(id) })).sort((a, b) => (a.n === b.n ? 0 : a.n - b.n))[0].id, w);
 }
 export const keepBefore = (w: Town) => put('before', w);
