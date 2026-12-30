@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portovela: first sounds</title>
+<style>
+@font-face { font-family: 'Merienda'; font-weight: 700; src: url(../art/fonts/merienda-latin-700-normal.woff2) }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 500; src: url(../art/fonts/alegreya-sans-latin-500-normal.woff2) }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 800; src: url(../art/fonts/alegreya-sans-latin-800-normal.woff2) }
+/*THEME*/
+body { margin: 0; background: var(--table); color: var(--ink); font: 500 19px/1.4 var(--body) }
+main { max-width: 760px; margin: auto; padding: 28px 16px 60px }
+h1, h2 { font-family: var(--display); line-height: 1.2; margin: 0 }
+h1 { font-size: 32px }
+h2 { font-size: 21px; margin: 30px 0 10px }
+p { margin: 6px 0 0 }
+.row { display: flex; gap: 14px; align-items: center; background: var(--glaze); border: var(--line); border-radius: var(--round); box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 12px }
+.row div { flex: 1; min-width: 0 }
+.row b { font-weight: 800; font-size: 21px }
+.row span { display: block; color: var(--muted) }
+.plays { display: flex; flex-direction: column; gap: 6px }
+button { font: 800 18px var(--body); color: var(--ink); background: var(--sea); border: var(--line); border-radius: 10px; min-width: 104px; min-height: 44px; padding: 4px 12px; cursor: pointer }
+button.on { background: var(--lemon) }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+@media (max-width: 480px) { .row { flex-wrap: wrap } .row div { flex-basis: 100% } .plays { flex-direction: row; flex-wrap: wrap } }
+</style>
+<main>
+<h1>Portovela: first sounds</h1>
+<p>Start the village first and leave it on. Then play the others over it, the way you'd hear them in the game. Tell Claude the numbers you'd change and what's wrong in your own words, like "3 is too sad".</p>
+<div id="list"></div>
+</main>
+<script>
+const SOUNDS = {/*SOUNDS*/}
+const click = ['menu-click-1', 'menu-click-2', 'menu-click-3']
+const path = [1, 2, 3, 4].map((n) => 'draw-path-' + n)
+// each button: [label, takes, how many to play, seconds between them]
+const LIST = [
+  ['The village'],
+  ['Village by the sea', 'Plays all the time. Waves, gulls and a distant bell, 48 seconds, round and round. Listen for: do the gulls sound like gulls, and can you hear where it starts again?', ['Play', ['village-loop'], 'loop']],
+  ['Talking with families'],
+  ['Someone wants to ask you something', 'A soft recorder call when they start waving. Each family has its own little tune, so you could learn who it is without looking. Listen for: do you like a tune each, or should there be one call for everyone?', ['Rosa', ['someone-waves-rosa']], ['Marino', ['someone-waves-marino']], ['Ferro', ['someone-waves-ferro']]],
+  ['You say yes', 'A warm strum on a lute.', ['Play', ['answer-yes']]],
+  ['You say not yet', 'Three notes that stop before the tune is finished, because you have made a promise.', ['Play', ['answer-not-yet']]],
+  ['You say no', 'Two low notes going down. Listen for: it should feel a little sad, not like an error.', ['Play', ['answer-no']]],
+  ['A family comes over to you', 'Shutters open, the lute climbs, one small bell.', ['Play', ['family-with-you']]],
+  ['A family turns against you', 'Shutters bang closed, then their plate is turned round to its bare back.', ['Play', ['family-against-you']]],
+  ['Building'],
+  ['Drawing a path', 'A soft patter of earth that follows the cursor. You will hear this more than anything else. Listen for: could you hear it for an hour?', ['Play', path, 12, .11]],
+  ['Placing a workplace', 'A thump and a puff of dust.', ['Play', ['place-building']]],
+  ['A home goes up', 'Hammer taps, two roof tiles, a short pluck.', ['Play', ['home-goes-up']]],
+  ['The town remembers'],
+  ['A birth in the diary', 'A page turns and two small bells ring.', ['Play', ['diary-birth']]],
+  ['The season ends', 'The evening bell and a slow lute, as the windows light up.', ['Play', ['season-ends']]],
+  ['Menus'],
+  ['Menu click', 'A clink of glazed clay.', ['Once', click], ['A few', click, 5, .32]],
+]
+let audio, village
+const ready = {}
+const load = (name) => ready[name] ??= audio.decodeAudioData(Uint8Array.from(atob(SOUNDS[name]), (c) => c.charCodeAt(0)).buffer)
+const pick = (takes, last) => { const rest = takes.filter((t) => t !== last); return (rest.length ? rest : takes)[Math.floor(Math.random() * (rest.length || takes.length))] }
+async function play(button, takes, times = 1, gap = 0) {
+  audio ??= new AudioContext()
+  audio.resume()
+  if (times === 'loop' && village) { village.stop(); village = null; button.textContent = 'Play'; button.classList.remove('on'); return }
+  const buffers = Object.fromEntries(await Promise.all(takes.map(async (t) => [t, await load(t)])))
+  if (times === 'loop' && village) return
+  let last
+  for (let i = 0; i < (times === 'loop' ? 1 : times); i++) {
+    const node = audio.createBufferSource()
+    node.buffer = buffers[last = pick(takes, last)]
+    node.connect(audio.destination)
+    if (times === 'loop') { node.loop = true; village = node; button.textContent = 'Stop'; button.classList.add('on') }
+    else if (takes.length > 1) node.playbackRate.value = .95 + Math.random() * .1
+    node.start(audio.currentTime + i * gap)
+  }
+}
+let number = 0
+for (const [name, text, ...buttons] of LIST) {
+  if (!text) { const h = document.createElement('h2'); h.textContent = name; list.append(h); continue }
+  const row = document.createElement('div'), words = document.createElement('div'), plays = document.createElement('p')
+  row.className = 'row'; plays.className = 'plays'
+  const title = document.createElement('b'), about = document.createElement('span')
+  title.textContent = `${++number}. ${name}`; about.textContent = text
+  words.append(title, about)
+  for (const [label, ...what] of buttons) {
+    const b = document.createElement('button')
+    b.textContent = label; b.setAttribute('aria-label', `${label}: ${name}`); b.onclick = () => play(b, ...what)
+    plays.append(b)
+  }
+  row.append(words, plays); list.append(row)
+}
+</script>
+</html>

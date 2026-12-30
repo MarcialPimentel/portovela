@@ -104,6 +104,10 @@ It's a solo, offline game.
 
 It is set in Guildie's Portovela and built on its models, by Marz's choice: "this hsould be in the guildie universe and use their models". That is the stated reason for sharing a look (studio standard 2).
 
+## Sound
+
+Clay, wood and a lute (draft, until Marz has listened): things you touch sound like glazed clay, shutters and earth; a recorder calls when a family wants you, a lute gives your answer, and the bell is the town's voice. Nothing is told by sound alone. No music in the first playable. Sound list, licences and music plan: [pipeline/04-audio.md](pipeline/04-audio.md). Listen: [audio/listen.html](audio/listen.html).
+
 ## Scope for a first playable
 
 About an hour, in plain shapes: the village, from the first tent to the church.
@@ -146,6 +150,7 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Audio direction goes ahead, kept simple: a small set of real sounds to listen to. The sounds themselves are Claude's (draft) until Marz picks | Marz | "sure lets make some simple audio" |
 | 2026-12-29 | The $20 question counts for less. $20 stays the rough aim for the game's size, but it is not a pass mark at any step. Work is judged by the pillars and by Marz playing it | Marz (what it changes is Claude's reading) | "we can weigh the $20 request less" |
 | 2026-12-29 | Models are made in Blender by script, with Meshy tried for about five showpieces. Ask Marz before spending credits on each | Marz | Picked "Blender, plus Meshy for a few stars" over the recommended Blender alone |
 | 2026-12-29 | A short evening as each season ends, about 20 seconds (to tune): windows light up for families who are with you | Marz | Picked "A short evening each season" (recommended) over big moments only or a setting |
