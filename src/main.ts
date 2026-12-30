@@ -1,9 +1,9 @@
 import './ui/style.css';
+import { describe, did, logText, say, stock } from './log.ts';
 import { FAMILIES, type FamilyId } from './data/families.ts';
 import { place, type Kind } from './data/places.ts';
 import { seasonSteps, STEP } from './data/tuning.ts';
 import { askWords, line, PLACE, REFUSED } from './data/words.ts';
-import { describe, did, logText, say, stock } from './log.ts';
 import * as saves from './saves.ts';
 import { around, blocked } from './sim/land.ts';
 import { at, building, cache, centre, footprint, homes, tx, tz, type Note, type Town } from './sim/state.ts';
