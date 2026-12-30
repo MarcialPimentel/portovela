@@ -144,6 +144,7 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | The look is **painted majolica**: the city as a scene painted on an Italian plate, with white walls, a cobalt sea, orange roofs and thin blue ink lines. It must stay Italian, never Greek: no flat white roofs, no blue domes | Marz | Picked "C. Painted majolica" over the recommended "Morning fresco" and "Golden hour", from pictures of the same town in all three. It is the one least like Guildie |
 | 2026-12-29 | Two rules against dead ends (draft): people without work gather a little wood and food by hand, and a family only leaves when another is waiting to take its place, about two seasons later | Claude, not yet seen by Marz | The Studio Head's review of PR 1 found that wood spent on paths, or too many families leaving, could leave a player stuck with no game over to end it |
 | 2026-12-29 | The design is a go. The $20 question stays open. The Studio Head reviews this design PR and is in charge of merging it | Marz | "let's go. give it to the studio head who will review and then will be in charge of merging." |
 | 2026-12-29 | Other city builders, Urbek included, are background, not a target. No feature is added, dropped or changed just to differ from one; the pillars decide | Marz | "dont weight the consideration against urbek too much or we'll start making anti-patterns just to go against it" |
