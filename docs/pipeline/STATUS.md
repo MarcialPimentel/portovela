@@ -4,7 +4,7 @@ _Producer session: the city builder brainstorm. Updated 2026-12-29._
 | # | Stage | State | Session | Branch / PR | Output |
 |---|---|---|---|---|---|
 | 1 | Setup | done | producer | main | GDD draft, full game plan |
-| 2 | Design | done, waiting for the Studio Head to review and merge | design | claude/design-065ee6, [open PRs](https://github.com/MarcialPimentel/portovela/pulls) | [02-design.md](02-design.md) |
+| 2 | Design | done, merged 2026-12-29 | design | [PR 1](https://github.com/MarcialPimentel/portovela/pull/1) | [02-design.md](02-design.md) |
 | 3a | Art direction | not started | | | 03-art.md |
 | 3b | Tech + hosting | not started | | | 03-tech.md |
 | 3c | Test bed plan | not started | | | test-bed.md |
