@@ -62,6 +62,8 @@ Length of a season and of a life; time between asks and how many wait at once; h
 - A parent dies and the child wants something else.
 - Too few families for the church, then winning one back.
 - A family leaves and a new one moves in.
+- All the wood spent on paths before a lumber camp is reachable: the town must recover by itself.
+- Every family turned against you: four of six must still be reachable for the church.
 - The middle districts opened in each order.
 - A big, stable city left alone for ten minutes: does anything happen?
 

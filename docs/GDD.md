@@ -72,6 +72,11 @@ Only what the first playable needs. Details marked (draft) are Claude's and can 
 
 **How a family feels about you (draft):** with you, undecided, or against you, shown by its crest and its shutters, never as a number. Click the crest for the reasons. Kept promises, good answers and a met want move it up; refusals, broken promises and unmet needs move it down. "With you" is what the church counts. A family that stays against you for several seasons warns you, then leaves.
 
+**No dead ends (draft).** With no game over, the player must always have a way forward:
+
+- **Wood:** anyone without work gathers a little driftwood and food by hand, slowly and without needing a path. Spending every last plank on paths costs time, never the town.
+- **Families:** a new family arrives about two seasons after one leaves, undecided about you. A family only leaves when another is waiting to take its place; otherwise it stays, shutters closed, and can still be won back. So there are always enough families to reach four of six for the church, or eight of 12 in the full game. The first playable needs two spare families beyond its six.
+
 **Starting numbers (draft, all to tune):** a season is about 2.5 minutes; a life is about 45 minutes in the first playable and two to three hours in the full game; show stages of life (child, young, grown, elder), never years. Food, wood, metal, tools and walking speeds start from the toy's numbers block.
 
 **Controls (draft):** left click to select or place, left drag to draw, right click or Escape to cancel, right drag to turn the camera, wheel to zoom, WASD or screen edge to move, Space to pause, 1 to 3 for speed.
@@ -139,6 +144,7 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Two rules against dead ends (draft): people without work gather a little wood and food by hand, and a family only leaves when another is waiting to take its place, about two seasons later | Claude, not yet seen by Marz | The Studio Head's review of PR 1 found that wood spent on paths, or too many families leaving, could leave a player stuck with no game over to end it |
 | 2026-12-29 | The design is a go. The $20 question stays open. The Studio Head reviews this design PR and is in charge of merging it | Marz | "let's go. give it to the studio head who will review and then will be in charge of merging." |
 | 2026-12-29 | Other city builders, Urbek included, are background, not a target. No feature is added, dropped or changed just to differ from one; the pillars decide | Marz | "dont weight the consideration against urbek too much or we'll start making anti-patterns just to go against it" |
 | 2026-12-29 | The first playable starts with six kinds of ask (shop, room to grow, water, change a path, wedding or feud, work for a grown child) and four shops (bakery, tavern, carpenter, store) | Marz | "Yes, start with those" (recommended) |
