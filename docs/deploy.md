@@ -10,7 +10,7 @@ Marz said "not unlisted just put it up and make it live whenever it's ready" on 
 
 1. **The address (Marz, done 2026-12-30):** an **A** record in SiteGround named `portovela`, pointing at the server.
 2. **GitHub's key (Marz, done 2026-12-30):** two repo secrets, `DROPLET_HOST` and `DROPLET_SSH_KEY`.
-3. **Add Portovela to the server (Studio Head, on Marz's yes).** Check that the server has at least 500 MB of memory free and a load under 0.7, and that nobody is mid-match. Then:
+3. **Add Portovela to the server (Studio Head, done 2026-12-30; mirrored in hub PR 18).** For the record, or to do it again: check that the server has at least 500 MB of memory free and a load under 0.7, and that nobody is mid-match. Then:
 
    ```bash
    scp deploy/hub/add-to-hub.sh deploy@<server IP>:/opt/hub/add-portovela.sh
