@@ -14,7 +14,7 @@ You are the mayor of a small harbour town. You shape its streets, work and water
 - **The ending** plays the city's story back from its diary. Then the coast goes on, made by the game.
 - **Size:** about 10 hours, 40 things to place, 8 goods, 12 shops, 10 kinds of ask.
 
-**Why it could be worth $20:** a whole town economy plus people you follow for generations, ending in a story that is only yours. **Not proven.** The first playable and the art have to show it.
+**Why it could be worth $20:** a whole town economy plus people you follow for generations, ending in a story that is only yours. $20 is a rough aim for its size, not a pass mark (Marz, 2026-12-29).
 
 ## Pillars, in order
 
@@ -42,7 +42,7 @@ The village, first tent to church, about an hour, in plain shapes. The full in a
 
 ## Greenlight
 
-Marz: "let's go." Every line passed except "worth $20", which stays open. Multiplayer doesn't apply. This is a yes to the design, not to production.
+Marz: "let's go." Every line passed except "worth $20", which Marz later made background, not a pass mark. Multiplayer doesn't apply. This is a yes to the design, not to production.
 
 ## Online
 
@@ -76,7 +76,6 @@ Length of a season and of a life; time between asks and how many wait at once; h
 | Question | Who answers it |
 |---|---|
 | Do players care which family is which? | Marz, playing the first playable |
-| Is it worth $20? | Marz, after the first playable and the look |
 | Can web tech run 1,000 people on one map, and how is it packaged for Steam? | Tech review |
 | Final name, price and release date | Marz |
 

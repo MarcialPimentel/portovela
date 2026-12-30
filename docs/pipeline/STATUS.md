@@ -1,5 +1,5 @@
 # Portovela — pipeline status
-_Producer session: the city builder brainstorm. Updated 2026-12-29._
+_Lead and producer: Mayor Vela (Portovela lead), the city builder brainstorm session. Updated 2026-12-29._
 
 | # | Stage | State | Session | Branch / PR | Output |
 |---|---|---|---|---|---|
@@ -10,7 +10,7 @@ _Producer session: the city builder brainstorm. Updated 2026-12-29._
 | 3c | Test bed plan | done, merged; target bands stay proposed until Marz has played and agreed them | producer | PR 3 | [test-bed.md](../test-bed.md) |
 | 4 | Audio direction | ready, needs Marz's go | | | 04-audio.md |
 
-**Extra for this game:** every stage works from the [full game plan](../full-game-plan.md), section 7. The wrap-up checks the result against its section 1.
+**Extra for this game:** every stage works from the [full game plan](../full-game-plan.md), section 7. The wrap-up checks the result against the pillars; the price is background.
 
 ## Waiting on Marz
 
@@ -20,6 +20,6 @@ _Producer session: the city builder brainstorm. Updated 2026-12-29._
 
 ## Decisions so far (full list in the GDD Decision Log)
 
-- $20 on Steam, full game designed first. Web tech like Guildie. Guildie's world and models.
+- About $20 on Steam as a rough aim, not a pass mark. Full game designed first. Web tech like Guildie. Guildie's world and models.
 - The look: painted majolica, with a painted plate for every family (Marz, 2026-12-29).
 - One growing city in five districts, about 12 families over about four generations, solo and offline. First playable: the whole village, about an hour, in plain shapes.
