@@ -107,6 +107,8 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Each kind of shop has its own job and helps only the streets around it (a bakery: homes nearby eat less; a tavern: feuds nearby heal). The homes it would help light up while you choose | Marz | Picked "Streets around it" (recommended) over the whole city, where one best shop would win every time |
+| 2026-12-29 | About 12 kinds of shop, not 18 | Claude, shown to Marz, no objection | Twelve that feel different beat 18 with filler |
 | 2026-12-29 | Streets cost both land and goods. Land: a home needs open ground behind it to grow, so paving a garden keeps it small, and the family remembers. Gardens about to be paved light up while you draw | Marz | "let's do both" (land alone was recommended). In the toy, streets were free and the middle of town became one slab |
 | 2026-12-29 | How the goods part works: a dirt path costs a little wood, paving it later costs more and makes trips faster. No upkeep. Pulling a street up costs nothing | Claude, to confirm with Marz | A high price early would stop new players drawing, which is the fun part |
 | 2026-12-29 | People grow old and die, quietly and only of old age. Hungry or unhappy people leave instead. Homes and shops pass to a child, who may want something else. Start at about four generations in a full game, a life being two to three hours of play (a guess, to tune) | Marz | Picked "Grow old and die" (recommended) over grown-ups staying for good. It keeps old streets changing and gives "the town remembers" weight |
