@@ -8,13 +8,14 @@ _Lead and producer: Mayor Vela (Portovela lead), the city builder brainstorm ses
 | 3a | Art direction | done, merged | art | PR 7 | [03-art.md](03-art.md) |
 | 3b | Tech + hosting | done, merged; crowd test not run, waits until the PC is quiet, and must run with the art's ink lines on. No game code before it passes | producer | PR 4 | [03-tech.md](03-tech.md) |
 | 3c | Test bed plan | done, merged; target bands stay proposed until Marz has played and agreed them | producer | PR 3 | [test-bed.md](../test-bed.md) |
-| 4 | Audio direction | ready, needs Marz's go | | | 04-audio.md |
+| 4 | Audio direction | in progress; a small set of real sounds for Marz to hear, then the plan | audio | own branch | 04-audio.md |
 
 **Extra for this game:** every stage works from the [full game plan](../full-game-plan.md), section 7. The wrap-up checks the result against the pillars; the price is background.
 
 ## Waiting on Marz
 
-- The go on audio direction (stage 4).
+- Which sounds to keep, in the audio session. Marz's go (2026-12-29): "sure lets make some simple audio".
+- The go to run the crowd test, now that the PC is quiet.
 - What happens when a family's last grown-up dies with no child (PR 3).
 - Which slower computer or Steam Deck can be used for testing (PR 4).
 
