@@ -138,7 +138,7 @@ export function stakes(w: Town, a: Ask): Stake[] {
     case 'wedding': return [up(a.fam, 'wedding'), up(a.other!, 'wedding'), down('town', 'feast')];
     case 'feud': return [up(a.fam, 'sided'), down(a.other!, 'sided', { other: a.fam }), up(a.other!, 'sided'), down(a.fam, 'sided', { other: a.other })];
     case 'work': return [up(a.fam, 'work'), up('town', 'work'), ...noisy(a.what[0] as Kind)];
-    default: return [up(a.fam, a.kind), up('town', a.kind), ...(other ? [down(other, a.kind)] : []), ...(a.kind === 'field' ? [down('town', 'field', { n: a.n })] : []), ...(a.kind === 'beach' ? beach(w, a.tile).going.map((b) => down(b.fam ?? 'town', `lose-${b.kind}`)) : [])];
+    default: return [up(a.fam, a.kind), up('town', a.kind), ...(other ? [down(other, a.kind)] : []), ...(a.kind === 'field' ? [down('town', 'field', { n: a.n })] : []), ...(a.kind === 'hush' ? [down('town', 'hush')] : []), ...(a.kind === 'beach' ? beach(w, a.tile).going.map((b) => down(b.fam ?? 'town', `lose-${b.kind}`)) : [])];
   }
 }
 

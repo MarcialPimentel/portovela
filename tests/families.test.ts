@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { REASON } from '../src/data/family-words.ts';
+import { REASON, TOWN } from '../src/data/family-words.ts';
 import { LEADS, leads, RIVAL, type FamilyId, type Lead } from '../src/data/families.ts';
 import { T } from '../src/data/tuning.ts';
 import { stakes, takeBack } from '../src/sim/asks.ts';
-import { blocks } from '../src/sim/blocks.ts';
+import { blockCost, blocks } from '../src/sim/blocks.ts';
 import { boatShare, estateOf, favourOf, helpFrom, highest, leader, seat, stoppedBy } from '../src/sim/estates.ts';
 import { standing } from '../src/sim/feelings.ts';
 import { lacks } from '../src/sim/land.ts';
@@ -56,6 +56,15 @@ test('each family is good for something with you, and costs you something agains
   const [more, usual, fewer] = try3('sea', () => boatShare(w)); assert(more > usual && usual > fewer);
   const [cheap, price, dear] = try3('forge', tools); assert(cheap < price && price < dear);
   assert.deepEqual(try3('quiet', () => highest(w)), [3, 2, 1]);
+});
+test('three favours help the whole town, and the ask says so in the numbers the rules use', () => {
+  const w = play(7, 'steady', 45).town, off = { kind: 'farm' as const, tile: 0 }, grant = (kind: 'field' | 'beach' | 'hush') => { w.favours = [{ fam: leader(w, { field: 'fields', beach: 'sea', hush: 'quiet' }[kind] as Lead)!.id, kind, tiles: [], b: 0 }]; };
+  const farm = { ...w.buildings.find((b) => b.kind === 'farm')!, ...off }, block = blocks(w).find((b) => b.level < 3)!; w.favours = [];
+  assert.notEqual(estateOf(w, farm), leader(w, 'fields')!.id); const load = helpFrom(w, farm), boats = boatShare(w), cost = blockCost(w, block);
+  grant('field'); assert.equal(helpFrom(w, farm), load + T.fieldLoad);
+  grant('beach'); assert.equal(boatShare(w), boats + T.beachBoats);
+  grant('hush'); for (const [g, n] of Object.entries(blockCost(w, block))) assert(n <= Math.ceil(cost[g as 'wood']! * T.hushCheap) && n < cost[g as 'wood']!, g);
+  assert.match(TOWN.field, /every farm in town brings in 1 more/); assert.match(TOWN.beach, /60% more people/); assert.match(TOWN.hush, /50% less/);
 });
 test('a block on an estate stops improving while its family is against you, and goes on after', () => {
   const w = play(7, 'steady', 45).town; for (const f of here(w)) f.side = 'with';
