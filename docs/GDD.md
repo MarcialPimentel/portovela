@@ -34,14 +34,14 @@ You set a town up well, step back, and it comes alive in ways you didn't plan bu
 
 | Loop | Type | What the player does |
 |---|---|---|
-| **Micro** (about 15 seconds) | Management / Logistics (draft) | Notice what a family or street needs → change something → see the town react |
-| **Macro** (across sessions) | Tycoon (draft) | Grow a town until it raises its landmark → open the next town on the coast |
-| **Social or endgame** (optional) | | Endless mode on generated coasts (draft) |
+| **Micro** (about 15 seconds) | Management / Logistics | Notice what a family or street needs → answer an ask, draw a street or build a workplace → see the town react |
+| **Macro** (across sessions) | Tycoon | Win over enough families and stock enough goods → raise the landmark together → open the next district |
+| **Endgame** | Tycoon | After the palazzo, new stretches of coast made by the game |
 
-- **Hand-off:** exactly what the micro-loop earns that the macro-loop spends.
-- **Sinks:** what takes it back out of the game for good. The toy had none late on: Marz ended with 12,600 food.
-- **The bottleneck:** where the pressure is meant to be (space, time, odds, attention).
-- **Known trap:** the failure mode the loop guide lists for each type chosen, and how we avoid it.
+- **Hand-off:** families on your side, plus goods. Answering asks and running the town earns both; a landmark needs both (start at 8 of 12 families).
+- **Sinks:** feeding landmark builders, stone for landmarks, paving, workplace upgrades, and what each new district takes from the old city. The port buys any spare good. The toy had no sinks late on: Marz ended with 12,600 food.
+- **The bottleneck (draft):** land and working hands. Streets, gardens and workplaces compete for the same ground, and a new district pulls workers out of the old one.
+- **Known traps:** Management: too much to look after. One family waiting at a time, never more than three, and families run their own homes and shops. Tycoon: dead time waiting for stock. Time can be sped up (draft), and asks keep coming while stock builds.
 
 ## Core mechanics [design]
 
@@ -50,7 +50,7 @@ Only what the first playable needs.
 1. **<Main verb>:** what it does, the inputs, and what makes it feel good (sound, shake, hitstop).
 2. **<Second verb>:** what it does and what it changes.
 
-**Failure and reset:** what happens when the player loses, what they lose, what they keep, how fast they're playing again, and what makes it funny.
+**Failure and reset:** there is no game over. Hungry or unhappy people leave, and a family you fail badly enough sails away for good. You lose their hands on the next landmark; you keep the city and their shuttered houses, and a new family moves in later. Play never stops.
 
 ## The player's path [design]
 
@@ -85,9 +85,6 @@ It's a solo game.
 
 | Question | Who answers it | Needed by |
 |---|---|---|
-| What do families ask for, and how does the town remember your answers? | Design session | First playable |
-| What is spare stock worth late in a town? | Design session | First playable |
-| What makes streets cost something, so towns don't become one slab? | Design session | First playable |
 | What does ours do better than Urbek? | Marz and the design session | Before design ends |
 | Final name, price and release date | Marz | Steam page |
 
@@ -107,6 +104,8 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | After the last landmark the city keeps growing on new stretches of coast made by the game, each mixing problems already met and asking for more. Built last; the ending stands without them | Marz | "Keep growing" (recommended) over the story ending there. Marz kept building the toy to 230 people "for fun" after winning |
+| 2026-12-29 | The ending: the whole city turns out for the palazzo, then the game plays the city's story back from its diary | Claude, shown to Marz, no objection | The payoff for "the town remembers" |
 | 2026-12-29 | Asks happen out in the streets: someone from the family stands at the spot and waves, you click and talk about it while looking at it. Nothing pops up or stops the game. They wait a season, then decide for themselves, and the family remembers that as your answer | Marz | Picked "Out in the streets" (recommended) over asks on screen. Tackles the top design risk, asks that feel like pop-ups |
 | 2026-12-29 | A small row of family crests at the screen edge lights up when a family is waiting; click one and the camera goes there. Usually one family waiting, never more than three, a new ask about every two or three minutes (to tune) | Claude, shown to Marz, no objection | Stops you missing people in a big city |
 | 2026-12-29 | The economy gets more intricate as the city grows. In the village only tools are made from other goods (metal and wood); each district adds a layer and the guild quarter is the most tangled. Draft links: finery from metal, leather and tools; leather from hides (farms), wood and tools; medicine from herbs (farms), wood and metal | Marz (the build-up); links are Claude's draft | Picked "Build up to it" (recommended) over intricate from the start. The first hour already teaches streets, families and asks |
