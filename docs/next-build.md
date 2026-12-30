@@ -34,7 +34,7 @@ You can still click any of the townsfolk to see a name, a home and a job. They h
 |---|---|---|---|---|
 | Rosa | Farms | Farms by their quarter grow more | Those farms slow down | Open fields kept beside their quarter |
 | Marino | Fishing | Food from the sea, needing no farmland, and more newcomers on each boat | Boats bring fewer people | A jetty, and the shore beside it kept clear |
-| Ferro | Mine and smithy | Worksites can be upgraded | No new upgrades | A smithy next door and a paved way to the mine |
+| Ferro | Mine and smithy | Tools last longer, so everyone carries more home. Later, worksite upgrades | Tools wear out faster | A smithy next door and a paved way to the mine |
 | Conti | Quarry | Tall houses, so a neighbourhood holds more people | Nobody builds higher | A quiet, paved street |
 
 They clash by design. Ferro's smithy is noisy and Conti wants quiet. Rosa's fields and Marino's shore are ground your neighbourhoods could use. Bellini and Vitale arrive with later districts.
@@ -66,7 +66,7 @@ If food runs short, townsfolk stop arriving, then some leave. The town never col
 | Town size (to tune) | Opens |
 |---|---|
 | 30 people | The first shops |
-| 60 people | Worksite upgrades, if the Ferros are with you |
+| 60 people | Paved squares and bigger wells. Worksite upgrades join them in the step after |
 | 100 people | The church |
 
 ## Winning
@@ -78,7 +78,7 @@ As decided on 2026-12-29: five landmarks, an ending at the palazzo, then the cit
 ## What gets built first
 
 1. **This build:** neighbourhoods, townsfolk, building shops yourself, the four families with their plots and strengths, asks that cost somebody, no fixed caps, and the church's new terms.
-2. **Straight after, if step 1 is fun:** the worksite upgrades, which are what the 60-person step opens.
+2. **Straight after, if step 1 is fun:** the worksite upgrades, which the Ferros lead.
 3. **Not yet:** other districts, more families, selling.
 
 **Risks:** a town of 100 or more has only been tried in the old toy, so speed gets checked early. And if townsfolk take all your attention, the families turn into background: the first question below tests that.
