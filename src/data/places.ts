@@ -28,4 +28,4 @@ export const BUILD = ['block', 'farm', 'jetty', 'lumber', 'quarry', 'mine', 'smi
 /** People a home holds, and what the next stage costs: tent, cottage, house, tall house */
 export const HOLDS = [3, 5, 7, 9];
 export const GROW: Cost[] = [{ wood: 10 }, { wood: 18, stone: 8 }, { wood: 25, stone: 18, tools: 3 }];
-export const START: Record<Good, number> = { food: 45, wood: 60, stone: 0, metal: 0, tools: 0 };
+export const START: Record<Good, number> = { food: 45, wood: 75, stone: 0, metal: 0, tools: 0 };

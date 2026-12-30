@@ -164,6 +164,9 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | A town of under 50 people needs less food in store before people come, steeply so when it's tiny. A new town starts with 75 wood instead of 60. From 50 people the rule is unchanged | Claude's draft, on the Studio Head's review of the levels build | A new player's first message was "no": food held the first ten minutes back for up to 9 of them |
+| 2026-12-30 | While food holds the town back, the line at the top says to upgrade a farm if there are tools for it, or to build another if every farm is full | Claude's draft, on the same review | It said to build a quarry while the line under it said nobody would come |
+| 2026-12-30 | An upgraded worksite flies a small yellow flag, as a plain stand-in | Claude's draft, for Marz to change | You can see what's done without clicking each one |
 | 2026-12-30 | Look and sound wait until after version 2 of the village. Until then plain stand-ins, and only for what you must see to play | Marz | "we can deprioiritze looks and sounds since those can always be added later" |
 | 2026-12-30 | Blocks of homes have pale clay roofs, and the major families' homes keep the orange ones. A block in an estate wears the family's plate and shutters, closed while that family is against you. A family's page lights up its estate, and any ground promised to it | Claude's draft, for Marz to change | You can tell whose streets they are at a glance |
 | 2026-12-30 | Four major families in the village: Rosa, Marino, Ferro and Conti. Galli and Serra are the two spares: if one of the four leaves, a spare takes up its want and its strength | Claude's draft, for Marz to change | The brief for version 2, and the village can't lose a strength for good |

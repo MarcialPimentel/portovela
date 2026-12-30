@@ -3,7 +3,7 @@ import { FAMILIES, type FamilyId } from '../data/families.ts';
 import { SIDE, the, The, WANT } from '../data/family-words.ts';
 import { BUILD, place, type Good, type Kind } from '../data/places.ts';
 import { T, seasonSteps } from '../data/tuning.ts';
-import { blockCost, blocks, neighbourhood, trouble } from '../sim/blocks.ts';
+import { enoughFood, blockCost, blocks, neighbourhood, trouble } from '../sim/blocks.ts';
 import { estateOf, highest, stoppedBy } from '../sim/estates.ts';
 import { side } from '../sim/feelings.ts';
 import { hasWater } from '../sim/land.ts';
@@ -32,7 +32,7 @@ function size(w: Town) {
 /** What's slowing the town down, in a line that stays on screen for as long as it's true */
 export function heldBack(w: Town, said = '') {
   const h = w.t < seasonSteps() || !blocks(w).length || said === 'Food is short.' ? '' : holding(w);
-  return h ? `Growth is held back by ${HOLD[h][0]}. ${HOLD[h][1].replace('more in store', `${Math.ceil(w.people.length * T.easeFood)} in store`)}` : '';
+  return h ? `Growth is held back by ${HOLD[h][0]}. ${HOLD[h][1].replace('more in store', `${enoughFood(w)} in store`)}` : '';
 }
 export function tools(w: Town, tool: string) {
   const b = (id: string, name: string, cost: string, tip: string, shut = false) => `<button class="${shut ? 'shut' : ''}" data-do="tool:${id}" aria-pressed="${tool === id}" title="${esc(tip)}">${icon(id, 34)}${name}<small>${cost}</small></button>`;
@@ -57,6 +57,12 @@ export function goal(w: Town, open: Open): [string, string] | null {
   if (away) return [away.fam ? `${The(away.fam)} have no path.` : 'A block of homes has no path.', 'Join their home to the rest so they can work.'];
   const thin = blocks(w).filter((b) => trouble(w, b) === 'food').length;
   if (thin && w.goods.food < w.people.length) return ['Food is short.', `Nobody new comes, and hungry townsfolk leave. ${adds(w, 'farm')}`];
+  // before anything that needs more people: the line under this one says nobody new comes until there's more food
+  const farms = w.buildings.filter((b) => b.kind === 'farm');
+  if (heldBack(w) && holding(w) === 'food') {
+    if (!locked(w, 'upgrade') && !missing(w, upgradeCost(w)) && farms.some((b) => upgradable(b) && workers(w, b))) return ['Upgrade a farm.', `Click one. It takes ${upgradeCost(w).tools} tools, and gives more places and bigger loads.`];
+    if (farms.every((b) => workers(w, b) >= hands(b))) return ['Build another farm.', adds(w, 'farm')]; // with places empty, one more wouldn't help
+  }
   // some homes can walk there and others can't: work a town needs, and the church
   const part = w.church ? undefined : (['church', 'smithy', 'mine', 'quarry', 'lumber'] as Kind[]).map((k) => ({ k, n: doorsteps(dwellings(w).filter((h) => !w.buildings.some((b) => b.kind === k && far(w, h, b) < Infinity))) })).find((o) => o.n && has(o.k));
   if (part) return [`${part.n} of ${doorsteps(dwellings(w))} homes ${part.n === 1 ? 'has' : 'have'} no street to the ${PLACE[part.k][0].toLowerCase()}.`, 'Click it and they light up. Two streets that touch the same building aren’t joined.'];
@@ -116,7 +122,7 @@ function blockWords(w: Town, b: Building, n: number) {
   const why = trouble(w, b), next = b.level < 3 ? `${HOME[b.level + 1]}s` : '', lack = next && missing(w, blockCost(w, b), leaves(b));
   const id = stoppedBy(w, b);
   if (why === 'path') return 'No street joins it to any work, so nobody moves in. Choose Path and join it to the rest.';
-  if (why === 'food') return residents(w, b).some((p) => p.hunger >= 3) ? 'People here are going hungry. If it goes on, some will leave. The town needs more food.' : `Food is short, so nobody new comes. The town has ${Math.floor(w.goods.food)} and wants ${w.people.length * T.easeFood} in store.`;
+  if (why === 'food') return residents(w, b).some((p) => p.hunger >= 3) ? 'People here are going hungry. If it goes on, some will leave. The town needs more food.' : `Food is short, so nobody new comes. The town has ${Math.floor(w.goods.food)} and wants ${enoughFood(w)} in store.`;
   if (why === 'water') return `No water, so it can’t improve. Dig a well by a street near here.`;
   if (id) return family(w, id)!.side === 'against' ? `It won’t improve while ${the(id)} are against you.` : `Nobody builds higher than a house until ${the(id)} are with you.`;
   if (b.level === 2 && highest(w) < 3) return 'Nobody here knows how to build higher yet. A family that does will come.';

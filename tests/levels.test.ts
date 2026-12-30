@@ -32,7 +32,7 @@ test('an upgraded worksite brings home bigger loads', () => {
   assert(made(true) > made(false) * 1.2, `${made(true)} against ${made(false)}`);
 });
 test('the screen always says what the next size opens and what holds growth back', async () => {
-  const { heldBack, sidePanel, top } = await import('../src/ui/panels.ts'), w = play(1, 'steady', 12).town;
+  const { heldBack, sidePanel, top } = await import('../src/ui/panels.ts'), w = play(1, 'steady', 7).town;
   assert.match(top(w, 1, false), /Shops at 30 people/);
   w.lean = true; assert(['food', 'distance'].includes(holding(w))); assert.match(heldBack(w), /^Growth is held back by (food|distance)\. ./);
   w.lean = false; for (const b of blocks(w)) for (const p of residents(w, b)) p.home = b.id;

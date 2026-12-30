@@ -39,7 +39,7 @@ for (const [name, make] of [['a town left alone', () => play(3, 'nobody', 25).to
   assert.deepEqual(all.filter((id) => !had.has(id) && family(w, id)?.gone === undefined), []);
 });
 test('an heir cares more or less, and never wants something else', () => {
-  const w = play(4, 'steady', 40).town, seen = new Set<number>();
+  const w = play(4, 'steady', 30).town, seen = new Set<number>();
   for (let i = 0; i < 60; i++) for (const f of here(w)) {
     const want = f.want, kid = w.people.find((p) => p.fam === f.id && p.parents.length), parent = kid && w.people.find((p) => p.id === kid.parents[0]);
     if (!kid || !parent) continue;

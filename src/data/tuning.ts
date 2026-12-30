@@ -78,6 +78,8 @@ export const NOTES = make({
   boatEvery: [50, 5, 120, 'Seconds between boats of townsfolk, coming or going'],
   leaveEvery: [90, 5, 300, 'Seconds after hungry townsfolk leave before the next boat'],
   settleFood: [8, 0, 30, 'Food in store for each person, below which times are lean: plain meals, and nobody new comes'],
+  smallTown: [50, 1, 100, 'People from which a town needs its full store of food'],
+  smallEase: [3, 0, 3, 'How steeply a smaller town needs less: 0 is not at all, 3 is an eighth at half the size'],
   easeFood: [16, 1, 60, 'Food in store for each person that ends a lean time'],
   giveUp: [5, 2, 30, 'Meals missed before townsfolk leave'],
   firstHand: [4, 1, 10, 'Pull of a job making something the town has none of, for the first person to take it'],

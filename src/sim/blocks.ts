@@ -19,7 +19,11 @@ export function neighbourhood(w: Town, b: Building) {
 /** Too little in store for the town to take more people */
 export const foodShort = (w: Town) => w.lean;
 /** Lean times start when the store runs low and end only once it has filled again, so they don't come and go every moment */
-export function taste(w: Town) { w.lean = w.goods.food < w.people.length * (w.lean ? T.easeFood : T.settleFood); }
+export function taste(w: Town) { w.lean = w.goods.food < inStore(w, w.lean ? T.easeFood : T.settleFood); }
+/** What the town wants in store at so much a person. A small town lives closer to the edge, or its first minutes would be spent waiting. */
+const inStore = (w: Town, each: number) => Math.ceil(w.people.length * each * Math.min(1, w.people.length / T.smallTown) ** T.smallEase);
+/** The food in store that ends a lean time */
+export const enoughFood = (w: Town) => inStore(w, T.easeFood);
 export type Trouble = '' | 'path' | 'food' | 'water';
 /** The one thing holding a block back, worst first. It shows over the block and in its panel. */
 export function trouble(w: Town, b: Building): Trouble {

@@ -176,7 +176,7 @@ export class Scene {
       seen.add(b.id);
       const of = b.kind === 'block' ? estateOf(this.town, b) : undefined, plate = b.fam ?? of, s = b.fam ? side(this.town, b.fam) : 'undecided', door = doors(this.town, b)[0], c = centre(b);
       const turn = door === undefined ? 0 : Math.abs(tx(door) - c.x) > Math.abs(tz(door) - c.z) ? (tx(door) > c.x ? Math.PI / 2 : -Math.PI / 2) : tz(door) > c.z ? 0 : Math.PI;
-      const key = [b.tile, b.level, s, b.shut ? 1 : 0, b.kind === 'church' ? Math.floor(b.work / 12) : 0, turn, of ? of + side(this.town, of) : ''].join(), had = this.built.get(b.id);
+      const key = [b.tile, b.level, s, b.shut ? 1 : 0, b.kind === 'church' ? Math.floor(b.work / 12) : 0, turn, b.up ? 'up' : '', of ? of + side(this.town, of) : ''].join(), had = this.built.get(b.id);
       if (had?.key === key) continue;
       moved = true;
       if (had) { this.scene.remove(had.group); had.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); }
