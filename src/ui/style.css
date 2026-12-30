@@ -1,0 +1,9 @@
+@import './theme.css';
+@font-face { font-family: 'Merienda'; font-weight: 700; src: url(./fonts/merienda-latin-700-normal.woff2) }
+@font-face { font-family: 'Merienda'; font-weight: 800; src: url(./fonts/merienda-latin-800-normal.woff2) }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 500; src: url(./fonts/alegreya-sans-latin-500-normal.woff2) }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 800; src: url(./fonts/alegreya-sans-latin-800-normal.woff2) }
+html, body { margin: 0; height: 100%; background: var(--sea); color: var(--ink); font: 500 18px/1.35 var(--body) }
+.start { min-height: 100%; display: grid; place-content: center; text-align: center; gap: 8px; padding: 20px }
+.start h1 { font: 800 52px/1.1 var(--display); margin: 0 }
+.start p { margin: 0 }

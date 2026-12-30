@@ -26,4 +26,7 @@ The studio standards in `GameDev\CLAUDE.md` (its own look, feedback button, test
 
 ## Commands
 
-To be set up in the first build.
+- `npm run dev`: play it at http://localhost:5410
+- `npm run check`: types. `src/sim/` is also checked without browser types, so the rules can never touch the screen
+- `npm run test`: the rules
+- `npm run build`: the finished game, in `dist/`
