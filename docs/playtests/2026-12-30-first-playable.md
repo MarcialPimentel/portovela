@@ -100,3 +100,7 @@ Written up for Marz to read as a proposal, `docs/next-build.md`, in its own PR.
 > you proposed a lot of changes and made a PR24, but there was alrady a planned gameplan for the next steps of the game. I agree that changing direction to make sure this is fun before ocntinuing is necssary, but did you consider the plan first?
 
 It hadn't been compared with the plan. `docs/next-build.md` now has that comparison, line by line.
+
+> im not saying drfiting is bad i just want to make sure we arent straying super far away or that my concerns arent addressed in future plans
+
+Checked each concern against the plan; the table is in `docs/next-build.md`.
