@@ -13,8 +13,8 @@ You lay out a growing town for ordinary people, and a few major families, each w
 | | Townsfolk (the general population) | Major families |
 |---|---|---|
 | How many | As many as the town can support | Four in the village, more with each new district, about 12 in the end |
-| Where they live | In neighbourhoods you mark out | On a plot you choose, which grows into their quarter |
-| Homes | Build and improve their own | Tent, house and garden, then a quarter around it |
+| Where they live | In neighbourhoods you build | On a plot you choose, which grows into their quarter |
+| Homes | You place the block, they move in and improve it | Tent, house and garden, then a quarter around it |
 | What they need | Food, water, work close by | One big thing each, and you can always provide it |
 | Do they ask? | Never. You see what's wrong by looking at their street | Yes, out in the streets, as now |
 | What they give | Hands, and a bigger town | Something no other family can do |
@@ -23,7 +23,7 @@ You can still click any of the townsfolk to see a name, a home and a job. They h
 
 ## What you do
 
-1. **Mark out neighbourhoods.** Drag over open ground. Townsfolk arrive and build there while there's food and water. You decide where the town grows; they do the building.
+1. **Build neighbourhoods.** Homes are in the build bar, beside Farm and Quarry. One click places a block: a few small homes round a shared garden, for some wood. Townsfolk move in while there's food and water, and improve their homes by themselves. Blocks side by side join into one neighbourhood. A block rather than single houses, so a town of 100 takes about five clicks, not twenty.
 2. **Build any worksite or shop, anywhere, anytime.** No waiting for a family to ask.
 3. **Give each major family its plot** when its boat lands. Where you put it matters, because they want different things and you can see what before you choose.
 4. **Answer their asks,** where a yes now costs somebody something.
@@ -79,7 +79,7 @@ As decided on 2026-12-29: five landmarks, an ending at the palazzo, then the cit
 
 ## What gets built first
 
-1. **This build:** neighbourhoods, townsfolk, building shops yourself, the four families with their plots and strengths, asks that cost somebody, no fixed caps, and the church's new terms.
+1. **This build:** neighbourhood blocks, townsfolk, building shops yourself, the four families with their plots and strengths, asks that cost somebody, no fixed caps, and the church's new terms.
 2. **Straight after, if step 1 is fun:** the worksite upgrades, which the Ferros lead.
 3. **Not yet:** other districts, more families, selling.
 
@@ -103,5 +103,5 @@ As decided on 2026-12-29: five landmarks, an ending at the palazzo, then the cit
 ## Marz decides
 
 1. **What the church needs.** a) A big enough town and three of the four families (Claude's pick). b) A big enough town only.
-2. **Homes.** a) You mark out neighbourhoods and people build in them (Claude's pick). b) You place each house yourself. c) People settle wherever they like, as now.
+2. **Homes.** a) Homes are a building option: you place a block, people move in and improve it (Claude's pick, after Marz: "i dont know if we want to mark out neighborshoods vs selecting it as a city building option"). b) You place every house one at a time. c) You drag to mark out an area and people build in it.
 3. **Major families' plots.** a) You choose (Claude's pick). b) They choose, as now.
