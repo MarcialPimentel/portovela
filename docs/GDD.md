@@ -32,7 +32,7 @@ Every feature serves at least one. When two clash, the lower number wins.
 
 **Studio rules this bends, agreed by Marz:** short sessions (7): a city takes hours, so asks come every two or three minutes, you can save and leave at any moment, and the diary reminds you where you were. Players needing each other (10): it's solo, so the families need each other instead.
 
-## Loops [design]
+## Loops
 
 | Loop | Type | What the player does |
 |---|---|---|
@@ -55,9 +55,9 @@ Only what the first playable needs. Details marked (draft) are Claude's and can 
 
 **What families do by themselves:** arrive in tents, pick the land beside a path near their work, build and grow homes, walk to work carrying goods, marry, have children, grow old and die, and act on your answers.
 
-**Six kinds of ask (draft):** open a shop here; more room to grow; water for our street; change this path (too noisy, too far, through our garden); bless a marriage or settle a feud; work for a grown child.
+**Six kinds of ask:** open a shop here; more room to grow; water for our street; change this path (too noisy, too far, through our garden); bless a marriage or settle a feud; work for a grown child.
 
-**Four shops (draft), each helping only the streets around it:** bakery (homes eat less), tavern (feuds heal, families meet and marry), carpenter (homes grow faster), store (people fetch goods from nearer by).
+**Four shops, each helping only the streets around it:** bakery (homes eat less), tavern (feuds heal, families meet and marry), carpenter (homes grow faster), store (people fetch goods from nearer by).
 
 **Controls (draft):** left click to select or place, left drag to draw, right click or Escape to cancel, right drag to turn the camera, wheel to zoom, WASD or screen edge to move, Space to pause, 1 to 3 for speed.
 
@@ -120,6 +120,7 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | The first playable starts with six kinds of ask (shop, room to grow, water, change a path, wedding or feud, work for a grown child) and four shops (bakery, tavern, carpenter, store) | Marz | "Yes, start with those" (recommended) |
 | 2026-12-29 | The first playable is the whole village: about an hour, six families, first tent to church, in plain shapes. Scope and pass marks are in "Scope for a first playable" | Marz | Picked "The whole village" (recommended) over a 20-minute slice. Caring about a family takes time, so a short slice couldn't tell a bad idea from too little time |
 | 2026-12-29 | Two studio rules are bent on purpose: short sessions (7) and players needing each other (10). It is a long solo game, played 30 to 60 minutes at a time | Marz | "Yes, that's right". Kept from 7: a new ask every two or three minutes, save and leave at any moment, the diary reminds you where you were. Kept from 10: the families need each other |
 | 2026-12-29 | No online part: no accounts, no server, no shared world. The in-game feedback button (studio standard 3) comes at production and is the only thing that needs a connection | Marz | "Yes, that's right" |

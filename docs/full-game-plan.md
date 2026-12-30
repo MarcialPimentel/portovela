@@ -1,6 +1,6 @@
 # The Portovela city builder: from toy to full game
 
-_2026-12-29. Everything here is Claude's proposal unless it quotes Marz. The price and the release date are Marz's calls. How we got here: [brainstorm notes](brainstorm.md)._
+_2026-12-29, updated after the design session. Sections 3 to 5 follow the [GDD's Decision Log](GDD.md#decision-log), which says who decided what and wins if they differ. The price and the release date are Marz's calls. How we got here: [brainstorm notes](brainstorm.md)._
 
 Marz: "the toy version should be thought of as a 5% or less version of what the final game wil be. the idea should be "what would we need to do to be a $x amount game on steam in this genre" and how do we take my suggestions and intial design and blwo it up into it's own game."
 
@@ -35,69 +35,76 @@ Its store page promises organic growth, buildings that appear because of what is
 
 | Marz's idea | In the toy | In the full game |
 |---|---|---|
-| "food -> shelter -> tools -> improvements -> expansion" | Five steps, once | The arc of every town, with a new twist in each |
-| "build 1 getting tiers of upgrades to make things that other builds or systems will need" | One upgrade | Three tiers for each workplace, each needing another district's goods. At most 12 goods in the whole game |
-| Homes "popping up by themselves and im just doing the higher level things" | Tents to big homes | Families with names, trades, children, friends and grudges |
-| "lack of control of a bakery vs tavern" | Six shops, all the same effect | About 18 shops, each with its own effect. The town picks who and where; you pick what |
-| "having to get water to far away places" | Pump and tower | Wells, aqueducts and fountains, over real hills. Waste comes in a later town |
-| "feeding them more and better then protecting them" | Not in the toy | Feasts and fish; seasons; and the Libeccio, a sea storm you see coming and build against |
-| Professions as "districits as one major city" | Four trades | Guildie's three guilds arrive in later towns: smiths, tanners, alchemists |
-| "make better things to eventually sell to support the city" | Goods pile up | Ships that buy your best goods, so spare stock is worth something |
-| "expanidng and repeat" | One bridge | A coast of five towns that keep living and trade with each other |
+| "food -> shelter -> tools -> improvements -> expansion" | Five steps, once | The village's arc; each new district then leans on what came before |
+| "build 1 getting tiers of upgrades to make things that other builds or systems will need" | One upgrade | Workplace upgrades paid for with goods from another part of the city. Eight goods in the whole game |
+| "i dont mind some intricacy" | None | Goods depend on each other more with each district; the guild quarter is the most tangled |
+| Homes "popping up by themselves and im just doing the higher level things" | Tents to big homes | About 12 families who marry, have children, grow old and hold grudges |
+| "lack of control of a bakery vs tavern" | Six shops, all the same effect | About 12 shops, each helping the streets around it. The family picks who, where and when; you pick what |
+| "having to get water to far away places" | Pump and tower | Water uphill to the cliff, over real hills. Waste comes in the great city |
+| "feeding them more and better then protecting them" | Not in the toy | Food also feeds landmark builders. Storms are left out for now |
+| Professions as "districits as one major city" | Four trades | The guild quarter: smiths, tanners and alchemists |
+| "make better things to eventually sell to support the city" | Goods pile up | Any good can be sold at the port |
+| "expanidng and repeat" | One bridge | Five districts of one growing city, then more coast |
 
 ## 4. The shape of the full game
 
-**Five towns along one coast. Each ends when you raise a landmark**, and Guildie's kit already has five.
+**One city that keeps growing, on one map, with the same families throughout.** Raising a landmark takes goods and most of your families, and opens the next district. Each district needs one clear thing from the city you already have.
 
-| Town | Landmark (already modelled) | The new thing |
-|---|---|---|
-| 1. The fishing village | Church | The five steps, families, asking and answering. **This is the demo** |
-| 2. The cliff town | Bell tower | Height: water uphill, stairs, sea views |
-| 3. The trade port | Customs house | Ships, selling, supplying your other towns |
-| 4. The guild town | Guildhall | Three guilds that need each other and compete |
-| 5. The great city | Palazzo | All of it at once, plus waste and crowding. Families from earlier towns move in |
+| District | Landmark (already modelled) | New problem | Needs from the old city |
+|---|---|---|---|
+| Fishing village (always first) | Church | The basics, and getting to know families. **This is the demo** | Nothing |
+| Cliff (you choose when) | Bell tower | Water has to go uphill | Water |
+| Trade port (you choose when) | Customs house | Ships want your best goods | Goods |
+| Guild quarter (you choose when) | Guildhall | Guilds that need each other but compete | Workers |
+| Great city (always last) | Palazzo | Crowding and waste | A bit of everything |
 
-Afterwards: an endless mode on generated coasts. Marz went on to 230 people "for fun", so this matters as much as the campaign.
+**The ending:** the city turns out for the palazzo and the game plays its story back from the diary. Then it keeps growing on stretches of coast made by the game. A new city draws a different 12 families from about 20.
 
 | | Toy today | Full game target |
 |---|---|---|
-| Play time | 6 to 10 minutes | About 10 hours, then endless |
-| Towns | 1 small map | 5, each several times bigger, plus generated ones |
+| Play time | 6 to 10 minutes | About 10 hours to the fifth landmark, then on |
+| Land | 1 small map | 1 large map in 5 districts, plus generated coast |
+| Generations | None | About 4 |
+| Families | A name on each home | About 20 made by hand, 12 in a city |
 | Things you place | 8 | About 40 |
-| Goods | 4 | 12 at most |
-| Shops that open by asking | 6, same effect | About 18, each different |
-| Kinds of family request | 0 | About 60 |
-| People in a town | 230 was Marz's highest | 1,000 or more |
+| Goods | 4 | 8 |
+| Shops | 6, same effect | About 12, each different |
+| Kinds of family ask | 0 | About 10, varied by family and place |
+| People in a city | 230 was Marz's highest | 1,000 or more, all on one map |
 
 By play time the toy is under 2% of this, which fits "5% or less".
 
 Also expected on Steam: saves, difficulty settings, a photo mode, achievements (most of these games have 20 to 100), several languages, music and sound.
 
-**Won't do:** armies, a research tree, dozens of foods, multiplayer, voice acting.
+**Won't do:** armies, a research tree, dozens of foods, multiplayer, voice acting. **Left out for now:** sea storms, the first thing to add if the game feels too safe.
 
 ## 5. Build order, with places to stop
 
 | Step | What | Stop or change course if |
 |---|---|---|
-| 1 | **Prove the hook, in plain shapes.** Town 1, about an hour long, with requests and shops that matter | Marz doesn't care which family is which, or requests feel like pop-ups to click away |
-| 2 | **The look**, on town 1 only, with Guildie's models | It doesn't look worth $20 beside Fabledom and Laysara |
-| 3 | **Town 1 finished**, with saves and sound. This is the demo | Strangers don't finish it or wishlist it |
-| 4 | **Towns 2 and 3** | Town 2 feels like town 1 again |
-| 5 | **Towns 4 and 5, endless mode, polish** | |
+| 1 | **Prove the hook, in plain shapes.** The village, about an hour, six families | Marz can't name two families and something each did, or asks feel like pop-ups to click away |
+| 2 | **The look**, on the village only, with Guildie's models | It doesn't look worth $20 beside Fabledom and Laysara |
+| 3 | **The village finished**, with saves and sound. This is the demo | Strangers don't finish it or wishlist it |
+| 4 | **One middle district** | Going back to rework the village feels like a chore |
+| 5 | **The other two middle districts**, openable in any order | They feel the same as each other |
+| 6 | **The great city and the ending, polish** | |
+| 7 | **Generated coast**, last | The ending stands without it |
 
-**If it has to shrink:** towns 1 to 3 plus endless mode is closer to a $10 to $15 game. Decide after step 3, not before.
+**If it has to shrink:** the village, one or two middle districts and the ending is closer to a $10 to $15 game. Decide after step 3, not before.
 
 ## 6. Biggest risks
 
-1. **Size.** Five towns is the most this studio has planned. Each must reuse the same systems.
-2. **Requests get repetitive.** Sixty kinds sounds like a lot until hour six.
-3. **Too close to Urbek.** Play it before the design session and write down what ours does better.
-4. **Speed.** The toy was only tested by machine with 130 people. The tech review must prove 1,000 before the engine is chosen.
+1. **Size.** This is the most the studio has planned. Each district must reuse the same systems.
+2. **Players don't care which family is which.** Step 1 tests it.
+3. **A big, stable city gets boring**, and the early game happens only once. New districts are the answer; step 4 tests it.
+4. **Any order for the middle districts** means each must work second, third or fourth. More to test and balance.
+5. **Too close to Urbek.** Play or watch it, and check section 2 against it.
+6. **Speed.** One map holds the whole city. The toy was only tested by machine with 130 people. The tech review must prove 1,000 before the engine is chosen.
 
 ## 7. How pre-production must use this
 
 The standard run plans a first playable and never asks what the finished game needs. For this game:
 - **Design** starts from sections 2 to 4: agree the full game first, then cut the first playable out of it.
-- **Art** designs for five towns and says what each needs beyond Guildie's kit.
+- **Art** designs for five districts of one city and says what each needs beyond Guildie's kit.
 - **Tech** is judged against the full game's numbers, not the toy's.
 - **Wrap-up** checks the result against section 1: would someone pay the price?
