@@ -18,11 +18,11 @@ The audio session runs the crowd test, then builds the first playable if it pass
 
 ## Waiting on Marz
 
-- What happens when a family's last grown-up dies with no child (PR 3). Until Marz answers, the build uses a draft: a relative arrives by boat.
 - Which slower computer or Steam Deck can be used for testing (PR 4).
 
 ## Decisions so far (full list in the GDD Decision Log)
 
 - About $20 on Steam as a rough aim, not a pass mark. Full game designed first. Web tech like Guildie. Guildie's world and models.
 - The look: painted majolica, with a painted plate for every family (Marz, 2026-12-29).
+- A family's name never dies out: a relative arrives by boat (Marz, 2026-12-30).
 - One growing city in five districts, about 12 families over about four generations, solo and offline. First playable: the whole village, about an hour, in plain shapes.
