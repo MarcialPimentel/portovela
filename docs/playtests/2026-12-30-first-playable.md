@@ -67,3 +67,16 @@ Asked which families they remember, whether they wanted to keep going after the 
 - **Control:** the player builds workplaces and shops, wherever they like. Families and townsfolk build their own homes.
 - **What it changes in the GDD:** pillar 4 (the family picks where), "about 12 big families, not hundreds of small ones" (the 12 stay, with ordinary people around them), and the village's six families.
 - **Still to settle in the design:** how many major families the village starts with, what each one's quarter does, and whether townsfolk choose their own quarter.
+
+## More from Marz, on the idea above
+
+> also the families being ujpset about something i can't change or control "wanting to be near the sea" for example seemed silly. Yea im not sur why we would put hard limits around numbers. for example part of the fun with the toy is that hte numbers would go uyp as population increased and more houses and things would be built. but i guess that begs the question: what should lmimit population/sprawl and or what do we gain from it. and ultimately what is the win condition, if any.
+
+**Checked:** true about the sea. Families pick their own plot, the player can't move a home, and an heir can start wanting something the house was never built for. Nearly all the limits are fixed numbers: six families, three children a couple, and work stopping at 135 wood or 105 stone however big the town is.
+
+**Claude's proposed answers (draft, not decided):**
+
+- **Wants:** a family may only be upset about something the player can fix by building, moving or answering. "Near the sea" becomes something like a jetty the player can build. Other wants get the same test.
+- **What limits growth:** no fixed caps. Food, water that reaches the homes, and the walk to work. Each one is fixed by building more, or better, so a limit is always the next thing to do.
+- **What growth gives:** more hands, and sizes of town that open new buildings, upgrades and shops. Stock keeps piling up, so there must be bigger things to spend it on (in the toy Marz ended with 12,600 food and nothing to use it for).
+- **Winning:** as already decided on 2026-12-29, five landmarks, an ending at the palazzo, then the city keeps growing, with no game over. New: a landmark would also need a town of a certain size.
