@@ -74,7 +74,7 @@ Only what the first playable needs. Details marked (draft) are Claude's and can 
 
 **No dead ends (draft).** With no game over, the player must always have a way forward:
 
-- **Wood:** anyone without work gathers a little driftwood and food by hand, slowly and without needing a path. Spending every last plank on paths costs time, never the town.
+- **Wood:** anyone without work they can reach (a job with no path to it doesn't count) gathers a little driftwood and food by hand, slowly and without needing a path. The food is enough for them to live on (draft). Spending every last plank on paths costs time, never the town.
 - **Families:** a new family arrives about two seasons after one leaves, undecided about you. A family only leaves when another is waiting to take its place; otherwise it stays, shutters closed, and can still be won back. So there are always enough families to reach four of six for the church, or eight of 12 in the full game. The first playable needs two spare families beyond its six.
 
 **Starting numbers (draft, all to tune):** a season is about 2.5 minutes; a life is about 45 minutes in the first playable and two to three hours in the full game; show stages of life (child, young, grown, elder), never years. Food, wood, metal, tools and walking speeds start from the toy's numbers block.
@@ -127,6 +127,7 @@ About an hour, in plain shapes: the village, from the first tent to the church.
 | Is it worth $20? | Marz, after the first playable and the look | Before the village is finished |
 | Can web tech run 1,000 or more people on one growing map, and how is it packaged for Steam? | Tech review | Before the first build |
 | Everything marked (draft) in this file | Marz, by playing it | First playable |
+| What happens when a family's last grown-up dies or leaves with no child to follow? | Marz | First playable |
 | Final name, price and release date | Marz | Steam page |
 
 ## Greenlight check
@@ -151,6 +152,7 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 | 2026-12-29 | The title is your living town inside a big painted plate, with its families' signs round the rim; you enter the town through it. Menus are painted tiles with brush lettering (Merienda, with Alegreya Sans for text) | Marz | "Yes, go with it" (recommended), after getting the playable mock-up |
 | 2026-12-29 | Every family has its own painted plate: on their houses, over them when they wave, and in the row at the screen edge. Gold rim, lit windows and flowers when they are with you; closed shutters and the plate's bare clay back when against you | Marz | "Yes, painted plates" (recommended) over showing fewer, or cloth banners |
 | 2026-12-29 | The look is **painted majolica**: the city as a scene painted on an Italian plate, with white walls, a cobalt sea, orange roofs and thin blue ink lines. It must stay Italian, never Greek: no flat white roofs, no blue domes | Marz | Picked "C. Painted majolica" over the recommended "Morning fresco" and "Golden hour", from pictures of the same town in all three. It is the one least like Guildie |
+| 2026-12-29 | Two fixes to the wood rule (draft): "without work" means without work they can reach, and food gathered by hand is enough to live on | Claude, reviewed by the Studio Head, not yet seen by Marz | The test bed plan found that a town could still get stuck if everyone's job was out of reach, or if people went hungry while gathering |
 | 2026-12-29 | Two rules against dead ends (draft): people without work gather a little wood and food by hand, and a family only leaves when another is waiting to take its place, about two seasons later | Claude, not yet seen by Marz | The Studio Head's review of PR 1 found that wood spent on paths, or too many families leaving, could leave a player stuck with no game over to end it |
 | 2026-12-29 | The design is a go. The $20 question stays open. The Studio Head reviews this design PR and is in charge of merging it | Marz | "let's go. give it to the studio head who will review and then will be in charge of merging." |
 | 2026-12-29 | Other city builders, Urbek included, are background, not a target. No feature is added, dropped or changed just to differ from one; the pillars decide | Marz | "dont weight the consideration against urbek too much or we'll start making anti-patterns just to go against it" |
