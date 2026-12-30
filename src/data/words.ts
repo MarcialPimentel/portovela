@@ -17,7 +17,7 @@ export const HOLD: Record<Exclude<Hold, ''>, [name: string, about: string]> = {
 };
 
 export const PLACE: Record<Kind, [name: string, about: string]> = {
-  farm: ['Farm', 'Grows food.'], lumber: ['Lumber camp', 'Brings in wood. Must stand by the woods.'], quarry: ['Quarry', 'Cuts stone. Must stand by the pale rocks, to the east.'],
+  farm: ['Farm', 'Grows food.'], jetty: ['Jetty', 'Brings in fish, and needs no farmland. Must stand by the sea.'], lumber: ['Lumber camp', 'Brings in wood. Must stand by the woods.'], quarry: ['Quarry', 'Cuts stone. Must stand by the pale rocks, to the east.'],
   mine: ['Mine', 'Digs metal. Must stand by the blue rocks, up north.'], smithy: ['Smithy', 'Turns metal and wood into tools. Tools help everyone bring home more.'], well: ['Well', 'Water for homes joined to it by a street. Homes need it to improve.'],
   church: ['Church', `The village landmark. It needs ${count(T.churchFamilies)} families with you, ${T.churchStone * T.churchWork} stone, ${T.churchWood * T.churchWork} wood and ${Math.ceil(T.churchTools * T.churchWork)} tools, a piece at a time.`], bakery: ['Bakery', 'People living nearby eat less.'], tavern: ['Tavern', 'Feuds nearby heal sooner, and people meet and marry.'],
   carpenter: ['Carpenter', 'Homes nearby improve faster, for less.'], store: ['Store', 'A nearer place to drop off food, wood, stone, metal and tools.'], home: ['Home', ''],
@@ -42,7 +42,7 @@ export function line(n: Note): string {
 }
 export const REFUSED: Record<string, string> = {
   shopsAt: `Shops open at ${T.shopsAt} people`, upgradesAt: `Upgrades open at ${T.upgradesAt} people`, churchAt: `The church opens at ${T.churchAt} people`,
-  ground: 'Needs flat, open ground', taken: 'Something’s already here', forest: 'Must stand by the woods', rock: 'Must stand by the pale rocks, to the east', ore: 'Must stand by the blue rocks, up north', one: 'One church is enough', goods: 'Not enough yet. What’s missing is in red below',
+  ground: 'Needs flat, open ground', taken: 'Something’s already here', forest: 'Must stand by the woods', rock: 'Must stand by the pale rocks, to the east', ore: 'Must stand by the blue rocks, up north', sea: 'Must stand by the sea', kept: 'You promised to keep this ground clear', one: 'One church is enough', goods: 'Not enough yet. What’s missing is in red below',
   wood: 'No wood left. People without work gather a little by hand', stone: 'Paving needs stone, from a quarry', nothing: 'Nothing to do here', home: 'People live here', pave: 'Drag along a dirt path to pave it', church: 'The church stays', answer: 'That can’t be done right now',
 };
 export function doing(w: Town, p: Person): string {

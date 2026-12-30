@@ -2,6 +2,7 @@
 import { GROW, place, type Cost } from '../data/places.ts';
 import { T } from '../data/tuning.ts';
 import { roll } from './chance.ts';
+import { boatShare, favour, stoppedBy } from './estates.ts';
 import { hasWater, helped } from './land.ts';
 import { landing, newPerson, remove, sail, leaves } from './lives.ts';
 import { feast, goHome } from './people.ts';
@@ -27,12 +28,12 @@ export function trouble(w: Town, b: Building): Trouble {
   if (all.some((p) => p.hunger >= 3) || (all.length < holds(b) && foodShort(w))) return 'food';
   return hasWater(w, b) ? '' : 'water';
 }
-export const blockCost = (w: Town, b: Building): Cost => Object.fromEntries(Object.entries(GROW[b.level]).map(([g, n]) => [g, Math.ceil(n * T.blockGrow * (helped(w, 'carpenter', b) ? 0.5 : 1))]));
+export const blockCost = (w: Town, b: Building): Cost => Object.fromEntries(Object.entries(GROW[b.level]).map(([g, n]) => [g, Math.ceil(n * T.blockGrow * (favour(w, 'hush') ? T.hushCheap : 1) * (helped(w, 'carpenter', b) ? 0.5 : 1))]));
 /** People improve their own block, a stage at a time, once it's nearly full. Without water it stays as tents. */
 export function growBlocks(w: Town) {
   if (foodShort(w)) return; // better homes eat more, so nobody builds one the town can't feed
   for (const b of blocks(w)) {
-    if (b.level >= 3 || seasons(w.t - b.grew) < T.growEvery * (helped(w, 'carpenter', b) ? 0.5 : 1) || !hasWater(w, b)) continue;
+    if (b.level >= 3 || stoppedBy(w, b) || seasons(w.t - b.grew) < T.growEvery * (helped(w, 'carpenter', b) ? 0.5 : 1) || !hasWater(w, b)) continue;
     const all = residents(w, b), cost = blockCost(w, b);
     if (all.length < holds(b) * 0.75 || all.some((p) => p.hunger > 2) || !afford(w, cost, leaves(b))) continue;
     spend(w, cost); b.level++; b.grew = w.t;
@@ -58,7 +59,7 @@ export function boats(w: Town) {
   let b: Building | undefined, room = 0;
   for (const o of blocks(w)) { const free = holds(o) - residents(w, o).length; if (free > room && trouble(w, o) !== 'path') { b = o; room = free; } }
   if (!b) return;
-  const n = Math.min(room, Math.floor((2 + roll(w.luck) * 3) * feast(w))), shore = landing(w), grown: Person[] = [];
+  const n = Math.min(room, Math.max(1, Math.floor((2 + roll(w.luck) * 3) * feast(w) * boatShare(w)))), shore = landing(w), grown: Person[] = [];
   for (let i = 0; i < n; i++) {
     const p = i < 2 ? newPerson(w, undefined, b.id, 0.25 + roll(w.luck) * 0.3) : newPerson(w, undefined, b.id, roll(w.luck) * 0.14, grown.map((o) => o.id));
     if (i < 2) grown.push(p);

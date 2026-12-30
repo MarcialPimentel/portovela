@@ -1,11 +1,11 @@
 // Walking, working, carrying, eating. Nobody is ever stuck: anyone without a street or a job gathers by hand.
-import { FAMILIES } from '../data/families.ts';
 import { place, type Good } from '../data/places.ts';
 import { STOCK, T } from '../data/tuning.ts';
 import { roll } from './chance.ts';
+import { favour, helpFrom, strength, tradeFor } from './estates.ts';
 import { side } from './feelings.ts';
 import { allTiles, ground, helped } from './land.ts';
-import { afford, building, cache, centre, hands, secs, spend, stage, tell, tx, tz, type Building, type Person, type Town } from './state.ts';
+import { afford, building, cache, centre, family, hands, secs, spend, stage, tell, tx, tz, type Building, type Person, type Town } from './state.ts';
 import { DIRT, far, leaveBy, onward, wayTo } from './ways.ts';
 
 /** How much the town wants more of something. It falls as stock grows and never reaches nothing, so nobody stops because there's "enough". */
@@ -14,15 +14,15 @@ export const need = (w: Town, g: Good) => {
   return (share < 1 ? 1.5 - share : 0.5 / share) * (g === 'food' && w.goods.food < w.people.length * 1.5 ? 3 : 1);
 };
 export const workers = (w: Town, b: Building) => w.people.filter((p) => p.job === b.id).length;
-const fishes = (p: Person) => !!p.fam && FAMILIES[p.fam].trade === 'fish';
-const tradeOf = (p: Person, b: Building) => { if (!p.fam) return false; const t = FAMILIES[p.fam].trade; return t !== 'fish' && t.includes(b.kind); };
-const carries = (p: Person, b: Building) => place(b.kind).load! + (tradeOf(p, b) ? 1 : 0) + (b.up ? T.upLoad : 0);
+const fishes = (w: Town, p: Person) => !!p.fam && family(w, p.fam)?.want === 'sea';
+const tradeOf = (w: Town, p: Person, b: Building) => { const f = p.fam && family(w, p.fam); return !!f && tradeFor(f).includes(b.kind); };
+const carries = (w: Town, p: Person, b: Building, help = helpFrom(w, b)) => place(b.kind).load! + (tradeOf(w, p, b) ? 1 : 0) + (b.up ? T.upLoad : 0) + help;
 
 /** What should this person do next? They like their family's trade, a short walk, and whatever the town is short of. */
 export function pickJob(w: Town, p: Person): number {
   const home = building(w, p.home);
   if (!home || stage(w, p) === 'child') return 0;
-  let best = 0, top = fishes(p) ? need(w, 'food') * 0.24 : 0;
+  let best = 0, top = fishes(w, p) ? need(w, 'food') * 0.24 : 0;
   for (const b of w.buildings) {
     const spec = place(b.kind);
     if (!spec.hands || b.shut) continue;
@@ -35,7 +35,7 @@ export function pickJob(w: Town, p: Person): number {
     else if (spec.group === 'church') s = raising(w, b) && afford(w, PIECE) && (!p.fam || (side(w, p.fam) === 'with' && others.filter((q) => q.fam === p.fam).length < 2)) && w.goods.food > w.people.length ? 2 : 0;
     else if (spec.makes) {
       if (spec.uses && !afford(w, spec.uses)) continue;
-      s = (need(w, spec.makes) * carries(p, b)) / (T.workTime + (2 * d) / DIRT / T.walk);
+      s = (need(w, spec.makes) * carries(w, p, b)) / (T.workTime + (2 * d) / DIRT / T.walk);
       if (!others.length && w.goods[spec.makes] < 1 && w.goods.food > w.people.length) s *= T.firstHand; // or farms, with their bigger loads, would always win and the church would wait on tools
     }
     if (p.job === b.id) s *= 1.2;
@@ -78,7 +78,7 @@ function drop(w: Town, p: Person, from: Building) {
   return all.map((b) => ({ b, d: far(w, from, b) })).filter((o) => o.d < Infinity).sort((a, b) => a.d - b.d || a.b.id - b.b.id)[0]?.b;
 }
 function gather(w: Town, p: Person) {
-  const fish = fishes(p), low = w.goods.food < w.people.length * 3 || (fish && need(w, 'food') > 0.3);
+  const fish = fishes(w, p), low = w.goods.food < w.people.length * 3 || (fish && need(w, 'food') > 0.3);
   const food = p.hunger > 1 || (low && !(w.goods.wood < T.handWood && roll(w.luck) < 0.5)); // or a town with no wood could never build its first farm
   if (!food && roll(w.luck) < T.rest) return idle(w, p);
   const want = food ? (fish ? '.' : 'T.') : 'T', near = allTiles(w).filter((t) => want.includes(ground(w, t)) && Math.hypot(tx(t) - p.x, tz(t) - p.z) < 26);
@@ -109,6 +109,8 @@ function decide(w: Town, p: Person) {
   if (b === job) return walkTo(w, p, b, drop(w, p, b) ?? home) ? undefined : goHome(w, p);
   if (!walkTo(w, p, b, job)) { p.job = 0; goHome(w, p); }
 }
+/** Tools wear out faster while the smiths are against you */
+const wear = (w: Town) => T.wear * (strength(w, 'forge') < 0 ? 2 : 1);
 function finishWork(w: Town, p: Person) {
   const b = building(w, p.inside), spec = b && place(b.kind);
   if (!b || !spec) return;
@@ -116,14 +118,14 @@ function finishWork(w: Town, p: Person) {
     if (raising(w, b) && afford(w, PIECE)) { spend(w, PIECE); b.work++; tell(w, { k: 'piece', b: b.id }); }
   } else if (spec.makes) {
     if (spec.uses) { if (!afford(w, spec.uses)) return; spend(w, spec.uses); }
-    p.carry = spec.makes; p.load = carries(p, b);
-    if (spec.makes !== 'tools' && w.goods.tools >= T.wear) { w.goods.tools -= T.wear; p.load++; } // tools do more work, and wear out
+    p.carry = spec.makes; p.load = carries(w, p, b);
+    if (spec.makes !== 'tools' && w.goods.tools >= wear(w)) { w.goods.tools -= wear(w); p.load++; } // tools do more work, and wear out
     b.made += p.load;
   }
 }
 function arrive(w: Town, p: Person, b: Building) {
   if (b.id === p.job) {
-    const long = place(b.kind).group === 'shop' ? 25 : b.kind === 'church' ? T.workTime * 1.5 : T.workTime;
+    const long = place(b.kind).group === 'shop' ? 25 : b.kind === 'church' ? T.workTime * 1.5 : b.kind === 'smithy' && favour(w, 'hush') ? T.workTime * T.hush : T.workTime;
     goIn(w, p, b, long * (0.85 + roll(w.luck) * 0.3)); p.doing = 'work';
   } else goIn(w, p, b);
 }

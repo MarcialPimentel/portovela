@@ -14,9 +14,10 @@ export type Person = {
 };
 export type Dead = { id: number; name: string; fam: FamilyId; parents: number[]; partner: number; born: number; died: number };
 export type Memory = { t: number; n: number; why: string; ask?: AskKind; other?: FamilyId };
-export type Family = { id: FamilyId; want: Want; came: number; head: number; memory: Memory[]; side: Side; bad: number; warned: boolean; gone?: number; lastAsk: number; asked: number };
+export type Family = { id: FamilyId; want: Want; care: number; came: number; head: number; memory: Memory[]; side: Side; bad: number; warned: boolean; gone?: number; lastAsk: number; asked: number }; // care: how much its want counts. An heir may care more or less
 export type Side = 'with' | 'undecided' | 'against';
-export type AskKind = 'farm' | 'shop' | 'room' | 'water' | 'pave' | 'garden' | 'wedding' | 'feud' | 'work';
+export type AskKind = 'farm' | 'shop' | 'room' | 'water' | 'pave' | 'garden' | 'wedding' | 'feud' | 'work' | Favour['kind'];
+export type Favour = { kind: 'field' | 'beach' | 'smithy' | 'hush'; fam: FamilyId; b: number; tiles: number[] }; // b: the smithy built. tiles: ground kept clear
 export type Ask = { id: number; kind: AskKind; fam: FamilyId; who: number; tile: number; b: number; what: string[]; other?: FamilyId; otherWho?: number; n: number; from: number; until: number; promised?: true };
 export type Reaction = { fam: FamilyId; ask: AskKind; what: string[]; at: number; b: number; who: number; other?: FamilyId; otherWho?: number; silent?: true };
 export type Note = { t: number; k: string; fam?: FamilyId; other?: FamilyId; who?: string; also?: string; what?: string; why?: string; b?: number; tile?: number; big?: true };
@@ -25,7 +26,7 @@ export type Town = {
   version: number; name: string; luck: { seed: number }; t: number; ids: number; land: Land;
   streets: Record<number, 1 | 2>; buildings: Building[]; goods: Record<Good, number>;
   people: Person[]; dead: Dead[]; families: Family[]; waiting: FamilyId[]; nextFamily: number; nextBoat: number; most: number; lean: boolean; // lean: food is short, until the store has filled again. most: the most people it ever had, which is what opens things
- 
+  landed: { id: FamilyId; want: Want } | null; favours: Favour[]; // landed: a family whose boat waits for you to choose its plot
   asks: Ask[]; nextAsk: number; reactions: Reaction[]; feuds: Feud[]; ties: [FamilyId, FamilyId][]; diary: Note[]; church: number;
   played?: number; log?: [t: number, played: number, text: string][]; // for the copied game log only: the rules never read these
 };

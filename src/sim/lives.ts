@@ -1,11 +1,12 @@
 // Arriving, building homes, marrying, being born, growing old, handing over, leaving.
-import { FAMILIES, FIRST_NAMES, WANTS, type FamilyId } from '../data/families.ts';
+import { FAMILIES, FIRST_NAMES, LEADS, leads, type FamilyId, type Lead, type Want } from '../data/families.ts';
 import { GROW, type Cost, type Kind } from '../data/places.ts';
 import { seasonSteps, T } from '../data/tuning.ts';
 import { pick, roll } from './chance.ts';
-import { findSpot, freeAround, hasWater, helped, meets } from './land.ts';
+import { leader } from './estates.ts';
+import { findSpot, freeAround, hasWater, helped, plotLacks, upsets } from './land.ts';
 import { goHome, goIn } from './people.ts';
-import { afford, at, building, changed, family, here, holds, homes, inSeasons, lived, members, newId, residents, seasons, secs, spend, stage, tell, write, type Building, type Person, type Town } from './state.ts';
+import { afford, apart, at, building, centre, changed, family, here, holds, homes, inSeasons, lived, members, newId, residents, seasons, secs, spend, stage, tell, write, type Building, type Person, type Town } from './state.ts';
 
 export const landing = (w: Town) => { const { x, z, rows } = w.land, i = 27; return at(x + i, z + rows.findIndex((r) => r[i] === '.')); };
 export function newPerson(w: Town, fam: FamilyId | undefined, home: number, age: number, parents: number[] = []): Person {
@@ -26,19 +27,31 @@ export function put(w: Town, kind: Kind, tile: number, fam?: FamilyId): Building
   if (kind === 'home') { b.garden = freeAround(w, tile).filter((_, i) => i % 2 === 0 || i > 8).slice(0, 6); changed(w); }
   return b;
 }
-export function arrive(w: Town, id: FamilyId) {
-  const shore = landing(w), near = homes(w), by = { kind: 'home' as const, tile: near.length ? near[Math.floor(roll(w.luck) * near.length)].tile : shore - 256 * 5 };
-  const spot = findSpot(w, 'home', { fam: id, want: FAMILIES[id].want, by });
-  if (!spot) return false;
-  const home = put(w, 'home', spot, id);
+const pitch = (w: Town, home: Building, tile: number) => { home.tile = tile; home.garden = []; home.lost = []; changed(w); home.garden = freeAround(w, tile).filter((_, i) => i % 2 === 0 || i > 8).slice(0, 6); changed(w); };
+/** The family whose boat is waiting comes ashore and pitches its tent where you chose */
+export function arrive(w: Town, tile: number) {
+  const { id, want } = w.landed!, shore = landing(w), home = put(w, 'home', tile, id), lives = here(w).length;
+  w.landed = null;
   const a = newPerson(w, id, home.id, T.arriveAge + roll(w.luck) * 0.08), b = newPerson(w, id, home.id, T.arriveAge + roll(w.luck) * 0.12);
   a.partner = b.id; b.partner = a.id;
   const kids = [newPerson(w, id, home.id, 0.09 + roll(w.luck) * 0.1, [a.id, b.id])];
-  if (w.families.length) kids.push(newPerson(w, id, home.id, 0.2 + roll(w.luck) * 0.08, [a.id, b.id]));
+  if (lives) kids.push(newPerson(w, id, home.id, 0.2 + roll(w.luck) * 0.08, [a.id, b.id]));
   for (const p of [a, b, ...kids]) { p.x = shore % 256 + roll(w.luck) * 2; p.z = Math.floor(shore / 256) + 1; goHome(w, p); }
-  w.families.push({ id, want: FAMILIES[id].want, came: w.t, head: a.id, memory: [], side: 'undecided', bad: 0, warned: false, lastAsk: w.t, asked: 0 });
+  if (!w.families.length) w.nextAsk = w.t + secs(100);
+  w.families.push({ id, want, care: 2, came: w.t, head: a.id, memory: [], side: 'undecided', bad: 0, warned: false, lastAsk: w.t, asked: 0 });
+  w.nextFamily = inSeasons(w, w.families.length === 1 ? 1 : T.arriveEvery);
   write(w, { k: 'arrive', fam: id, who: a.name, also: b.name, b: home.id, tile: shore, big: true });
-  return true;
+}
+/** The first family's home and garden move to another plot. Whatever a place can't give, another can. */
+export function resettle(w: Town, home: Building, tile: number) {
+  pitch(w, home, tile);
+  for (const p of residents(w, home)) if (p.inside === home.id) Object.assign(p, centre(home));
+  write(w, { k: 'resettled', fam: home.fam, b: home.id, big: true });
+}
+/** Good ground for a family: what it wants can be had there, near the village but not on top of anybody. For stand-in mayors and the title picture. */
+export function goodPlot(w: Town, want: Want, moving?: Building) {
+  const others = homes(w).filter((b) => b !== moving), by = { kind: 'home' as const, tile: landing(w) - 256 * (want === 'sea' ? 4 : 8) + (want === 'quiet' ? 6 : want === 'fields' ? -5 : 0) };
+  return findSpot(w, 'home', { by, garden: 5, ok: (t) => !plotLacks(w, want, t) && others.every((b) => apart(b, { kind: 'home', tile: t }) > 5) });
 }
 
 /** What a home leaves in the stores when it grows: enough for you to build with. A tent may take nearly all of it. */
@@ -55,13 +68,7 @@ export function growHomes(w: Town) {
     const cost = growCost(w, b);
     if (!afford(w, cost, leaves(b))) continue;
     if (b.level === 0) {
-      const want = family(w, b.fam!)!.want, spot = findSpot(w, 'home', { fam: b.fam, want, by: b, street: true, garden: 4 });
-      const stays = touches(w, b) && (meets(w, b.fam!, want, b) || !spot || !meets(w, b.fam!, want, { kind: 'home', tile: spot, id: b.id }));
-      if (!stays) {
-        if (!spot) continue;
-        b.tile = spot; b.garden = []; b.lost = []; changed(w);
-        b.garden = freeAround(w, spot).filter((_, i) => i % 2 === 0 || i > 8).slice(0, 6); changed(w);
-      }
+      if (!touches(w, b)) continue; // it stands on the plot you chose, and waits there for a path
     } else if (b.garden.length < T.garden * (b.level + 1) || (b.level === 1 && !hasWater(w, b))) continue;
     spend(w, cost); b.level++; b.grew = w.t;
     write(w, { k: `home-${b.level}`, fam: b.fam, b: b.id, big: b.level === 1 || b.level === 3 ? true : undefined });
@@ -73,7 +80,7 @@ function split(w: Town, b: Building, all: Person[]) {
   const pairs = all.filter((p) => p.partner && p.id < p.partner && all.some((q) => q.id === p.partner));
   if (pairs.length < 2 && !(all.length > holds(b) && b.level > 1 && pairs.length)) return;
   if (pairs.length < 2 || w.goods.wood < 8) return;
-  const p = pairs.sort((x, y) => y.born - x.born)[0], fam = p.fam!, spot = findSpot(w, 'home', { fam, want: family(w, fam)?.want, by: b, street: true });
+  const p = pairs.sort((x, y) => y.born - x.born)[0], fam = p.fam!, spot = findSpot(w, 'home', { by: b, street: true, ok: (t) => !upsets(w, 'home', t).length });
   if (!spot) return;
   w.goods.wood -= 8;
   const home = put(w, 'home', spot, fam), q = w.people.find((o) => o.id === p.partner)!;
@@ -141,7 +148,7 @@ export function headless(w: Town, id: FamilyId, after?: Person) {
     f.head = heir.id;
     const child = !!after && heir.parents.includes(after.id);
     write(w, { k: child ? 'heir' : 'head', fam: id, who: heir.name, also: after?.name, b: heir.home, big: child || undefined });
-    if (child && roll(w.luck) < 0.5) { const was = f.want; f.want = pick(w.luck, WANTS.filter((x) => x !== was)); write(w, { k: 'new-want', fam: id, who: heir.name, what: f.want, why: was, b: heir.home, big: true }); }
+    if (child && roll(w.luck) < 0.5) { f.care = pick(w.luck, [1, 2, 3].filter((n) => n !== f.care)); write(w, { k: f.care > 2 ? 'cares-more' : f.care < 2 ? 'cares-less' : 'cares', fam: id, who: heir.name, what: f.want, b: heir.home, big: true }); } // more or less, but never something else
     return;
   }
   const home = homes(w, id)[0] ?? w.buildings.find((b) => b.kind === 'home' && b.fam === id);
@@ -171,14 +178,16 @@ export function goodbyes(w: Town) {
       w.asks = w.asks.filter((a) => a.fam !== f.id && a.other !== f.id);
       w.feuds = w.feuds.filter((e) => e.a !== f.id && e.b !== f.id);
       w.reactions = w.reactions.filter((r) => r.fam !== f.id);
+      w.favours = w.favours.filter((o) => o.fam !== f.id);
       f.gone = w.t; w.nextFamily = Math.max(w.t, inSeasons(w, T.newFamily));
       changed(w); tell(w, { k: 'shutters', fam: f.id });
     } else if (f.bad >= T.warn && !f.warned) { f.warned = true; write(w, { k: 'warning', fam: f.id, b: homes(w, f.id)[0]?.id, big: true }); }
   }
 }
+/** A family's boat comes in and waits, for as long as you like, until you choose its plot */
 export function newcomers(w: Town) {
-  if (w.t < w.nextFamily || !w.waiting.length || here(w).length >= T.families || w.goods.food < 5) return;
-  if (!arrive(w, w.waiting[0])) { w.nextFamily = inSeasons(w, 0.2); return; } // no room yet: they wait and try again
-  w.waiting.shift();
-  w.nextFamily = inSeasons(w, T.arriveEvery);
+  if (w.landed || w.t < w.nextFamily || !w.waiting.length || here(w).filter((f) => leads(f.want)).length >= T.families) return;
+  const id = w.waiting.shift()!, want = FAMILIES[id].want ?? (Object.keys(LEADS) as Lead[]).find((l) => !leader(w, l) && !w.waiting.includes(LEADS[l])) ?? 'busy'; // a spare family takes up what's missing
+  w.landed = { id, want };
+  write(w, { k: 'landed', fam: id, tile: landing(w) });
 }

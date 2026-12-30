@@ -1,6 +1,7 @@
 // The 3D village. It reads the town and never changes it.
 import * as THREE from 'three';
-import { FAMILIES } from '../data/families.ts';
+import { FAMILIES, type FamilyId } from '../data/families.ts';
+import { estateOf } from '../sim/estates.ts';
 import { side } from '../sim/feelings.ts';
 import { at, cache, centre, tx, tz, W, type Building, type Person, type Town } from '../sim/state.ts';
 import { doors } from '../sim/ways.ts';
@@ -155,11 +156,11 @@ export class Scene {
     this.trees = many(TREE, woods); this.rocks = many(ROCK, stones);
     stones.forEach((s, i) => this.rocks!.setColorAt(i, new THREE.Color(s[3] ? P.ore : P.rock)));
   }
-  private signFor(b: Building) {
-    const s = side(this.town, b.fam!), key = b.shut ? 'shut' : `${b.fam}-${s}`;
+  private signFor(b: Building, fam: FamilyId) {
+    const s = side(this.town, fam), key = b.shut ? 'shut' : `${fam}-${s}`;
     let map = this.signs.get(key);
     if (!map) {
-      const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d')!, f = FAMILIES[b.fam!];
+      const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d')!, f = FAMILIES[fam];
       const disc = (r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(64, 64, r, 0, 7); g.fill(); };
       disc(62, P.ink);
       if (s === 'against' || b.shut) { disc(57, P.clay); disc(33, '#a96f49'); disc(27, P.clay); }
@@ -173,19 +174,19 @@ export class Scene {
     let moved = false;
     for (const b of this.town.buildings) {
       seen.add(b.id);
-      const s = b.fam ? side(this.town, b.fam) : 'undecided', door = doors(this.town, b)[0], c = centre(b);
+      const of = b.kind === 'block' ? estateOf(this.town, b) : undefined, plate = b.fam ?? of, s = b.fam ? side(this.town, b.fam) : 'undecided', door = doors(this.town, b)[0], c = centre(b);
       const turn = door === undefined ? 0 : Math.abs(tx(door) - c.x) > Math.abs(tz(door) - c.z) ? (tx(door) > c.x ? Math.PI / 2 : -Math.PI / 2) : tz(door) > c.z ? 0 : Math.PI;
-      const key = [b.tile, b.level, s, b.shut ? 1 : 0, b.kind === 'church' ? Math.floor(b.work / 12) : 0, turn].join(), had = this.built.get(b.id);
+      const key = [b.tile, b.level, s, b.shut ? 1 : 0, b.kind === 'church' ? Math.floor(b.work / 12) : 0, turn, of ? of + side(this.town, of) : ''].join(), had = this.built.get(b.id);
       if (had?.key === key) continue;
       moved = true;
       if (had) { this.scene.remove(had.group); had.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); }
-      const group = new THREE.Group(), made = shape(b, s), body = new THREE.Mesh(made.solid, this.solid);
+      const group = new THREE.Group(), made = shape(b, of && side(this.town, of) === 'against' ? 'against' : s, of), body = new THREE.Mesh(made.solid, this.solid);
       body.castShadow = body.receiveShadow = true; body.userData.id = b.id; group.add(body);
       if (made.lit) group.add(new THREE.Mesh(made.lit, s === 'with' || (!b.fam && b.kind !== 'church') || (b.kind === 'church' && b.level > 1) ? this.lit : this.unlit));
       if (b.kind !== 'church') body.rotation.y = turn, group.children[1] && (group.children[1].rotation.y = turn);
       group.position.set(c.x, 0, c.z);
       let sign: THREE.Sprite | undefined;
-      if (b.fam) { sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.signFor(b), depthWrite: false })); sign.scale.setScalar(0.66); sign.position.y = b.kind === 'home' ? 1.65 + b.level * 0.72 : 2.9; sign.layers.set(2); group.add(sign); }
+      if (plate) { sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.signFor(b, plate), depthWrite: false })); sign.scale.setScalar(b.fam ? 0.66 : 0.5); sign.position.y = b.kind === 'home' || of ? 1.65 + b.level * 0.72 : 2.9; sign.layers.set(2); group.add(sign); }
       this.scene.add(group);
       this.built.set(b.id, { key, group, sign, born: had && had.key.split(',')[1] === String(b.level) ? -9 : this.clock });
       if (!had || had.key.split(',')[1] !== String(b.level)) this.puff(c.x, c.z);

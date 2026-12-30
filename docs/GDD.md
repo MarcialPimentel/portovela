@@ -56,20 +56,28 @@ Only what the first playable needs. Details marked (draft) are Claude's and can 
 
 **What people do by themselves:** townsfolk arrive while there's food and water, and improve the homes you placed. Major families grow from a tent on the plot you chose. Everyone walks to work, carries what they make, marries, has children, grows old and dies. Major families act on your answers.
 
-**Six kinds of ask, each costing somebody else something:** a shop near us; more room to grow; water for our street; change this path (too noisy, too far, through our garden); bless a marriage or settle a feud; work for a grown child.
+**Six everyday kinds of ask, and four favours (below). Each shows who gains and who pays before you answer:** a shop near us; more room to grow; water for our street; change this path (too noisy, too far, through our garden); bless a marriage or settle a feud; work for a grown child.
 
 **Four shops, each helping only the streets around it:** bakery (homes eat less), tavern (feuds heal, families meet and marry), carpenter (homes grow faster), store (people fetch goods from nearer by).
 
 **The six families (draft; names, trades and wants are Claude's).** Rosa, Marino, Ferro and Conti are the village's four, with the strengths and wants in [next-build.md](next-build.md), which wins where this table differs. Bellini and Vitale arrive with later districts. A family can only be upset about something the player can fix.
 
-| Family | Trade | Always cares about |
+| Family | Trade | Wants |
 |---|---|---|
-| Rosa | Farmers, then bakers | Living near their own |
-| Bellini | Lumber | Quiet next door |
-| Conti | Quarry | The best address in town |
-| Marino | Boats and fishing | Being near the sea |
-| Ferro | Mine and smithy | Being close to work |
-| Vitale | Shopkeepers | A busy street with plenty of neighbours |
+| Rosa | Farms, then bakeries | A farm close by, and open ground round their plot |
+| Marino | Jetties | A jetty near their plot, with the shore beside it clear |
+| Ferro | Mine and smithy | A smithy next door, and a paved way to a mine |
+| Conti | Quarry | A paved street with no noisy work nearby |
+| Bellini, Vitale (older towns only, for now) | Lumber; shops | A busy street with plenty of neighbours |
+
+**Four favours (draft).** Each of the four asks for one lasting thing, and its rival pays for it for as long as it lasts. While you grant a family its favour, its rival can't be with you. You can take a favour back at any time.
+
+| Favour | What the town gets | Who pays |
+|---|---|---|
+| Rosa: keep a field open | Farms on their estate bring in 1 more in every load | Marino, and 36 tiles nobody can build on |
+| Marino: the whole beach | Jetties bring in 1 more, and boats bring more people | Rosa, and any shop or workplace on the sand |
+| Ferro: a second smithy | More tools | Conti |
+| Conti: quiet hours for the smithies | Better homes cost a quarter less | Ferro, and smithies work slower |
 
 **How a family feels about you (draft):** with you, undecided, or against you, shown by its crest and its shutters, never as a number. Click the crest for the reasons. Kept promises, good answers and a met want move it up; refusals, broken promises and unmet needs move it down. "With you" is what the church counts. A family that stays against you for several seasons warns you, then leaves.
 
@@ -91,7 +99,7 @@ Only what the first playable needs. Details marked (draft) are Claude's and can 
 ## The player's path
 
 - **First 60 seconds (draft):** a small boat lands on an empty bay and one family puts up a tent. One of them waves. Click: they're hungry, and want a farm. Place it, draw a path to it, and they walk there and come back with food. The diary writes its first line, with their name in it.
-- **Minutes 10 to 60 (draft):** more families arrive one at a time, up to six. Houses need wood, then tools need a mine and smithy. The first shop ask comes, then the first promise, the first feud or wedding, and a child taking over from a parent. The hour ends with four families raising the church.
+- **Minutes 10 to 60 (draft):** more families arrive one at a time, up to four, and wait in their boat for a plot. Houses need wood, then tools need a mine and smithy. The first shop ask comes, then the first promise, the first feud or wedding, and a child taking over from a parent. The hour ends with three families raising the church.
 - **Why come back:** tomorrow, because a promise is open and the church is half built. Next week, for a new district you choose. After the end, for a different mix of families.
 - **What keeps it fresh:** about 20 families made by hand, about 10 kinds of ask, about 12 shops and five districts. Variety comes from mixing them, not from writing more.
 
@@ -156,6 +164,17 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | Look and sound wait until after version 2 of the village. Until then plain stand-ins, and only for what you must see to play | Marz | "we can deprioiritze looks and sounds since those can always be added later" |
+| 2026-12-30 | Blocks of homes have pale clay roofs, and the major families' homes keep the orange ones. A block in an estate wears the family's plate and shutters, closed while that family is against you. A family's page lights up its estate, and any ground promised to it | Claude's draft, for Marz to change | You can tell whose streets they are at a glance |
+| 2026-12-30 | Four major families in the village: Rosa, Marino, Ferro and Conti. Galli and Serra are the two spares: if one of the four leaves, a spare takes up its want and its strength | Claude's draft, for Marz to change | The brief for version 2, and the village can't lose a strength for good |
+| 2026-12-30 | A family's boat waits until you choose its plot, for as long as you like. Its page says what it wants and what it's good for first. You can move a family later for 30 wood | Claude's draft, for Marz to change | Nothing pops up or stops the game, and a poor first choice can always be put right |
+| 2026-12-30 | An estate reaches 10 tiles from a family's homes. Blocks in it stop improving while that family is against you | Claude's draft, for Marz to change | One simple rule, and look and sound can ask the same question |
+| 2026-12-30 | **Four favours, each paid for by a rival:** Rosa's open field against Marino's whole beach, and Ferro's second smithy against Conti's quiet hours for the smithies. While you grant one, the rival can't be with you and stops asking for its own. You can take a favour back at any time, and that family remembers | Claude's draft, for Marz to change | The first playtest had "almost no reason to say no". Granting one favour still leaves three families, enough for the church; saying yes to both sides leaves two |
+| 2026-12-30 | Refusing a favour cools a family by two steps, where another no costs one. It asks again after eight seasons | Claude's draft, for Marz to change | At one step, refusing them all kept everyone happy; at three, the church couldn't be finished |
+| 2026-12-30 | Conti's favour (quiet hours) makes smithies 1.4 times slower and better homes a quarter cheaper | Claude's draft, for Marz to change | The plan gave the other three a favour, and Conti needed one too |
+| 2026-12-30 | An heir cares more or less about the same want. It never changes to another. Replaces heirs wanting something new | Claude's draft, for Marz to change | Marz's fairness rule: a family can only be upset about something you can fix |
+| 2026-12-30 | The Marinos have a jetty: a worksite by the sea that brings in food and needs no farmland. Replaces fishing without a workplace | Claude's draft, for Marz to change | They need something you can build for them |
+| 2026-12-30 | Bellini and Vitale stay in towns that already have them. They want neighbours, lead nothing and ask for no favour | Claude's draft, for Marz to change | Old towns open and play on; their districts come later |
 | 2026-12-30 | What a size opened stays open if the town shrinks. The bar at the top names the next size and how far off it is | Claude's draft, for Marz to change | Losing people is setback enough, and nothing you built should stop working |
 | 2026-12-30 | A worksite's one upgrade costs 20 tools and gives two more places and 1 more in every load. No recipes | Claude's draft, for Marz to change | It gives tools a use before the church, and one step keeps it a city builder |
 | 2026-12-30 | People live better when there's plenty: bigger meals (up to three times), and better homes use more food, wood and stone. When food falls below 8 a person times are lean: everyone eats plainly and nobody new comes, until there's 16 a person | Claude's draft, for Marz to change | Stock used to pile up with nothing to spend it on. This spends it with no caps and nobody told to stop work, and food holds growth back two or three times in the first hour |
