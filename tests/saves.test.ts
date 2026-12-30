@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { newTown, step } from '../src/sim/town.ts';
-import { newcomers } from '../src/sim/lives.ts';
+import { readFileSync } from 'node:fs';
+import { command, newTown, step } from '../src/sim/town.ts';
+import { allTiles, blocked } from '../src/sim/land.ts';
+import { REASON } from '../src/data/family-words.ts';
+import { standing } from '../src/sim/feelings.ts';
+import { goodPlot } from '../src/sim/lives.ts';
+import { read, write } from '../src/sim/save.ts';
 
 test('saves take turns, and one that cannot be read is moved aside, never lost', async () => {
   const store: Record<string, string> = {};
@@ -17,11 +22,29 @@ test('saves take turns, and one that cannot be read is moved aside, never lost',
   for (const id of ['auto-0', 'auto-1', 'auto-2']) store[`portovela:${id}`] = '{broken';
   assert(saveAuto(w)); assert.equal(Object.values(store).filter((v) => v === '{broken').length, 3);
 });
-test('a family with no room to land waits its turn instead of being lost', () => {
-  const w = newTown(1); for (let i = 0; i < 50; i++) step(w);
-  const before = [...w.waiting], land = w.land.rows; w.nextFamily = 0;
-  w.land.rows = land.map((r) => r.replace(/./g, '~')); newcomers(w);
-  assert.deepEqual(w.waiting, before); assert(w.nextFamily > w.t);
-  w.land.rows = land; w.nextFamily = 0; newcomers(w);
-  assert.equal(w.waiting.length, before.length - 1);
+test('a town from build 18 opens and carries on, and its own save is kept as it was', async () => {
+  const text = readFileSync(new URL('./fixtures/build-18-town.json', import.meta.url), 'utf8'), old = JSON.stringify({ at: 5, town: text }), store: Record<string, string> = { 'portovela:hand': old, 'portovela:auto-0': old, 'portovela:auto-1': old, 'portovela:auto-2': old };
+  Object.defineProperty(store, 'getItem', { value: (k: string) => store[k] ?? null }); Object.defineProperty(store, 'setItem', { value: (k: string, v: string) => { store[k] = v; } });
+  Object.defineProperty(globalThis, 'localStorage', { value: store, configurable: true });
+  const { saveAuto, saveByHand, slots } = await import('../src/saves.ts'), r = slots().find((s) => s.id === 'hand')!.read;
+  assert('town' in r); const w = r.town, was = JSON.parse(text);
+  assert.equal(w.people.length, was.people.length); assert.equal(w.church, was.church); assert.deepEqual(w.families.map((f) => [f.id, f.side, f.memory]), was.families.map((f: { id: string; side: string; memory: object[] }) => [f.id, f.side, f.memory]));
+  assert.deepEqual(w.families.filter((f) => f.want === 'busy').map((f) => f.id), ['bellini', 'vitale'], 'both live on in it, and want something you can give them');
+  assert(saveByHand(w)); for (let i = 0; i < 5; i++) assert(saveAuto(w));
+  assert.equal(Object.entries(store).filter(([k, v]) => k.startsWith('portovela:kept-') && v === old).length, 4, 'every old save is still there, unchanged');
+  for (const g of ['wood', 'food'] as const) w.goods[g] += 500;
+  const spot = allTiles(w).find((t) => !blocked(w, 'block', t, false))!; assert(command(w, { do: 'place', kind: 'block', tile: spot }).ok);
+  for (let i = 0; i < 6000; i++) step(w);
+  assert(w.people.length > 20); assert.equal(w.landed, null, 'all four are here already');
+  for (const id of ['bellini', 'vitale'] as const) assert(standing(w, id).every((r) => r.n > 0 || r.why in REASON));
+});
+test('a family’s boat waits for as long as it takes, and through a save, until you choose its plot', () => {
+  let w = newTown(1); for (let i = 0; i < 3000; i++) step(w);
+  assert.equal(w.landed?.id, 'rosa'); assert.equal(w.people.length, 0); assert.equal(w.asks.length, 0);
+  const r = read(write(w)); assert('town' in r); w = r.town;
+  assert.equal(command(w, { do: 'plot', fam: 'rosa', tile: 0 }).ok, false); assert.equal(w.landed?.id, 'rosa');
+  assert(command(w, { do: 'plot', fam: 'rosa', tile: goodPlot(w, 'fields') }).ok);
+  assert.equal(w.landed, null); assert.equal(w.families.length, 1); assert(w.people.length >= 3);
+  for (let i = 0; i < 6000; i++) step(w);
+  assert(w.landed, 'the next boat comes in, and waits too'); assert.equal(w.families.length, 1);
 });

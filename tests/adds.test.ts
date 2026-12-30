@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { pickJob, plenty } from '../src/sim/people.ts';
+import { need } from '../src/sim/people.ts';
 import { newTown, step } from '../src/sim/town.ts';
 import { play, rule } from '../tools/mayors.ts';
 Object.assign(globalThis, { addEventListener() {} }); // the panels listen for clicks when they load
@@ -15,9 +15,9 @@ test('a worksite says truly whether another one would make more', async () => {
   assert.match(adds(w, 'quarry'), /won’t make more until/);
   crew.forEach((p, i) => { p.job = all[Math.floor(i / 3)].id; });
   assert.match(adds(w, 'quarry'), /room for 3 more people, so more stone/);
-  w.goods.stone = plenty(w, 'stone');
-  assert.match(adds(w, 'quarry'), /enough stone/);
-  for (const p of w.people) assert(!all.some((b) => b.id === pickJob(w, p)), 'and nobody goes to cut more');
+  w.goods.stone = 1e6;
+  assert(need(w, 'stone') > 0, 'nobody ever has enough');
+  assert.match(adds(w, 'quarry'), /so more stone/);
 });
 test('each season counts what a place made', () => {
   const w = newTown(3);

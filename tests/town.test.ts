@@ -5,8 +5,8 @@ import { choices } from '../src/sim/asks.ts';
 import { allTiles, blocked } from '../src/sim/land.ts';
 import { read, write } from '../src/sim/save.ts';
 import { building, cache, homes, members, W, type Town } from '../src/sim/state.ts';
-import { command, newTown, step } from '../src/sim/town.ts';
-import { join, play, rule } from '../tools/mayors.ts';
+import { command, step } from '../src/sim/town.ts';
+import { begin, join, play, rule } from '../tools/mayors.ts';
 
 const run = (w: Town, steps: number, each?: () => void) => { for (let i = 0; i < steps; i++) { step(w); each?.(); } };
 const load = (text: string) => { const r = read(text); assert('town' in r); return r.town; };
@@ -14,7 +14,7 @@ const load = (text: string) => { const r = read(text); assert('town' in r); retu
 test('every number sits inside its own range', () => { for (const [k, [v, low, high]] of Object.entries(NOTES)) assert(v >= low && v <= high, k); });
 
 test('a saved town carries on exactly as the one that never stopped', () => {
-  const w = newTown(11);
+  const w = begin(11);
   for (let i = 0; i < 9; i++) {
     run(w, 1700 + i * 613, () => { if (w.t % 20 === 0) rule(w, i % 3 ? 'steady' : 'no'); });
     const text = write(w), a = load(text), b = load(text);
@@ -26,12 +26,12 @@ test('a saved town carries on exactly as the one that never stopped', () => {
   }
 });
 test('a save from a newer build or a broken one is refused, not guessed at', () => {
-  const text = write(newTown(1));
-  assert.deepEqual(read(text.replace('"version":1', '"version":99')), { why: 'newer' });
+  const text = write(begin(1));
+  assert.deepEqual(read(text.replace(/"version":\d+/, '"version":99')), { why: 'newer' });
   for (const bad of ['', '{}', 'null', text.slice(0, 900), text.replace('"people"', '"poeple"')]) assert.deepEqual(read(bad), { why: 'damaged' });
 });
 test('the first minute: a family lands, asks for a farm, gets one and eats from it', () => {
-  const w = newTown(5);
+  const w = begin(5);
   assert.equal(blocked(w, 'farm', homes(w)[0].tile), 'taken');
   run(w, 120);
   const ask = w.asks[0];
@@ -64,7 +64,7 @@ test('nobody walks on a street that is gone, and everyone finds a way again', ()
   assert.equal(Object.keys(w.streets).length, 0);
 });
 test('a path through a garden is remembered, and pulling it up gives the garden back', () => {
-  const w = newTown(2), home = homes(w)[0], t = home.garden[0], n = home.garden.length;
+  const w = begin(2), home = homes(w)[0], t = home.garden[0], n = home.garden.length;
   assert(command(w, { do: 'path', tiles: [t] }).ok);
   assert.equal(home.garden.length, n - 1);
   assert.equal(w.families[0].memory.at(-1)?.why, 'garden');
@@ -74,7 +74,7 @@ test('a path through a garden is remembered, and pulling it up gives the garden 
 });
 test('a promise kept warms them more than a yes, and a broken one hurts more than a no', () => {
   const mood = (choice: string, wait: number) => {
-    const w = newTown(4); run(w, 120);
+    const w = begin(4); run(w, 120);
     command(w, { do: 'answer', ask: w.asks[0].id, choice }); run(w, wait);
     return w.families[0].memory.map((m) => m.n);
   };
@@ -82,7 +82,7 @@ test('a promise kept warms them more than a yes, and a broken one hurts more tha
   assert.deepEqual(mood('yes', 3100), [-3]);
 });
 test('a family whose last grown-up dies goes on: a relative comes by boat', () => {
-  const w = newTown(6); run(w, 200);
+  const w = begin(6); run(w, 200);
   for (const p of members(w, 'rosa')) if (p.parents.length) w.people.splice(w.people.indexOf(p), 1); else p.dies = w.t;
   w.asks = []; for (const p of w.people) if (p.doing === 'wave') p.doing = 'in';
   run(w, 20);

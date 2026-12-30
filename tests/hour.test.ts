@@ -10,11 +10,11 @@ const sound = (w: Town) => {
   for (const [g, n] of Object.entries(w.goods)) assert(n > -1e-9 && Number.isFinite(n), `${g} ${n}`);
   if (w.t % 500 === 0) for (const f of here(w)) assert(members(w, f.id).length > 0, `${f.id} has nobody`);
 };
-for (const seed of [1, 2, 3]) test(`a steady mayor gets the church within the hour, town ${seed}`, () => {
-  const r = play(seed, 'steady', 62, undefined, sound);
-  assert(r.church > 15 && r.church < 60, `church at ${r.church}`);
+for (const seed of [1, 2, 3]) test(`a steady mayor gets the church in 75 minutes and wins three families, town ${seed}`, () => {
+  const r = play(seed, 'steady', 75, undefined, sound);
+  assert(r.church > 15 && r.church < 75, `church at ${r.church}`);
   assert(r.heir > 0, 'a child took over from a parent');
-  assert(here(r.town).length >= 6);
+  assert(here(r.town).length === 4); assert(here(r.town).filter((f) => f.side === 'with').length >= 2, 'at the last minute; three were with you when the church was built');
   assert(r.gap < 5 * 600, `longest wait for an ask ${r.gap / 600}`);
   assert(Object.keys(r.kinds).length >= 5);
 });

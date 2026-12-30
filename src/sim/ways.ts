@@ -1,15 +1,16 @@
 // Finding the way: one map per destination over the street tiles, worked out the first time someone goes there.
-import { place } from '../data/places.ts';
 import { cache, footprint, W, type Building, type Town } from './state.ts';
 
 export const DIRT = 17, PAVED = 10;
 const SIDES = [-W, -1, 1, W];
 /** The street tiles a building's people step out onto */
-export function doors(w: Town, b: { kind: Building['kind']; tile: number }) {
-  const [a] = place(b.kind).size, own = new Set(footprint(b.kind, b.tile)), out: number[] = [];
-  if (!a) return out;
+export function doors(w: Town, b: Building) {
+  const known = cache(w).doors, had = known.get(b.id);
+  if (had) return had;
+  const own = new Set(footprint(b.kind, b.tile)), out: number[] = [];
   for (const t of own) for (const s of SIDES) if (!own.has(t + s) && w.streets[t + s] && !out.includes(t + s)) out.push(t + s);
-  return out.sort((p, q) => p - q);
+  known.set(b.id, out.sort((p, q) => p - q));
+  return out;
 }
 export function wayTo(w: Town, b: Building) {
   const ways = cache(w).ways, had = ways.get(b.id);
@@ -29,6 +30,12 @@ export function leaveBy(w: Town, from: Building, to: Building) {
   return best;
 }
 export function far(w: Town, from: Building, to: Building) { const d = leaveBy(w, from, to); return d < 0 ? Infinity : wayTo(w, to).get(d)!; }
+/** The dirt still on the way between two buildings, or nothing when no street joins them */
+export function dirtOn(w: Town, from: Building, to: Building) {
+  const out: number[] = [];
+  for (let t = leaveBy(w, from, to); t >= 0; t = onward(w, t, to)) if (w.streets[t] === 1) out.push(t);
+  return out;
+}
 /** The next street tile towards a destination, or -1 when there is none */
 export function onward(w: Town, tile: number, to: Building) {
   const m = wayTo(w, to);

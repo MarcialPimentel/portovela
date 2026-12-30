@@ -1,4 +1,4 @@
-# On every pull request and merge to main:
+# On every pull request to main or village-v2 (version 2, until it is whole), and merge to main:
 #   test     types, the town's rules and the build
 #   website  makes the browser build and rehearses the whole website on GitHub's own computer
 #   publish  puts that build on https://portovela.marz.gg. Only for main, only after the other two
@@ -7,7 +7,7 @@
 name: Tests
 on:
   pull_request:
-    branches: [main]
+    branches: [main, village-v2]
   push:
     branches: [main]
   workflow_dispatch:

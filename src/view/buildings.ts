@@ -1,7 +1,7 @@
 // Plain shapes for everything that stands in the village. Front faces +z.
-import { FAMILIES } from '../data/families.ts';
+import { FAMILIES, type FamilyId } from '../data/families.ts';
 import { T } from '../data/tuning.ts';
-import { PAINT as P } from '../theme.ts';
+import { CLOTH, PAINT as P } from '../theme.ts';
 import type { Building, Side } from '../sim/state.ts';
 import { ball, box, merge, paint, roof, tube, type Part } from './shapes.ts';
 import * as THREE from 'three';
@@ -16,13 +16,14 @@ function windows(out: Part[], lit: Part[], w: number, d: number, y: number, n: n
     if (side === 'with' && f > 0) out.push(box(0.36, 0.08, 0.12, x, y - 0.22, z + 0.05, P.clay), ball(0.07, x - 0.1, y - 0.14, z + 0.07, '#c2283c'), ball(0.07, x + 0.08, y - 0.14, z + 0.07, P.lemon));
   }
 }
-function house(out: Part[], lit: Part[], floors: number, w: number, d: number, wall: string, colour: string, side: Side, shut: boolean) {
+function house(out: Part[], lit: Part[], floors: number, w: number, d: number, wall: string, colour: string, side: Side, shut: boolean, tiles: string = P.roof) {
   const h = floors * 0.72 + 0.12;
-  out.push(box(w, h, d, 0, h / 2, 0, wall), roof(w + 0.36, 0.55, d + 0.36, 0, h, 0, shut ? P.clay : P.roof), box(0.32, 0.5, 0.06, 0, 0.25, d / 2 + 0.02, colour), box(0.16, 0.4, 0.16, w * 0.28, h + 0.35, -d * 0.2, P.wall));
+  out.push(box(w, h, d, 0, h / 2, 0, wall), roof(w + 0.36, 0.55, d + 0.36, 0, h, 0, shut ? P.clay : tiles), box(0.32, 0.5, 0.06, 0, 0.25, d / 2 + 0.02, colour), box(0.16, 0.4, 0.16, w * 0.28, h + 0.35, -d * 0.2, P.wall));
   for (let f = 0; f < floors; f++) if (f) windows(out, lit, w, d, f * 0.72 + 0.45, 3, colour, side, shut); else for (const x of [-0.5, 0.5]) { const a: Part[] = [], b: Part[] = []; windows(a, b, w, d, 0.42, 1, colour, side, shut); for (const g of a) out.push(g.translate(x, 0, 0)); for (const g of b) lit.push(g.translate(x, 0, 0)); }
   return h;
 }
-export function shape(b: Building, side: Side): { solid: Part; lit: Part | null } {
+/** `of`: the family whose estate a block stands in */
+export function shape(b: Building, side: Side, of?: FamilyId): { solid: Part; lit: Part | null } {
   const out: Part[] = [], lit: Part[] = [], colour = b.fam ? FAMILIES[b.fam].colour : P.dark, shut = !!b.shut;
   switch (b.kind) {
     case 'home':
@@ -30,9 +31,23 @@ export function shape(b: Building, side: Side): { solid: Part; lit: Part | null 
       house(out, lit, b.level, 1.5 + b.level * 0.08, 1.35 + b.level * 0.08, (b.id * 7) % 3 ? P.wall : P.wall2, colour, side, shut);
       if (b.level > 2) out.push(box(1.0, 0.05, 0.3, 0, 1.52, 0.92, P.paleStone), box(1.0, 0.18, 0.04, 0, 1.63, 1.05, P.ink));
       break;
+    case 'block': // a stand-in: four homes in the corners, round a shared garden. Clay roofs, so the orange ones with a plate stand out as the major families', and shutters in the colour of the estate
+      for (const [i, [x, z]] of [[-1.35, -1.35], [1.35, -1.35], [-1.35, 1.35], [1.35, 1.35]].entries()) {
+        const a: Part[] = [], l: Part[] = [], cloth = CLOTH[(b.id + i) % CLOTH.length];
+        if (b.level) house(a, l, b.level, 1.4 + b.level * 0.06, 1.25 + b.level * 0.06, (b.id + i) % 3 ? P.wall : P.wall2, of ? FAMILIES[of].colour : P.dark, side, shut, P.clay);
+        else a.push(paint(new THREE.ConeGeometry(0.8, 1.1, 4).rotateY(Math.PI / 4).translate(0, 0.55, 0), i % 2 ? P.glaze : cloth), box(0.28, 0.45, 0.05, 0, 0.22, 0.5, P.dark));
+        for (const g of a) out.push((z < 0 ? g.rotateY(Math.PI) : g).translate(x, 0, z));
+        for (const g of l) lit.push((z < 0 ? g.rotateY(Math.PI) : g).translate(x, 0, z));
+      }
+      out.push(ball(0.34, 0, 0.75, 0, P.tree), tube(0.06, 0.6, 0, 0.3, 0, P.darkWood));
+      break;
     case 'farm':
       for (let i = 0; i < 6; i++) out.push(box(1.7, 0.16 + (i % 2) * 0.05, 0.26, 0.45, 0.09, -1.2 + i * 0.48, i % 2 ? P.field : P.field2));
       out.push(box(0.8, 0.7, 1, -0.98, 0.35, -0.8, P.wall), roof(1.05, 0.45, 1.25, -0.98, 0.7, -0.8, P.roof), tube(0.22, 0.4, -1, 0.2, 0.4, P.field, 0.12), tube(0.22, 0.4, -0.7, 0.2, 0.85, P.field, 0.12));
+      break;
+    case 'jetty': // a stand-in: planks on posts, with a drying rack
+      out.push(box(1.9, 0.12, 1.9, 0, 0.3, 0, P.wood), box(0.06, 0.8, 0.06, -0.6, 0.75, -0.4, P.darkWood), box(0.06, 0.8, 0.06, 0.6, 0.75, -0.4, P.darkWood), box(1.3, 0.06, 0.06, 0, 1.1, -0.4, P.darkWood), box(0.4, 0.3, 0.3, 0.5, 0.5, 0.5, P.clay));
+      for (const [x, z] of [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]]) out.push(box(0.14, 0.5, 0.14, x, 0.2, z, P.darkWood));
       break;
     case 'lumber':
       out.push(box(1, 0.7, 0.8, -0.3, 0.35, -0.4, P.wood), roof(1.3, 0.4, 1.1, -0.3, 0.7, -0.4, P.tree2));
@@ -73,5 +88,6 @@ export function shape(b: Building, side: Side): { solid: Part; lit: Part | null 
       break;
     }
   }
+  if (b.up) out.push(box(0.05, 1.7, 0.05, 0.9, 0.85, 0.9, P.darkWood), box(0.42, 0.26, 0.04, 1.13, 1.55, 0.9, P.lemon)); // a stand-in: a yellow flag on an upgraded worksite
   return { solid: merge(out), lit: lit.length ? merge(lit) : null };
 }
