@@ -59,7 +59,7 @@ async function act(c: Command) {
     const runs: number[][] = [];
     for (const t of c.tiles) { const r = runs.at(-1), e = r?.at(-1); if (r && e !== undefined && Math.abs(tx(e) - tx(t)) + Math.abs(tz(e) - tz(t)) === 1) r.push(t); else runs.push([t]); }
     if (await held() !== 'path') await p.click('#tools [data-do="tool:path"]');
-    for (const r of runs) { await see(r[Math.floor(r.length / 2)], Math.max(55, r.length * 4)); // far enough out that no end hides under the build bar
+    for (const r of runs) { const xs = r.map(tx), zs = r.map(tz), mid = (l: number[]) => Math.round((Math.min(...l) + Math.max(...l)) / 2); await see(mid(xs) + mid(zs) * 256, Math.max(55, r.length * 4)); // far enough out that no end hides under the build bar
       const a = await where(r[0]); await p.mouse.move(a.x, a.y); await p.mouse.down(); for (const t of r.slice(1)) { const o = await where(t); await p.mouse.move(o.x, o.y); } await p.mouse.up(); }
     await p.keyboard.press('Escape');
   }
