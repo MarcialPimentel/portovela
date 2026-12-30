@@ -1,15 +1,16 @@
 // Finding the way: one map per destination over the street tiles, worked out the first time someone goes there.
-import { place } from '../data/places.ts';
 import { cache, footprint, W, type Building, type Town } from './state.ts';
 
 export const DIRT = 17, PAVED = 10;
 const SIDES = [-W, -1, 1, W];
 /** The street tiles a building's people step out onto */
-export function doors(w: Town, b: { kind: Building['kind']; tile: number }) {
-  const [a] = place(b.kind).size, own = new Set(footprint(b.kind, b.tile)), out: number[] = [];
-  if (!a) return out;
+export function doors(w: Town, b: Building) {
+  const known = cache(w).doors, had = known.get(b.id);
+  if (had) return had;
+  const own = new Set(footprint(b.kind, b.tile)), out: number[] = [];
   for (const t of own) for (const s of SIDES) if (!own.has(t + s) && w.streets[t + s] && !out.includes(t + s)) out.push(t + s);
-  return out.sort((p, q) => p - q);
+  known.set(b.id, out.sort((p, q) => p - q));
+  return out;
 }
 export function wayTo(w: Town, b: Building) {
   const ways = cache(w).ways, had = ways.get(b.id);

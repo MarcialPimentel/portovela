@@ -2,11 +2,11 @@
 // Kept in one file so it can be swapped for the crowd test's bigger version when the town becomes a city.
 import * as THREE from 'three';
 import { FAMILIES } from '../data/families.ts';
-import { PAINT } from '../theme.ts';
+import { CLOTH, PAINT } from '../theme.ts';
 import { building, centre, stage, type Person, type Town } from '../sim/state.ts';
 import { ball, box, merge, paint, tube } from './shapes.ts';
 
-const MOST = 400; // shortcut: people past this aren't drawn; a village has about 40
+const MOST = 1200; // shortcut: people past this aren't drawn; a village has 100 to 400
 const limb = (r: number, l: number, x: number, y: number, c: string, part: number) => paint(new THREE.CapsuleGeometry(r, l, 3, 7).translate(x, y, 0), c, part);
 const body = merge([
   paint(new THREE.SphereGeometry(0.2, 14, 10).scale(1, 1.25, 1).translate(0, 0.42, 0), '#ffffff'), paint(new THREE.SphereGeometry(0.13, 12, 8).translate(0, 0.78, 0), PAINT.skin),
@@ -80,8 +80,8 @@ export class Crowd {
       const off = p.doing === 'walk' ? 0.16 : 0; // everyone keeps to their own side of the street
       const px = s.x - Math.cos(s.face) * off, pz = s.z + Math.sin(s.face) * off;
       this.who.array.set([px, pz, s.face, still ? 0 : s.stride], n * 4);
-      this.how.array.set([still ? 0 : act, FAMILIES[p.fam].white ? 0.25 : 1, { child: 0.62, young: 0.9, grown: 1, elder: 0.92 }[stage(w, p)]], n * 3);
-      this.colour.set(FAMILIES[p.fam].colour).toArray(this.family.array as Float32Array, n * 3);
+      this.how.array.set([still ? 0 : act, p.fam && FAMILIES[p.fam].white ? 0.25 : 1, { child: 0.62, young: 0.9, grown: 1, elder: 0.92 }[stage(w, p)]], n * 3);
+      this.colour.set(p.fam ? FAMILIES[p.fam].colour : CLOTH[p.id % CLOTH.length]).toArray(this.family.array as Float32Array, n * 3);
       this.discs.setMatrixAt(n, this.spot.makeTranslation(px, 0.04, pz));
       n++;
     }

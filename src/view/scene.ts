@@ -123,6 +123,7 @@ export class Scene {
     }
     for (const b of w.buildings) {
       if (b.kind === 'home') { const c = centre(b); blob(c.x - x0 + 0.5, c.z - z0 + 0.5, 1.25, P.yard); }
+      if (b.kind === 'block') { const x = tx(b.tile) - x0, z = tz(b.tile) - z0; g.fillStyle = P.yard; g.fillRect(x, z, 5, 5); g.fillStyle = P.garden; g.fillRect(x + 2.1, z, 0.8, 5); g.fillRect(x, z + 2.1, 5, 0.8); } // blocks side by side share the green
       for (const t of b.garden) { const x = tx(t) - x0, z = tz(t) - z0; g.fillStyle = P.garden; g.fillRect(x + 0.06, z + 0.06, 0.88, 0.88); g.fillStyle = '#6f9a50'; for (let k = 0; k < 3; k++) g.fillRect(x + 0.14, z + 0.18 + k * 0.27, 0.72, 0.1); g.fillStyle = noise(tx(t), tz(t)) > 0.5 ? P.lemon : '#d9584a'; g.fillRect(x + 0.3, z + 0.17, 0.12, 0.12); g.fillRect(x + 0.62, z + 0.44, 0.12, 0.12); }
     }
     // streets: round joints and links between neighbours, edge first so it reads as one drawn line

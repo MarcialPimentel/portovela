@@ -22,7 +22,7 @@ export const NOTES = make({
   warn: [3, 1, 10, 'Seasons against you before the warning'],
   leave: [1, 1, 10, 'Seasons from the warning to leaving'],
   newFamily: [2, 0, 8, 'Seasons until a new family replaces one that left'],
-  families: [6, 1, 6, 'Families the village has room for'],
+  families: [6, 1, 6, 'Major families in the village. Townsfolk have no such number'],
   arriveEvery: [1.7, 0.5, 6, 'Seasons between the first families'],
   churchFamilies: [4, 1, 6, 'Families needed for the church'],
   churchWork: [300, 20, 600, 'Pieces of work in the church'],
@@ -32,16 +32,29 @@ export const NOTES = make({
   walk: [2.6, 1, 6, 'Tiles a second on foot'],
   paved: [1.7, 1, 3, 'How much faster paving is'],
   meal: [15, 3, 60, 'Seconds between meals, each person'],
+  bite: [1.75, 0.5, 5, 'Food in each meal'],
+  baker: [0.6, 0.1, 1, 'Share of a meal needed with a bakery nearby'],
   workTime: [8, 2, 30, 'Seconds of work before carrying a load home'],
   gatherTime: [7, 2, 30, 'Seconds of gathering by hand'],
+  handFood: [3, 1, 10, 'Food in a load gathered by hand'],
+  handFish: [5, 1, 15, 'Food in a load of fish'],
+  handWood: [30, 0, 200, 'Below this much wood, some people gathering look for wood even when food is low'],
   reach: [7, 1, 14, 'How far a shop helps, in tiles'],
   water: [14, 3, 30, 'How far water reaches, in street tiles'],
   garden: [2, 0, 4, 'Garden tiles a home needs for each stage'],
   growEvery: [1.2, 0.2, 6, 'Seasons between stages of a home'],
   birth: [0.45, 0, 1, 'Chance of a child each season, each couple'],
-  children: [3, 0, 6, 'Most children a couple has'],
   match: [0.25, 0, 1, 'Chance a single person marries each season'],
+  blockHomes: [4, 1, 8, 'Homes in a block'],
+  blockGrow: [2.5, 0.5, 8, 'What a block pays to improve, beside one family home'],
+  boatEvery: [90, 5, 120, 'Seconds between boats of townsfolk, coming or going'],
+  settleFood: [3, 0, 12, 'Food in store for each person before more townsfolk come'],
+  giveUp: [5, 2, 30, 'Meals missed before townsfolk leave'],
+  firstHand: [4, 1, 10, 'Pull of a job making something the town has none of, for the first person to take it'],
+  rest: [0.25, 0, 1, 'Chance someone with no work takes a stroll instead of gathering'],
 });
+/** A comfortable stock: so much for the town, and so much more for each person. Below it people hurry to make more; above it other work comes first, but nobody ever stops. */
+export const STOCK: Record<'food' | 'wood' | 'stone' | 'metal' | 'tools', [town: number, each: number]> = { food: [15, 8], wood: [60, 1.5], stone: [45, 1.2], metal: [10, 0.2], tools: [10, 0.3] };
 export type Tuning = { [K in keyof typeof NOTES]: number };
 export const T = Object.fromEntries(Object.entries(NOTES).map(([k, v]) => [k, v[0]])) as Tuning;
 export const seasonSteps = () => Math.round(T.season / STEP);

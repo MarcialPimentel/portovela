@@ -3,15 +3,20 @@ import { describe, did, logText, say, stock } from './log.ts';
 import { FAMILIES, type FamilyId } from './data/families.ts';
 import { place, type Kind } from './data/places.ts';
 import { seasonSteps, STEP } from './data/tuning.ts';
-import { askWords, line, REFUSED } from './data/words.ts';
+import { askWords } from './data/family-words.ts';
+import { line, REFUSED } from './data/words.ts';
 import * as saves from './saves.ts';
+import { blocks, trouble } from './sim/blocks.ts';
 import { around, blocked } from './sim/land.ts';
+import { locked } from './sim/levels.ts';
 import { at, building, cache, centre, footprint, homes, tx, tz, type Note, type Town } from './sim/state.ts';
 import { command, newTown, news, plan, step, type Command } from './sim/town.ts';
 import * as sound from './sound.ts';
 import { PAINT } from './theme.ts';
-import { adds, cutOff, esc, families, goal, html, missing, sidePanel, tools, top, type Open } from './ui/panels.ts';
-import { plate } from './ui/signs.ts';
+import { esc, html, missing } from './ui/bits.ts';
+import { families } from './ui/family-panels.ts';
+import { adds, cutOff, goal, sidePanel, tools, top, type Open } from './ui/panels.ts';
+import { icon, plate } from './ui/signs.ts';
 import { Scene } from './view/scene.ts';
 
 const app = document.querySelector('#app')!;
@@ -27,7 +32,7 @@ function send(c: Command) {
   if (!r.ok) flash(REFUSED[r.why] ?? 'That can’t be done');
   return r;
 }
-const BIG = new Set(['arrive', 'home-3', 'own-home', 'wed-blessed', 'wed-eloped', 'wed-joined', 'wed-met', 'wed-away', 'birth', 'death', 'heir', 'new-want', 'relative', 'sail', 'warning', 'family-gone', 'broken', 'silent', 'kept', 'elsewhere', 'moved', 'grumble', 'feud', 'feud-tavern', 'feud-faded', 'garden-cut', 'side-with', 'side-against', 'side-undecided', 'church-start']);
+const BIG = new Set(['arrive', 'home-3', 'own-home', 'wed-blessed', 'wed-eloped', 'wed-joined', 'wed-met', 'wed-away', 'birth', 'death', 'heir', 'new-want', 'relative', 'sail', 'warning', 'family-gone', 'broken', 'silent', 'kept', 'elsewhere', 'moved', 'grumble', 'feud', 'feud-tavern', 'feud-faded', 'garden-cut', 'side-with', 'side-against', 'side-undecided', 'church-start', 'short']);
 let told = 0;
 function hear() {
   for (const n of news(town)) {
@@ -36,8 +41,8 @@ function hear() {
     else if (n.k === 'side-with') sound.play('family-with-you'); else if (n.k === 'side-against') sound.play('family-against-you');
     else if (n.k === 'birth') sound.play('diary-birth'); else if (/^home-|^own-home/.test(n.k)) sound.play('home-goes-up', 0.7);
     else if (n.k === 'season' || n.k === 'church') sound.play('season-ends');
-    if (n.tile !== undefined && ['arrive', 'relative', 'wed-away'].includes(n.k)) scene.boat(n.tile, false);
-    if (n.tile !== undefined && ['sail', 'family-gone'].includes(n.k)) scene.boat(n.tile, true);
+    if (n.tile !== undefined && ['arrive', 'relative', 'wed-away', 'townsfolk-in'].includes(n.k)) scene.boat(n.tile, false);
+    if (n.tile !== undefined && ['sail', 'family-gone', 'townsfolk-out'].includes(n.k)) scene.boat(n.tile, true);
     if (n.k === 'season') { say(town, `new season: ${stock(town)}`); autosave(); }
     if (n.k === 'church') { autosave(); finale(); }
   }
@@ -61,7 +66,7 @@ function autosave() { if (playing && !noSave && !saves.saveAuto(town)) { noSave 
 addEventListener('pagehide', autosave); document.addEventListener('visibilitychange', () => { if (document.hidden) autosave(); });
 
 function start(w: Town, fresh: boolean) {
-  town = w; playing = true; covered = false; noSave = false; speed = logged = 1; open = null; tool = ''; told = w.t; news(w);
+  town = w; playing = true; covered = false; noSave = false; speed = logged = 1; open = null; tool = ''; told = w.t; news(w); lacks.clear();
   $('#cover').hidden = true; $('#ui').hidden = false; $('#news').innerHTML = '';
   scene.show(w);
   const h = homes(w)[0]; if (h) { const c = centre(h); Object.assign(scene.goal, { x: c.x, z: c.z + (fresh ? 2 : 0), dist: fresh ? 20 : 28, yaw: 0.35, pitch: 0.85 }); }
@@ -81,7 +86,7 @@ function savesList() {
 function menu() {
   cover(`<h2>Paused</h2><div class="buttons" style="margin-top:12px"><button data-do="resume">Back to town</button><button data-do="save">Save now</button><button data-do="saves">Saved towns</button><button data-do="how">How to play</button><button data-do="log">Copy my game log</button><button data-do="new">New town</button><button data-do="title">Title</button></div><p><label>Sound <input type="range" id="volume" min="0" max="1" step="0.05" value="${sound.getVolume()}"></label></p>`);
 }
-const HOW = `<h2>How to play</h2><ul class="lines"><li>Draw paths with Path: drag from a home to a farm. Drag along a path again to pave it.</li><li>Families build their own homes, find work, marry and grow old. Workplaces only work when a path joins them to homes.</li><li>When someone waves, click them. Yes, not yet or no: they act on your answer, and they remember it. “Not yet” is a promise.</li><li>Click any person, building or plate to see how they feel, and why.</li><li>Win over four families to raise the church.</li><li><b>Move</b> WASD, arrows, or drag the ground. <b>Turn</b> right drag. <b>Zoom</b> wheel. <b>Pause</b> Space. <b>Speed</b> 1, 2, 3. <b>Diary</b> J. <b>Mute</b> M. <b>Cancel</b> Escape or right click.</li></ul>`;
+const HOW = `<h2>How to play</h2><ul class="lines"><li>Draw paths with Path: drag from a home to a farm. Drag along a path again to pave it.</li><li>Homes, shops and workplaces are yours to build. Each one needs a path that joins it to the rest.</li><li>Townsfolk come by boat to live in the homes you build, while there’s enough food. With a well nearby they improve them. A sign over a block shows what it lacks: food, water or a path.</li><li>A few major families also live here. They build their own homes, marry, grow old, and ask you for things.</li><li>When someone waves, click them. Yes, not yet or no: they act on your answer, and they remember it. “Not yet” is a promise.</li><li>Click any person, building or plate to see how they feel, and why.</li><li>Win over four families to raise the church.</li><li><b>Move</b> WASD, arrows, or drag the ground. <b>Turn</b> right drag. <b>Zoom</b> wheel. <b>Pause</b> Space. <b>Speed</b> 1, 2, 3. <b>Diary</b> J. <b>Mute</b> M. <b>Cancel</b> Escape or right click.</li></ul>`;
 function finale() {
   const f = town.families.filter((o) => o.gone === undefined), best = town.diary.filter((n) => ['arrive', 'wed-blessed', 'wed-eloped', 'wed-joined', 'heir', 'relative', 'feud-settled', 'feud-tavern', 'family-gone', 'broken', 'kept', 'elsewhere', 'home-3', 'new-want'].includes(n.k)), few = best.filter((_, i) => i % Math.max(1, Math.ceil(best.length / 12)) === 0);
   cover(`<h2>The bell is ringing</h2><p>${f.filter((o) => o.side === 'with').map((o) => FAMILIES[o.id].name).join(', ')} raised the church together. This is how you all got here:</p><ul class="lines">${few.map((n) => `<li>${n.fam ? plate(n.fam, 'undecided', 28) : ''}<span>${esc(line(n))}</span></li>`).join('')}</ul><div class="buttons" style="margin-top:12px"><button data-do="resume">Keep the town going</button><button data-do="log">Copy my game log</button></div>`);
@@ -109,6 +114,7 @@ document.addEventListener('click', (e) => {
   else if (what === 'close') open = null;
   else if (what === 'diary') open = open?.k === 'diary' ? null : { k: 'diary' };
   else if (what === 'crest') { const ask = town.asks.find((o) => o.fam === a && !o.promised); if (ask) openAsk(ask.id); else { open = { k: 'family', id: a as FamilyId }; const h = homes(town, a as FamilyId)[0]; if (h) { const c = centre(h); scene.go(c.x, c.z); } } }
+  else if (what === 'building') { open = { k: 'building', id: Number(a) }; const at = building(town, open.id); if (at) { const c = centre(at); scene.go(c.x, c.z); } }
   else if (what === 'family') open = { k: 'family', id: a as FamilyId };
   else if (what === 'person') { open = { k: 'person', id: Number(a) }; const p = town.people.find((o) => o.id === Number(a)); if (p) scene.go(p.x, p.z); }
   else if (what === 'ask') openAsk(Number(a));
@@ -168,7 +174,7 @@ canvas.addEventListener('pointerup', (e) => {
   if (tool === 'path') { if (d.tiles.length) send({ do: 'path', tiles: d.tiles }); }
   else if (tool === 'pave') { const dirt = unpaved(d.tiles); if (dirt.length) send({ do: 'path', tiles: dirt }); else flash(REFUSED.pave); }
   else if (tool === 'pull') { if (d.tiles.length) send({ do: 'pull', tiles: d.tiles }); }
-  else if (tool) { if (t >= 0 && send({ do: 'place', kind: tool as Kind, tile: spot(tool as Kind, t) }).ok) { sound.play('place-building'); tool = tool === 'well' ? tool : ''; } }
+  else if (tool) { if (t >= 0 && send({ do: 'place', kind: tool as Kind, tile: spot(tool as Kind, t) }).ok) { sound.play('place-building'); tool = tool === 'well' || tool === 'block' ? tool : ''; } }
   else if (d.far < 6) {
     const hit = scene.pick(e.clientX, e.clientY);
     if (hit.person) { const a = town.asks.find((o) => o.who === hit.person!.id && !o.promised); if (a) openAsk(a.id); else open = { k: 'person', id: hit.person.id }; }
@@ -192,7 +198,7 @@ addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', 
 // --- each frame
 function lit() {
   const b = building(town, open?.k === 'building' ? open.id : tool === 'path' ? fixing : 0);
-  return b ? [{ tiles: cutOff(town, b).flatMap((h) => around('home', h.tile, 1)), colour: PAINT.lemon }] : [];
+  return b ? [{ tiles: cutOff(town, b).flatMap((h) => around(h.kind, h.tile, 1)), colour: PAINT.lemon }] : [];
 }
 const unpaved = (tiles: number[]) => tiles.filter((t) => town.streets[t] === 1);
 function preview() {
@@ -206,13 +212,13 @@ function preview() {
     tip(owner ? `Through the ${FAMILIES[owner].name} garden! ${n} ${p.good}` : n ? `${p.good === 'stone' ? 'Pave: ' : ''}${n} ${p.good}${n > enough ? `, you have ${enough}` : ''}` : tool === 'pave' ? REFUSED.pave : drag ? '' : 'Drag to draw', n > enough || !!owner);
   } else if (tool === 'pull') { scene.hint([{ tiles: (drag?.tiles ?? [t]).filter((o) => town.streets[o] || cache(town).room[o]), colour: PAINT.bad }]); tip('Pull up'); }
   else {
-    const kind = tool as Kind, o = spot(kind, t), why = blocked(town, kind, o), gardens = footprint(kind, o).filter((q) => cache(town).garden[q]), lack = missing(town, place(kind).cost);
+    const kind = tool as Kind, o = spot(kind, t), why = locked(town, kind) || blocked(town, kind, o), gardens = footprint(kind, o).filter((q) => cache(town).garden[q]), lack = missing(town, place(kind).cost);
     scene.hint([{ tiles: footprint(kind, o), colour: why || lack ? PAINT.bad : gardens.length ? PAINT.lemon : PAINT.good }]);
     const another = adds(town, kind), known = town.buildings.some((b) => b.kind === kind); // the first one's own words already say where it must stand
     tip([why ? REFUSED[why] : gardens.length ? 'Over someone’s garden!' : lack ? `Needs ${lack}` : '', known || !why ? another : ''].filter(Boolean).join('\n'), !!why || !!lack || gardens.length > 0);
   }
 }
-const pins = new Map<number, HTMLButtonElement>();
+const pins = new Map<number, HTMLButtonElement>(), lacks = new Map<number, ReturnType<typeof trouble>>();
 function pin() {
   const live = new Set<number>();
   $('#pins').classList.toggle('tool', !!tool); // a promise's marker mustn't block the ground under it
@@ -222,6 +228,17 @@ function pin() {
     if (!el) { el = document.createElement('button'); el.dataset.do = `ask:${a.id}`; $('#pins').append(el); pins.set(a.id, el); el.innerHTML = plate(a.fam); el.title = askWords(town, a).says; el.setAttribute('aria-label', `Talk to the ${FAMILIES[a.fam].name} family`); }
     el.classList.toggle('kept', !!a.promised);
     const who = town.people.find((p) => p.id === a.who), s = !a.promised && who ? scene.crowd.seen(who) : undefined, p = scene.onScreen(s?.x ?? tx(a.tile), s ? 1.1 : 0.4, s?.z ?? tz(a.tile));
+    el.hidden = !p.ahead || covered; el.style.left = `${p.x}px`; el.style.top = `${p.y}px`;
+  }
+  if (playing) for (const b of blocks(town)) { // what a block lacks, over its own street
+    if (frames % 30 === 0 || !lacks.has(b.id)) lacks.set(b.id, trouble(town, b));
+    const lack = lacks.get(b.id), id = -b.id;
+    if (!lack) continue;
+    live.add(id);
+    let el = pins.get(id);
+    if (!el) { el = document.createElement('button'); el.className = 'lack'; el.dataset.do = `building:${b.id}`; $('#pins').append(el); pins.set(id, el); }
+    if (el.dataset.lack !== lack) { el.dataset.lack = lack; el.innerHTML = icon(lack === 'water' ? 'well' : lack); el.title = { food: 'Short of food', water: 'No water', path: 'No street to work' }[lack]; el.setAttribute('aria-label', `These homes: ${el.title.toLowerCase()}`); }
+    const c = centre(b), p = scene.onScreen(c.x, 1.2, c.z);
     el.hidden = !p.ahead || covered; el.style.left = `${p.x}px`; el.style.top = `${p.y}px`;
   }
   for (const [id, el] of pins) if (!live.has(id)) { el.remove(); pins.delete(id); }

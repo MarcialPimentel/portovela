@@ -3,19 +3,21 @@ import type { FamilyId } from '../data/families.ts';
 import { place, START, type Kind } from '../data/places.ts';
 import { seasonSteps, T } from '../data/tuning.ts';
 import { answer, mind, quarrels, raise, think } from './asks.ts';
+import { boats, growBlocks, pairUp } from './blocks.ts';
 import { pick } from './chance.ts';
 import { remember, takeSides } from './feelings.ts';
 import { blocked, ground, makeLand } from './land.ts';
-import { arrive, births, deaths, goodbyes, growHomes, hungerLeaves, matches, newcomers, put } from './lives.ts';
+import { arrive, births, deaths, goodbyes, growHomes, matches, newcomers, put } from './lives.ts';
+import { locked } from './levels.ts';
 import { raising, stepPerson } from './people.ts';
-import { afford, building, cache, changed, footprint, homes, inSeasons, secs, spend, tell, write, type Building, type Town } from './state.ts';
+import { afford, building, cache, changed, footprint, homes, inSeasons, residents, secs, spend, tell, write, type Building, type Town } from './state.ts';
 
-export const VERSION = 1;
+export const VERSION = 2;
 export function newTown(seed: number, name = 'Portovela'): Town {
   const luck = { seed: seed | 0 }, land = makeLand(luck), order: FamilyId[] = ['bellini', 'conti', 'marino', 'ferro', 'vitale'], spare: FamilyId[] = ['galli', 'serra'], mixed: FamilyId[] = [];
   while (order.length) mixed.push(order.splice(order.indexOf(pick(luck, order)), 1)[0]);
   const w: Town = {
-    version: VERSION, name, luck, t: 0, ids: 0, land, streets: {}, buildings: [], goods: { ...START }, people: [], dead: [], families: [], waiting: ['rosa', ...mixed, ...spare], nextFamily: 0,
+    version: VERSION, name, luck, t: 0, ids: 0, land, streets: {}, buildings: [], goods: { ...START }, people: [], dead: [], families: [], waiting: ['rosa', ...mixed, ...spare], nextFamily: 0, nextBoat: 0,
     asks: [], nextAsk: secs(100), reactions: [], feuds: [], ties: [], diary: [], church: 0,
   };
   arrive(w, w.waiting.shift()!);
@@ -26,9 +28,9 @@ export function step(w: Town) {
   w.t++;
   for (const p of [...w.people]) stepPerson(w, p);
   if (w.t === secs(7)) raise(w, 'rosa', { kind: 'farm', tile: homes(w)[0].tile + 256 * 2, b: homes(w)[0].id, what: ['farm'], n: 0, weight: 1 }, 3);
-  if (w.t % 10 === 0) { mind(w); think(w); deaths(w); hungerLeaves(w); newcomers(w); takeSides(w); churchWork(w); }
-  if (w.t % 50 === 0) growHomes(w);
-  if (w.t % seasonSteps() === 0) { births(w); matches(w); quarrels(w); goodbyes(w); for (const b of w.buildings) { b.last = b.made - (b.from ?? 0); b.from = b.made; } tell(w, { k: 'season' }); }
+  if (w.t % 10 === 0) { mind(w); think(w); deaths(w); boats(w); newcomers(w); takeSides(w); churchWork(w); }
+  if (w.t % 50 === 0) { growHomes(w); growBlocks(w); }
+  if (w.t % seasonSteps() === 0) { births(w); matches(w); pairUp(w); quarrels(w); goodbyes(w); for (const b of w.buildings) { b.last = b.made - (b.from ?? 0); b.from = b.made; } tell(w, { k: 'season' }); }
 }
 function churchWork(w: Town) {
   const b = w.buildings.find((o) => o.kind === 'church');
@@ -64,7 +66,9 @@ export function command(w: Town, c: Command): Result {
   }
   if (c.do === 'place') {
     const why = blocked(w, c.kind, c.tile), spec = place(c.kind);
-    if (why || spec.group === 'home' || spec.group === 'shop') return { ok: false, why: why || 'ground' };
+    if (why || c.kind === 'home') return { ok: false, why: why || 'ground' };
+    const shut = locked(w, c.kind);
+    if (shut) return { ok: false, why: shut };
     if (!afford(w, spec.cost)) return { ok: false, why: 'goods' };
     spend(w, spec.cost);
     const cut = new Set<Building>();
@@ -86,7 +90,7 @@ export function command(w: Town, c: Command): Result {
     if (b) gone.add(b);
   }
   for (const b of gone) {
-    if ((b.kind === 'home' && !b.shut) || (b.kind === 'church' && w.church)) { if (!n && c.tiles.length === 1) return { ok: false, why: b.kind }; continue; }
+    if ((b.kind === 'home' && !b.shut) || (b.kind === 'block' && residents(w, b).length) || (b.kind === 'church' && w.church)) { if (!n && c.tiles.length === 1) return { ok: false, why: b.kind === 'church' ? 'church' : 'home' }; continue; }
     w.buildings.splice(w.buildings.indexOf(b), 1); n++;
     if (b.fam && !b.shut) remember(w, b.fam, -T.broken, 'pulled');
     for (const p of w.people) if (p.job === b.id) p.job = 0;

@@ -15,7 +15,7 @@ export const slots = () => [...AUTO, 'hand', 'before', ...kept()].map(open).filt
 function put(id: string, w: Town) {
   try {
     const old = open(id);
-    if (old && 'why' in old.read) localStorage.setItem(`${KEY}kept-${id}-${Date.now()}`, raw(id)!); // one we can't read is moved aside, never written over
+    if (old && ('why' in old.read || old.read.old)) localStorage.setItem(`${KEY}kept-${id}-${Date.now()}`, raw(id)!); // one we can't read, or from an older version, is moved aside and never written over
     localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), town: write(w) }));
     return true;
   } catch { return false; }

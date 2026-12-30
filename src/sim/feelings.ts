@@ -1,9 +1,8 @@
 // How families feel about you. Memories change in remember() only, and it always wants a reason (pillar 3).
 import type { FamilyId } from '../data/families.ts';
-import { HOLDS } from '../data/places.ts';
 import { T } from '../data/tuning.ts';
 import { hasWater, meets } from './land.ts';
-import { family, homes, isShop, members, residents, seasons, write, type AskKind, type Side, type Town } from './state.ts';
+import { family, holds, homes, isShop, members, residents, seasons, write, type AskKind, type Side, type Town } from './state.ts';
 
 export function remember(w: Town, id: FamilyId, n: number, why: string, more: { ask?: AskKind; other?: FamilyId } = {}) {
   const f = family(w, id);
@@ -21,7 +20,7 @@ export function standing(w: Town, id: FamilyId): Reason[] {
   if (home.level > 0) out.push(meets(w, id, f.want, home) ? { why: `want-${f.want}`, n: 1 } : { why: `miss-${f.want}`, n: -1 });
   if (members(w, id).some((p) => p.hunger >= 4)) out.push({ why: 'hungry', n: -2 });
   if (own.some((b) => b.level > 0)) { if (own.some((b) => hasWater(w, b))) out.push({ why: 'water', n: 1 }); else if (seasons(w.t - f.came) > 3) out.push({ why: 'dry', n: -1 }); }
-  if (own.some((b) => residents(w, b).length > HOLDS[b.level])) out.push({ why: 'crowded', n: -1 });
+  if (own.some((b) => residents(w, b).length > holds(b))) out.push({ why: 'crowded', n: -1 });
   if (home.level > 1) out.push({ why: 'house', n: 1 });
   if (w.buildings.some((b) => b.fam === id && isShop(b.kind))) out.push({ why: 'shop', n: 1 });
   for (const e of w.feuds) if (e.a === id || e.b === id) out.push({ why: 'feud', n: -1, other: e.a === id ? e.b : e.a });

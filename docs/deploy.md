@@ -20,7 +20,7 @@ Marz said "not unlisted just put it up and make it live whenever it's ready" on 
    It ends with **Done.** If it says **ERROR**, it has put everything back as it was. Then put the same two blocks in the hub repo.
 4. **Turn it on (Studio Head, done 2026-12-30, with PR 19).** Only when a build is ready: tests are green, the Studio Head has reviewed it, and a hidden playthrough works, saving included, and runs smoothly at the village's real size. The 1,000-person crowd test doesn't hold it back. Set the repo variable `SITE_LIVE` to `yes`, then run the **Tests** workflow on `main`.
 
-5. **Prove going back works, once.** After the second build is published, re-run the first one ("Go back to an older build" below), check https://portovela.marz.gg/build.txt shows it, then run **Tests** on `main` again and check the newest build is back.
+5. **Prove going back works, once.** _Done on 2026-12-30 by the Studio Head._ After the second build is published, re-run the first one ("Go back to an older build" below), check https://portovela.marz.gg/build.txt shows it, then run **Tests** on `main` again and check the newest build is back.
 
 ## Against the hub spec
 

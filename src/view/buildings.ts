@@ -1,7 +1,7 @@
 // Plain shapes for everything that stands in the village. Front faces +z.
 import { FAMILIES } from '../data/families.ts';
 import { T } from '../data/tuning.ts';
-import { PAINT as P } from '../theme.ts';
+import { CLOTH, PAINT as P } from '../theme.ts';
 import type { Building, Side } from '../sim/state.ts';
 import { ball, box, merge, paint, roof, tube, type Part } from './shapes.ts';
 import * as THREE from 'three';
@@ -29,6 +29,16 @@ export function shape(b: Building, side: Side): { solid: Part; lit: Part | null 
       if (!b.level) { out.push(paint(new THREE.ConeGeometry(0.85, 1.25, 4).rotateY(Math.PI / 4).translate(0, 0.63, 0), P.glaze), paint(new THREE.ConeGeometry(0.4, 0.58, 4).rotateY(Math.PI / 4).translate(0, 0.98, 0), colour), box(0.3, 0.5, 0.05, 0, 0.25, 0.52, colour), tube(0.14, 0.16, 0.75, 0.08, 0.6, P.clay)); break; }
       house(out, lit, b.level, 1.5 + b.level * 0.08, 1.35 + b.level * 0.08, (b.id * 7) % 3 ? P.wall : P.wall2, colour, side, shut);
       if (b.level > 2) out.push(box(1.0, 0.05, 0.3, 0, 1.52, 0.92, P.paleStone), box(1.0, 0.18, 0.04, 0, 1.63, 1.05, P.ink));
+      break;
+    case 'block': // a stand-in: four homes in the corners, round a shared garden
+      for (const [i, [x, z]] of [[-1.35, -1.35], [1.35, -1.35], [-1.35, 1.35], [1.35, 1.35]].entries()) {
+        const a: Part[] = [], l: Part[] = [], cloth = CLOTH[(b.id + i) % CLOTH.length];
+        if (b.level) house(a, l, b.level, 1.4 + b.level * 0.06, 1.25 + b.level * 0.06, (b.id + i) % 3 ? P.wall : P.wall2, P.dark, side, shut);
+        else a.push(paint(new THREE.ConeGeometry(0.8, 1.1, 4).rotateY(Math.PI / 4).translate(0, 0.55, 0), i % 2 ? P.glaze : cloth), box(0.28, 0.45, 0.05, 0, 0.22, 0.5, P.dark));
+        for (const g of a) out.push((z < 0 ? g.rotateY(Math.PI) : g).translate(x, 0, z));
+        for (const g of l) lit.push((z < 0 ? g.rotateY(Math.PI) : g).translate(x, 0, z));
+      }
+      out.push(ball(0.34, 0, 0.75, 0, P.tree), tube(0.06, 0.6, 0, 0.3, 0, P.darkWood));
       break;
     case 'farm':
       for (let i = 0; i < 6; i++) out.push(box(1.7, 0.16 + (i % 2) * 0.05, 0.26, 0.45, 0.09, -1.2 + i * 0.48, i % 2 ? P.field : P.field2));

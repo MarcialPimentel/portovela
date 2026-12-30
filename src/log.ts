@@ -1,5 +1,6 @@
 // The game log a player can copy and paste into a chat: what they did, beside what the town did. It's kept inside the saved town.
-import { ABOUT, choiceWords, line, PLACE, REFUSED, the } from './data/words.ts';
+import { ABOUT, choiceWords, the } from './data/family-words.ts';
+import { line, PLACE, REFUSED } from './data/words.ts';
 import { building, cache, here, seasons, type Town } from './sim/state.ts';
 import { plan, type Command, type Result } from './sim/town.ts';
 
@@ -18,7 +19,7 @@ export function describe(w: Town, c: Command): string {
   return a ? `answer ${the(a.fam)} about ${ABOUT[a.kind]}: “${choiceWords(c.choice, a)}”` : 'answer';
 }
 export const did = (w: Town, what: string, r: Result) => say(w, r.ok ? `${what}${r.n ? ` (${r.n} tile${r.n === 1 ? '' : 's'})` : ''}` : `tried to ${what}, but: ${REFUSED[r.why] ?? r.why}`);
-export const stock = (w: Town) => `${Object.entries(w.goods).map(([g, n]) => `${g} ${Math.floor(n)}`).join(', ')}, people ${w.people.length}, with you ${here(w).filter((f) => f.side === 'with').length} of ${here(w).length} families`;
+export const stock = (w: Town) => `${Object.entries(w.goods).map(([g, n]) => `${g} ${Math.floor(n)}`).join(', ')}, people ${w.people.length} (${w.people.filter((p) => !p.fam).length} townsfolk), with you ${here(w).filter((f) => f.side === 'with').length} of ${here(w).length} families`;
 
 // your own answers and buildings are already in the log, in your words
 const YOURS = new Set(['yes', 'no', 'promise', 'feud-settled', 'placed', 'pulled']);
