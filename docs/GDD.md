@@ -107,6 +107,8 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Streets cost both land and goods. Land: a home needs open ground behind it to grow, so paving a garden keeps it small, and the family remembers. Gardens about to be paved light up while you draw | Marz | "let's do both" (land alone was recommended). In the toy, streets were free and the middle of town became one slab |
+| 2026-12-29 | How the goods part works: a dirt path costs a little wood, paving it later costs more and makes trips faster. No upkeep. Pulling a street up costs nothing | Claude, to confirm with Marz | A high price early would stop new players drawing, which is the fun part |
 | 2026-12-29 | People grow old and die, quietly and only of old age. Hungry or unhappy people leave instead. Homes and shops pass to a child, who may want something else. Start at about four generations in a full game, a life being two to three hours of play (a guess, to tune) | Marz | Picked "Grow old and die" (recommended) over grown-ups staying for good. It keeps old streets changing and gives "the town remembers" weight |
 | 2026-12-29 | Each new city draws a different mix: about 20 families made by hand, 12 in any one city | Marz | Picked "A different mix" (recommended) over always the same 12. It is a reason to play again now that the campaign is one city |
 | 2026-12-29 | Each family has a trade and one thing it always cares about. Asks come from that plus what is happening on their street: about 10 kinds of ask instead of 60 written ones | Claude, shown to Marz, no objection | Sixty written requests run dry in a few hours |
