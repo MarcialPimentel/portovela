@@ -80,3 +80,9 @@ Asked which families they remember, whether they wanted to keep going after the 
 - **What limits growth:** no fixed caps. Food, water that reaches the homes, and the walk to work. Each one is fixed by building more, or better, so a limit is always the next thing to do.
 - **What growth gives:** more hands, and sizes of town that open new buildings, upgrades and shops. Stock keeps piling up, so there must be bigger things to spend it on (in the toy Marz ended with 12,600 food and nothing to use it for).
 - **Winning:** as already decided on 2026-12-29, five landmarks, an ending at the palazzo, then the city keeps growing, with no game over. New: a landmark would also need a town of a certain size.
+
+## Marz on neighbourhoods
+
+> also other games have the concept of neighborhoods or houses that get bilt to support the population, but that kinda clashes with our thoughts with families unless we go a "general population + major families" route
+
+Written up for Marz to read as a proposal, `docs/next-build.md`, in its own PR.
