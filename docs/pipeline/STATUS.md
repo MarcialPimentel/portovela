@@ -5,7 +5,7 @@ _Producer session: the city builder brainstorm. Updated 2026-12-29._
 |---|---|---|---|---|---|
 | 1 | Setup | done | producer | main | GDD draft, full game plan |
 | 2 | Design | done, merged | design | PRs 1 and 2 | [02-design.md](02-design.md) |
-| 3a | Art direction | done, waiting to merge | art | PR 7 | 03-art.md |
+| 3a | Art direction | done, merged | art | PR 7 | [03-art.md](03-art.md) |
 | 3b | Tech + hosting | done, merged; crowd test not run, waits until the PC is quiet, and must run with the art's ink lines on. No game code before it passes | producer | PR 4 | [03-tech.md](03-tech.md) |
 | 3c | Test bed plan | done, merged; target bands stay proposed until Marz has played and agreed them | producer | PR 3 | [test-bed.md](../test-bed.md) |
 | 4 | Audio direction | ready, needs Marz's go | | | 04-audio.md |
