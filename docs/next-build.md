@@ -27,6 +27,22 @@ The [full game plan](full-game-plan.md) stays the plan. Its build order starts w
 
 The last five rows change how the plan's pieces work. Its shape, size and order stay. If Marz agrees, the plan's sections 2, 3 and 4 are updated in this PR, so there is only ever one plan.
 
+### Were Marz's concerns already covered later in the plan?
+
+| Concern from the playtest | In the plan? | So this build |
+|---|---|---|
+| Not much progression or city builder substance | **Yes, later:** five districts, about 40 things to place | Brings a taste forward: town levels |
+| Upgrades to production | **Yes, later:** with the second district | Brings one simple upgrade forward |
+| What you're winning towards | **Yes:** five landmarks and an ending | Keeps it |
+| What limits growth | **Partly, later:** water uphill, then crowding and waste | Food, water and distance do it from the start |
+| The town should keep growing | **Partly:** it aims for 1,000 people, but never says how 12 families get there | Townsfolk |
+| Families feel the same | **No:** the plan tests for it, with no fix if it fails | Four families, each good at something |
+| No reason to say no | **No,** apart from guilds that compete, much later | Asks that cost somebody |
+| Can't build what you want | **No:** families pick the shops | The player builds everything |
+| Families upset over things you can't change | **No** | The fairness rule |
+
+The top five were on their way. The bottom four would have followed the game into every district, so they're worth fixing in the village.
+
 ## Two kinds of people
 
 | | Townsfolk (the general population) | Major families |
