@@ -1,0 +1,11 @@
+{
+  "name": "portovela",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "echo stand-in",
+    "test": "echo stand-in",
+    "build": "mkdir -p dist/assets && cp stand-in.html dist/index.html && cp stand-in.js dist/assets/main.js"
+  },
+  "devDependencies": { "playwright-core": "^1.66.1" }
+}
