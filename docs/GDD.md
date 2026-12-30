@@ -8,7 +8,7 @@ _Status: Idea. Started 2026-12-29. Working name. Source of truth for what the ga
 
 - **One sentence:** You are the mayor of a small harbour town, who shapes its streets, work and water, in a world where the families decide the rest: they ask, you answer, and the town remembers.
 - **Feels like:** SimCity 2000 (stories that come out of how you built), Banished (keeping people fed and warm), Stardew Valley (knowing everyone by name). Reference points only.
-- **The twist that makes it ours:** every building belongs to a family you can follow from a tent to a palazzo. The nearest rival, Urbek City Builder, also grows by itself, but its store page doesn't mention people you know.
+- **The twist that makes it ours:** every building belongs to a family you can follow from a tent to a palazzo.
 
 ## Player fantasy
 
@@ -59,6 +59,21 @@ Only what the first playable needs. Details marked (draft) are Claude's and can 
 
 **Four shops, each helping only the streets around it:** bakery (homes eat less), tavern (feuds heal, families meet and marry), carpenter (homes grow faster), store (people fetch goods from nearer by).
 
+**The six families (draft; names, trades and wants are Claude's):**
+
+| Family | Trade | Always cares about |
+|---|---|---|
+| Rosa | Farmers, then bakers | Living near their own |
+| Bellini | Lumber | Quiet next door |
+| Conti | Quarry | The best address in town |
+| Marino | Boats and fishing | Being near the sea |
+| Ferro | Mine and smithy | Being close to work |
+| Vitale | Shopkeepers | A busy street with plenty of neighbours |
+
+**How a family feels about you (draft):** with you, undecided, or against you, shown by its crest and its shutters, never as a number. Click the crest for the reasons. Kept promises, good answers and a met want move it up; refusals, broken promises and unmet needs move it down. "With you" is what the church counts. A family that stays against you for several seasons warns you, then leaves.
+
+**Starting numbers (draft, all to tune):** a season is about 2.5 minutes; a life is about 45 minutes in the first playable and two to three hours in the full game; show stages of life (child, young, grown, elder), never years. Food, wood, metal, tools and walking speeds start from the toy's numbers block.
+
 **Controls (draft):** left click to select or place, left drag to draw, right click or Escape to cancel, right drag to turn the camera, wheel to zoom, WASD or screen edge to move, Space to pause, 1 to 3 for speed.
 
 **What the game keeps track of, and saves:** the date and speed; land, paths and paving; every building with its owner, level and history; goods in stock; every person with age, family, job, home and mood reasons; each family's trade, lasting want, ties and feuds with other families, and how it feels about you with reasons; waiting asks and open promises; the diary; and landmark progress. It saves by itself each season and on leaving, and you can save by hand (draft).
@@ -101,7 +116,6 @@ About an hour, in plain shapes: the village, from the first tent to the church.
 
 | Question | Who answers it | Needed by |
 |---|---|---|
-| What does ours do better than Urbek? | Marz and the design session | Before design ends |
 | Final name, price and release date | Marz | Steam page |
 
 ## Greenlight check
@@ -120,6 +134,7 @@ Filled in at the end of the design session. Marz says go.
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Other city builders, Urbek included, are background, not a target. No feature is added, dropped or changed just to differ from one; the pillars decide | Marz | "dont weight the consideration against urbek too much or we'll start making anti-patterns just to go against it" |
 | 2026-12-29 | The first playable starts with six kinds of ask (shop, room to grow, water, change a path, wedding or feud, work for a grown child) and four shops (bakery, tavern, carpenter, store) | Marz | "Yes, start with those" (recommended) |
 | 2026-12-29 | The first playable is the whole village: about an hour, six families, first tent to church, in plain shapes. Scope and pass marks are in "Scope for a first playable" | Marz | Picked "The whole village" (recommended) over a 20-minute slice. Caring about a family takes time, so a short slice couldn't tell a bad idea from too little time |
 | 2026-12-29 | Two studio rules are bent on purpose: short sessions (7) and players needing each other (10). It is a long solo game, played 30 to 60 minutes at a time | Marz | "Yes, that's right". Kept from 7: a new ask every two or three minutes, save and leave at any moment, the diary reminds you where you were. Kept from 10: the families need each other |

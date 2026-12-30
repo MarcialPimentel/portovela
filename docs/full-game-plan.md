@@ -19,7 +19,9 @@ US full prices and store descriptions of 19 city builders, read from Steam on 20
 
 **Recommendation: aim for a $19.99 game.** It is the most crowded shelf here, but it is the lowest one where people expect a real city builder, which is what Marz enjoyed. Above it, games win on sheer amount, which a tiny studio can't match and Marz doesn't want ("waaaaay too much").
 
-## 2. The rival to beat: Urbek City Builder ($18.99)
+## 2. The nearest neighbour: Urbek City Builder ($18.99)
+
+_Background only. Marz: "dont weight the consideration against urbek too much or we'll start making anti-patterns just to go against it." The pillars decide what goes in, not this section._
 
 Its store page promises organic growth, buildings that appear because of what is around them, and neighbourhoods shaped by what you place. That is close to our neighbour rules. **"The city grows by itself" is not enough to stand out.**
 
@@ -98,8 +100,7 @@ Also expected on Steam: saves, difficulty settings, a photo mode, achievements (
 2. **Players don't care which family is which.** Step 1 tests it.
 3. **A big, stable city gets boring**, and the early game happens only once. New districts are the answer; step 4 tests it.
 4. **Any order for the middle districts** means each must work second, third or fourth. More to test and balance.
-5. **Too close to Urbek.** Play or watch it, and check section 2 against it.
-6. **Speed.** One map holds the whole city. The toy was only tested by machine with 130 people. The tech review must prove 1,000 before the engine is chosen.
+5. **Speed.** One map holds the whole city. The toy was only tested by machine with 130 people. The tech review must prove 1,000 before the engine is chosen.
 
 ## 7. How pre-production must use this
 
