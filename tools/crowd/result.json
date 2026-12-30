@@ -1,0 +1,157 @@
+{
+ "commit": "9688263",
+ "processor": "12th Gen Intel(R) Core(TM) i5-12600K",
+ "quick": true,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002487) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "test2_unlimited": {
+  "city": {
+   "fps": 833.14,
+   "cpu": 0.9,
+   "cpu99": 2.8,
+   "gpu": 0.99,
+   "gpu99": 2.37,
+   "worst": 5.2,
+   "over50": 0,
+   "frames": 5000,
+   "draws": 12,
+   "triangles": 1219726,
+   "shown": [
+    0,
+    0,
+    965
+   ],
+   "lost": 0
+  },
+  "district": {
+   "fps": 1208.37,
+   "cpu": 0.4,
+   "cpu99": 3.8,
+   "gpu": 0.67,
+   "gpu99": 2.57,
+   "worst": 6.7,
+   "over50": 0,
+   "frames": 7253,
+   "draws": 14,
+   "triangles": 449150,
+   "shown": [
+    0,
+    60,
+    267
+   ],
+   "lost": 0
+  },
+  "street": {
+   "fps": 1277.26,
+   "cpu": 0.3,
+   "cpu99": 6.1,
+   "gpu": 0.59,
+   "gpu99": 3.13,
+   "worst": 10.8,
+   "over50": 0,
+   "frames": 7666,
+   "draws": 14,
+   "triangles": 564482,
+   "shown": [
+    18,
+    2,
+    0
+   ],
+   "lost": 0
+  },
+  "crowded": {
+   "fps": 705.15,
+   "cpu": 0.5,
+   "cpu99": 6,
+   "gpu": 1.1,
+   "gpu99": 3.39,
+   "worst": 11.5,
+   "over50": 0,
+   "frames": 4234,
+   "draws": 16,
+   "triangles": 1358982,
+   "shown": [
+    100,
+    400,
+    500
+   ],
+   "lost": 0
+  }
+ },
+ "test2_limited": {
+  "city": {
+   "fps": 60,
+   "cpu": 0.8,
+   "cpu99": 3,
+   "gpu": 1.9,
+   "gpu99": 16.98,
+   "worst": 16.8,
+   "over50": 0,
+   "frames": 361,
+   "draws": 12,
+   "triangles": 1219548,
+   "shown": [
+    0,
+    0,
+    965
+   ],
+   "lost": 0
+  },
+  "district": {
+   "fps": 60,
+   "cpu": 1,
+   "cpu99": 5.3,
+   "gpu": 1.47,
+   "gpu99": 17.38,
+   "worst": 16.8,
+   "over50": 0,
+   "frames": 361,
+   "draws": 14,
+   "triangles": 447756,
+   "shown": [
+    0,
+    60,
+    264
+   ],
+   "lost": 0
+  },
+  "street": {
+   "fps": 60,
+   "cpu": 0.6,
+   "cpu99": 2.4,
+   "gpu": 0.84,
+   "gpu99": 17.28,
+   "worst": 16.8,
+   "over50": 0,
+   "frames": 360,
+   "draws": 14,
+   "triangles": 569296,
+   "shown": [
+    18,
+    2,
+    0
+   ],
+   "lost": 0
+  },
+  "crowded": {
+   "fps": 60,
+   "cpu": 0.6,
+   "cpu99": 2.4,
+   "gpu": 1.7,
+   "gpu99": 5.21,
+   "worst": 16.8,
+   "over50": 0,
+   "frames": 361,
+   "draws": 16,
+   "triangles": 1358982,
+   "shown": [
+    100,
+    400,
+    500
+   ],
+   "lost": 0
+  }
+ },
+ "verdicts": [
+  "Test 2: PASS. Slowest view: processor 0.9 ms, graphics 1.1 ms, 60.0 frames a second, longest frame 16.8 ms"
+ ]
+}
