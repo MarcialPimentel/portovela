@@ -1,6 +1,6 @@
 # Portovela — Game Design Document
 
-_Status: Idea. Started 2026-12-29. Working name. Source of truth for what the game is. The size of the finished game is in [full-game-plan.md](full-game-plan.md); how we got here is in [brainstorm.md](brainstorm.md)._
+_Status: Pre-production. Design agreed by Marz 2026-12-29. Started 2026-12-29. Working name. Source of truth for what the game is. The size of the finished game is in [full-game-plan.md](full-game-plan.md); how we got here is in [brainstorm.md](brainstorm.md)._
 
 > **Design the full game first, then cut the first playable out of it.** Marz: "the toy version should be thought of as a 5% or less version of what the final game wil be. the idea should be "what would we need to do to be a $x amount game on steam in this genre"".
 
@@ -8,105 +8,169 @@ _Status: Idea. Started 2026-12-29. Working name. Source of truth for what the ga
 
 - **One sentence:** You are the mayor of a small harbour town, who shapes its streets, work and water, in a world where the families decide the rest: they ask, you answer, and the town remembers.
 - **Feels like:** SimCity 2000 (stories that come out of how you built), Banished (keeping people fed and warm), Stardew Valley (knowing everyone by name). Reference points only.
-- **The twist that makes it ours:** every building belongs to a family you can follow from a tent to a palazzo. The nearest rival, Urbek City Builder, also grows by itself, but its store page doesn't mention people you know.
+- **The twist that makes it ours:** every building belongs to a family you can follow from a tent to a palazzo.
 
 ## Player fantasy
 
 You set a town up well, step back, and it comes alive in ways you didn't plan but can explain. Marz: "the houses they make are popping up by themselves and im just doing the higher level things."
 
-## Design pillars [design settles]
+## Design pillars
 
-1. **The town is alive (draft).** Families act for their own reasons. _Test: did something happen that the player didn't order?_
-2. **You can always see why (draft).** Every surprise has a reason you can find on screen. _Test: can a player explain it after one look?_
-3. **They ask, you answer (draft).** The town picks who, where and when; you pick what. _Test: does the player feel in charge without placing every building?_
-4. **You know these people (draft).** Families have names, histories and memories. _Test: can the player name a family after an hour?_
-5. **A town, not a spreadsheet (draft).** Few goods, short chains, no crafting game. _Test: is the player looking at the streets, not the numbers?_
+Every feature serves at least one. When two clash, the lower number wins.
+
+1. **You know these people.** About 12 families with names, histories and memories. _Test: can the player name a family after an hour, and say something about them?_
+2. **The town is alive.** Families act for their own reasons. _Test: did something happen that the player didn't order?_
+3. **You can always see why.** Every surprise has a reason you can find on screen. _Test: can a player explain it after one look?_
+4. **They ask, you answer.** The family picks who, where and when; you pick what. _Test: does the player feel in charge without placing every building?_
+5. **A town, not a spreadsheet.** Eight goods, no recipe hunting, no crafting game. _Test: is the player looking at the streets, not the numbers?_
 
 ## Platform and session
 
 - **Platform and tech:** desktop, sold on Steam at a target of $20. Web tech like Guildie's: TypeScript, Vite and Three.js. The tech review must prove 1,000 or more moving people and settle how it's packaged for Steam.
-- **Session length:** about 30 to 60 minutes; about 10 hours for the campaign, then endless.
-- **Players:** solo.
+- **Session length:** about 30 to 60 minutes; about 10 hours to the fifth landmark, then the city keeps growing.
+- **Players:** solo, offline. No accounts or server.
 
-**Studio rules this bends:** short sessions (7) and players needing each other (10). A city builder is a long, solo game. The design session confirms the reasons or finds a better answer.
+**Studio rules this bends, agreed by Marz:** short sessions (7): a city takes hours, so asks come every two or three minutes, you can save and leave at any moment, and the diary reminds you where you were. Players needing each other (10): it's solo, so the families need each other instead.
 
-## Loops [design]
+## Loops
 
 | Loop | Type | What the player does |
 |---|---|---|
-| **Micro** (about 15 seconds) | Management / Logistics (draft) | Notice what a family or street needs → change something → see the town react |
-| **Macro** (across sessions) | Tycoon (draft) | Grow a town until it raises its landmark → open the next town on the coast |
-| **Social or endgame** (optional) | | Endless mode on generated coasts (draft) |
+| **Micro** (about 15 seconds) | Management / Logistics | Notice what a family or street needs → answer an ask, draw a street or build a workplace → see the town react |
+| **Macro** (across sessions) | Tycoon | Win over enough families and stock enough goods → raise the landmark together → open the next district |
+| **Endgame** | Tycoon | After the palazzo, new stretches of coast made by the game |
 
-- **Hand-off:** exactly what the micro-loop earns that the macro-loop spends.
-- **Sinks:** what takes it back out of the game for good. The toy had none late on: Marz ended with 12,600 food.
-- **The bottleneck:** where the pressure is meant to be (space, time, odds, attention).
-- **Known trap:** the failure mode the loop guide lists for each type chosen, and how we avoid it.
+- **Hand-off:** families on your side, plus goods. Answering asks and running the town earns both; a landmark needs both (start at 8 of 12 families).
+- **Sinks:** feeding landmark builders, stone for landmarks, paving, workplace upgrades, and what each new district takes from the old city. The port buys any spare good. The toy had no sinks late on: Marz ended with 12,600 food.
+- **The bottleneck (draft):** land and working hands. Streets, gardens and workplaces compete for the same ground, and a new district pulls workers out of the old one.
+- **Known traps:** Management: too much to look after. One family waiting at a time, never more than three, and families run their own homes and shops. Tycoon: dead time waiting for stock. Time can be sped up (draft), and asks keep coming while stock builds.
 
-## Core mechanics [design]
+## Core mechanics
 
-Only what the first playable needs.
+Only what the first playable needs. Details marked (draft) are Claude's and can change.
 
-1. **<Main verb>:** what it does, the inputs, and what makes it feel good (sound, shake, hitstop).
-2. **<Second verb>:** what it does and what it changes.
+1. **Shape the town.** Drag to draw a dirt path, drag over it again to pave it, click to place a workplace or water, and pull anything up for free. Paths cost a little wood, paving costs stone, and gardens you are about to pave light up. Feel (draft): the path follows the cursor with a soft patter, a placed building lands with a thump and a puff of dust, and people start walking to it at once.
+2. **Answer an ask.** Someone waves at a real spot. Click them, see why they ask, and pick: yes (choosing what, for a shop), not yet, or no. The homes it would help light up while you choose. Feel (draft): they react straight away, walking off to start work or trudging home. "Not yet" leaves a marker at the spot until you keep the promise.
+3. **Look closer.** Click any person or building for its family, its mood with the reasons, and its history in the diary.
 
-**Failure and reset:** what happens when the player loses, what they lose, what they keep, how fast they're playing again, and what makes it funny.
+**What families do by themselves:** arrive in tents, pick the land beside a path near their work, build and grow homes, walk to work carrying goods, marry, have children, grow old and die, and act on your answers.
 
-## The player's path [design]
+**Six kinds of ask:** open a shop here; more room to grow; water for our street; change this path (too noisy, too far, through our garden); bless a marriage or settle a feud; work for a grown child.
 
-- **First 60 seconds:** launch to the first finished micro-loop, step by step, with no walls of text.
-- **Minutes 10–60:** the new verb or decision that appears, beyond bigger numbers.
-- **Why come back:** tomorrow, and next week.
-- **What keeps it fresh:** how much hand-made content it needs.
+**Four shops, each helping only the streets around it:** bakery (homes eat less), tavern (feuds heal, families meet and marry), carpenter (homes grow faster), store (people fetch goods from nearer by).
+
+**The six families (draft; names, trades and wants are Claude's):**
+
+| Family | Trade | Always cares about |
+|---|---|---|
+| Rosa | Farmers, then bakers | Living near their own |
+| Bellini | Lumber | Quiet next door |
+| Conti | Quarry | The best address in town |
+| Marino | Boats and fishing | Being near the sea |
+| Ferro | Mine and smithy | Being close to work |
+| Vitale | Shopkeepers | A busy street with plenty of neighbours |
+
+**How a family feels about you (draft):** with you, undecided, or against you, shown by its crest and its shutters, never as a number. Click the crest for the reasons. Kept promises, good answers and a met want move it up; refusals, broken promises and unmet needs move it down. "With you" is what the church counts. A family that stays against you for several seasons warns you, then leaves.
+
+**Starting numbers (draft, all to tune):** a season is about 2.5 minutes; a life is about 45 minutes in the first playable and two to three hours in the full game; show stages of life (child, young, grown, elder), never years. Food, wood, metal, tools and walking speeds start from the toy's numbers block.
+
+**Controls (draft):** left click to select or place, left drag to draw, right click or Escape to cancel, right drag to turn the camera, wheel to zoom, WASD or screen edge to move, Space to pause, 1 to 3 for speed.
+
+**What the game keeps track of, and saves:** the date and speed; land, paths and paving; every building with its owner, level and history; goods in stock; every person with age, family, job, home and mood reasons; each family's trade, lasting want, ties and feuds with other families, and how it feels about you with reasons; waiting asks and open promises; the diary; and landmark progress. It saves by itself each season and on leaving, and you can save by hand (draft).
+
+**Failure and reset:** there is no game over. Hungry or unhappy people leave, and a family you fail badly enough sails away for good. You lose their hands on the next landmark; you keep the city and their shuttered houses, and a new family moves in later. Play never stops.
+
+## The player's path
+
+- **First 60 seconds (draft):** a small boat lands on an empty bay and one family puts up a tent. One of them waves. Click: they're hungry, and want a farm. Place it, draw a path to it, and they walk there and come back with food. The diary writes its first line, with their name in it.
+- **Minutes 10 to 60 (draft):** more families arrive one at a time, up to six. Houses need wood, then tools need a mine and smithy. The first shop ask comes, then the first promise, the first feud or wedding, and a child taking over from a parent. The hour ends with four families raising the church.
+- **Why come back:** tomorrow, because a promise is open and the church is half built. Next week, for a new district you choose. After the end, for a different mix of families.
+- **What keeps it fresh:** about 20 families made by hand, about 10 kinds of ask, about 12 shops and five districts. Variety comes from mixing them, not from writing more.
 
 Marz's order for a town: "food -> shelter -> tools -> improvements -> expansion".
 
 ## Playing alone
 
-It's a solo game.
+It's a solo, offline game.
 
 ## Look [setup brief]
 
 3D, set in Guildie's Portovela and built on its models, by Marz's choice: "this hsould be in the guildie universe and use their models". That is the stated reason for sharing a look (studio standard 2). `/game-art-direction` settles it, and says what a city builder needs beyond Guildie's town kit.
 
-## Scope for a first playable [design]
+## Scope for a first playable
 
-- **In:**
-- **Out, for now:**
-- **It worked if:** what we'd see in a playtest
+About an hour, in plain shapes: the village, from the first tent to the church.
 
-## Risks and how we'll test them [design]
+- **In:** six families, four of them needed for the church; lives fast enough to see at least one child take over; dirt paths and paving; farm, lumber camp, quarry, mine and smithy; water; five goods (food, wood, stone, metal, tools); six kinds of ask; four shops; families acting on a refusal; the diary; reasons for every mood; pause, speed-up and saving.
+- **Out, for now:** the other four districts, guilds, ships and selling, workplace upgrades, generated coasts, difficulty settings, storms, real art, music.
+- **It worked if,** after playing and without looking, the player (1) can name two families and something each did, (2) stopped to think about at least one "no", and (3) wanted to keep going after the church. If the first one fails, the family idea changes before anything else is built.
 
-- **Production type:** systems, skill and match, content, or emergent and social
-- **Top design risk:** (draft) players don't care which family is which, or requests feel like pop-ups to click away. Test: town 1 in plain shapes, about an hour long.
-- **Top technical risk:** (draft) 1,000 or more people walking around in web tech. Test: a crowd test before anything is built on it.
+## Risks and how we'll test them
+
+- **Production type:** systems.
+- **Top design risk:** players don't care which family is which, or asks feel like pop-ups to click away. Test: the first playable.
+- **Second design risk:** a big city gets boring once it runs well. Test: the second district, before the other three are built.
+- **Top technical risk:** 1,000 or more people walking around one growing city in web tech. Test: a crowd test before anything is built on it.
 
 ## Open questions
 
 | Question | Who answers it | Needed by |
 |---|---|---|
-| What do families ask for, and how does the town remember your answers? | Design session | First playable |
-| What is spare stock worth late in a town? | Design session | First playable |
-| What makes streets cost something, so towns don't become one slab? | Design session | First playable |
-| What does ours do better than Urbek? | Marz and the design session | Before design ends |
+| Do players care which family is which? | Marz, playing the first playable | Before anything else is built |
+| Is it worth $20? | Marz, after the first playable and the look | Before the village is finished |
+| Can web tech run 1,000 or more people on one growing map, and how is it packaged for Steam? | Tech review | Before the first build |
+| Everything marked (draft) in this file | Marz, by playing it | First playable |
 | Final name, price and release date | Marz | Steam page |
 
 ## Greenlight check
 
-Filled in at the end of the design session. Marz says go.
+Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the design, not to production.
 
-- [ ] The micro and macro loops are different, and a named hand-off connects them (or the exception is in the Decision Log).
-- [ ] Every mechanic in the first playable serves a pillar.
-- [ ] The first playable is small enough to test the top design risk first.
-- [ ] There's a clear reason to play again.
-- [ ] If multiplayer, one player alone has something worth doing.
-- [ ] An agent could start building without guessing: the main game state, what gets saved, and the controls are written down.
-- [ ] The full game is written down, and it's worth $20 beside the games in the full game plan.
+- [x] The micro and macro loops are different, and a named hand-off connects them (or the exception is in the Decision Log).
+- [x] Every mechanic in the first playable serves a pillar.
+- [x] The first playable is small enough to test the top design risk first.
+- [x] There's a clear reason to play again.
+- If multiplayer, one player alone has something worth doing: doesn't apply, it's solo.
+- [x] An agent could start building without guessing: the main game state, what gets saved, and the controls are written down.
+- [x] The full game is written down.
+- [ ] It's worth $20 beside the games in the full game plan. Can't be known yet: the first playable and the art have to prove it.
 
 ## Decision Log
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | The design is a go. The $20 question stays open. The Studio Head reviews this design PR and is in charge of merging it | Marz | "let's go. give it to the studio head who will review and then will be in charge of merging." |
+| 2026-12-29 | Other city builders, Urbek included, are background, not a target. No feature is added, dropped or changed just to differ from one; the pillars decide | Marz | "dont weight the consideration against urbek too much or we'll start making anti-patterns just to go against it" |
+| 2026-12-29 | The first playable starts with six kinds of ask (shop, room to grow, water, change a path, wedding or feud, work for a grown child) and four shops (bakery, tavern, carpenter, store) | Marz | "Yes, start with those" (recommended) |
+| 2026-12-29 | The first playable is the whole village: about an hour, six families, first tent to church, in plain shapes. Scope and pass marks are in "Scope for a first playable" | Marz | Picked "The whole village" (recommended) over a 20-minute slice. Caring about a family takes time, so a short slice couldn't tell a bad idea from too little time |
+| 2026-12-29 | Two studio rules are bent on purpose: short sessions (7) and players needing each other (10). It is a long solo game, played 30 to 60 minutes at a time | Marz | "Yes, that's right". Kept from 7: a new ask every two or three minutes, save and leave at any moment, the diary reminds you where you were. Kept from 10: the families need each other |
+| 2026-12-29 | No online part: no accounts, no server, no shared world. The in-game feedback button (studio standard 3) comes at production and is the only thing that needs a connection | Marz | "Yes, that's right" |
+| 2026-12-29 | Pillar order: "You know these people" is first, the other four keep their order. When two clash, the higher one wins | Marz | Picked "Make it first" (recommended). The town growing by itself is what Urbek already does; knowing the families is ours |
+| 2026-12-29 | After the last landmark the city keeps growing on new stretches of coast made by the game, each mixing problems already met and asking for more. Built last; the ending stands without them | Marz | "Keep growing" (recommended) over the story ending there. Marz kept building the toy to 230 people "for fun" after winning |
+| 2026-12-29 | The ending: the whole city turns out for the palazzo, then the game plays the city's story back from its diary | Claude, shown to Marz, no objection | The payoff for "the town remembers" |
+| 2026-12-29 | Asks happen out in the streets: someone from the family stands at the spot and waves, you click and talk about it while looking at it. Nothing pops up or stops the game. They wait a season, then decide for themselves, and the family remembers that as your answer | Marz | Picked "Out in the streets" (recommended) over asks on screen. Tackles the top design risk, asks that feel like pop-ups |
+| 2026-12-29 | A small row of family crests at the screen edge lights up when a family is waiting; click one and the camera goes there. Usually one family waiting, never more than three, a new ask about every two or three minutes (to tune) | Claude, shown to Marz, no objection | Stops you missing people in a big city |
+| 2026-12-29 | The economy gets more intricate as the city grows. In the village only tools are made from other goods (metal and wood); each district adds a layer and the guild quarter is the most tangled. Draft links: finery from metal, leather and tools; leather from hides (farms), wood and tools; medicine from herbs (farms), wood and metal | Marz (the build-up); links are Claude's draft | Picked "Build up to it" (recommended) over intricate from the start. The first hour already teaches streets, families and asks |
+| 2026-12-29 | Eight goods in the whole game: food (feeds people and landmark builders), wood (homes, dirt paths), stone (paving, landmarks), metal (tools, water pipes), tools (workers do more, workplace upgrades), and from the guilds leather (boots so people walk faster, top upgrades), medicine (older people live longer, calm in crowded streets), finery (grandest homes, best price at the port) | Marz | "everything else is good" |
+| 2026-12-29 | Every good has at least two uses. Any good can be sold at the port. The player builds and upgrades workplaces, paid for with goods from another part of the city; families build and grow their own homes | Marz | "everything else is good" |
+| 2026-12-29 | No cap on how many goods go into making another. Claude's rule "nothing is made from more than two goods" is dropped | Marz | "i dont particularly agree with #1, i dont mind some intricacy". It must still not become a crafting game |
+| 2026-12-29 | No game over. The worst that can happen is losing a whole family: they sail away for good, their houses stand shuttered, and the diary says why. Later a family you have not met moves in | Marz | Picked "Only lose families" (recommended) over losing the city. Matches Marz's rule that mistakes cost something but don't end the run |
+| 2026-12-29 | The player chooses the order of the middle three districts (cliff, trade port, guild quarter). The fishing village is always first and the great city always last. A district asks for more the later it opens | Marz | "I choose" (recommended) over a fixed order. Fits Marz's round 7 idea that the areas you go for are how you progress |
+| 2026-12-29 | The five districts, each with a landmark, one new problem and one thing it needs from the old city: village (church; the basics; nothing), cliff (bell tower; water uphill; water), port (customs house; ships; goods), guild quarter (guildhall; guilds that compete; workers), great city (palazzo; crowding and waste; a bit of everything) | Claude, shown to Marz, no objection | The full game plan's five towns, turned into districts |
+| 2026-12-29 | Each kind of shop has its own job and helps only the streets around it (a bakery: homes nearby eat less; a tavern: feuds nearby heal). The homes it would help light up while you choose | Marz | Picked "Streets around it" (recommended) over the whole city, where one best shop would win every time |
+| 2026-12-29 | About 12 kinds of shop, not 18 | Claude, shown to Marz, no objection | Twelve that feel different beat 18 with filler |
+| 2026-12-29 | Streets cost both land and goods. Land: a home needs open ground behind it to grow, so paving a garden keeps it small, and the family remembers. Gardens about to be paved light up while you draw | Marz | "let's do both" (land alone was recommended). In the toy, streets were free and the middle of town became one slab |
+| 2026-12-29 | How the goods part works: a dirt path costs a little wood, paving it later costs more and makes trips faster. No upkeep. Pulling a street up costs nothing | Claude, to confirm with Marz | A high price early would stop new players drawing, which is the fun part |
+| 2026-12-29 | People grow old and die, quietly and only of old age. Hungry or unhappy people leave instead. Homes and shops pass to a child, who may want something else. Start at about four generations in a full game, a life being two to three hours of play (a guess, to tune) | Marz | Picked "Grow old and die" (recommended) over grown-ups staying for good. It keeps old streets changing and gives "the town remembers" weight |
+| 2026-12-29 | Each new city draws a different mix: about 20 families made by hand, 12 in any one city | Marz | Picked "A different mix" (recommended) over always the same 12. It is a reason to play again now that the campaign is one city |
+| 2026-12-29 | Each family has a trade and one thing it always cares about. Asks come from that plus what is happening on their street: about 10 kinds of ask instead of 60 written ones | Claude, shown to Marz, no objection | Sixty written requests run dry in a few hours |
+| 2026-12-29 | Raising a landmark needs both goods and most of your families (start at 8 of 12, to tune). Builders eat for as long as the work takes, which uses up spare stock. You can always see who is in, who is out and why, and a family that is out always has something they would come round for. This is the hand-off between the small loop and the big one | Marz | Picked "Families and goods" (recommended) over goods alone, which would let you ignore every family and still finish |
+| 2026-12-29 | No sea storms for now. If the first playable feels too safe or flat, storms are the first thing to add (idea kept: one per district, each testing something different, prepared for and remembered through the families) | Marz | "why do we need a storm again", then picked "Leave them out" (recommended). Districts and families already give pressure; walls, damage and repairs cost a lot to build |
+| 2026-12-29 | New districts keep a big city interesting: each one needs one clear thing from the city already built (water uphill, more goods, workers), so old streets get reworked | Claude proposed; Marz | Marz answered "What about both?" to districts or storms, then took storms out, which leaves districts |
+| 2026-12-29 | The campaign is one city that keeps growing, on one map, with the same 12 or so families throughout. Replaces the plan of five separate towns. A family that gives up on you now leaves the city instead of moving to the next town | Marz | Picked "One growing city" over the recommended five towns founded by your own families. Close to Marz's earlier "one major city". Known costs to solve: the early game happens once, big stable cities get boring, and one large map is harder to run smoothly |
+| 2026-12-29 | Families act when you turn them down: open elsewhere, marry into a family you helped, or leave for the next town. "Not yet" is a promise they hold you to. You see it coming and can win them back; one "no" never ruins a town. A reaction makes a new story or choice, never only a loss | Marz | Picked "They act on it" (recommended) over families just liking you less, which is a happiness bar players learn to ignore |
+| 2026-12-29 | An ask points at a real spot and shows why it came up. The family picks who, where and when; you pick what (for a shop, one of two kinds), or say not yet or no | Claude, shown to Marz, no objection | Answers Marz on shops opening by themselves: "a little like i wasnt in control" |
+| 2026-12-29 | About 12 big families in each town, not hundreds of small ones. Each starts in one tent and spreads as its children grow up, marry and open places of their own, so time must move fast enough to see that | Marz | Picked "About 12 big families" (recommended). A town of 1,000 people is about 250 households, too many names to care about |
 | 2026-12-29 | Project started: desktop on Steam, web tech like Guildie | Marz | Picked "Web tech, like Guildie" over the recommended Godot 4 |
 | 2026-12-29 | Aim for a $20 game, designed full size first | Marz | "Yes, aim for $20" |
 | 2026-12-29 | Guildie's world and models | Marz | "this hsould be in the guildie universe and use their models that this would be a fun thing to build on" |
