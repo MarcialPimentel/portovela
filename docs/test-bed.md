@@ -205,7 +205,7 @@ The tech review's crowd test, not this simulator, answers whether 1,000 people c
 
 Reading the rules as a simulator would turned up four things to settle:
 
-- **A family can die out.** The rule against losing too many families covers families that leave. It doesn't cover one whose last grown-up dies without a child, or whose members leave one by one from hunger. **Proposed:** a relative arrives by boat and takes over the house, so the name lives on and no spare family is used up.
+- **A family can die out.** The rule against losing too many families covers families that leave. It doesn't cover one whose last grown-up dies without a child, or whose members leave one by one from hunger. **Decided for a death (Marz, 2026-12-30), draft for leaving:** a relative arrives by boat and takes over the house, so the name lives on and no spare family is used up.
 - **"Anyone without work" may be nobody.** If everyone has a job at a workplace with no path to it, no one gathers wood. **Proposed:** it means anyone without work *they can reach*.
 - **"A little food" has to be enough to live on.** At the toy's rate, one person eats about 21 food a season. If hand gathering brings less, people leave before the wood recovers.
 - **Speeding up shortens your time to answer.** An ask waits one season: 2.5 minutes at normal speed, but 50 seconds at ×3. Watch for this when you play. If it annoys you, the game could drop to normal speed when someone waves.
