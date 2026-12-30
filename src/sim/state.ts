@@ -6,7 +6,7 @@ import { STEP, T, seasonSteps } from '../data/tuning.ts';
 export const W = 256; // tile = z * W + x. The village sits in the middle, so land can be added on any side later
 export const tx = (t: number) => t % W, tz = (t: number) => Math.floor(t / W), at = (x: number, z: number) => z * W + x;
 export type Land = { x: number; z: number; w: number; h: number; rows: string[] }; // ~ sea . sand , grass T forest R rock O ore
-export type Building = { id: number; kind: Kind; tile: number; fam?: FamilyId; level: number; garden: number[]; lost: number[]; grew: number; shut?: true; work: number; made: number };
+export type Building = { id: number; kind: Kind; tile: number; fam?: FamilyId; level: number; garden: number[]; lost: number[]; grew: number; shut?: true; work: number; made: number; from?: number; last?: number }; // from: made when the season began. last: made in the season before
 export type Person = {
   id: number; name: string; fam: FamilyId; born: number; dies: number; parents: number[]; partner: number; home: number; job: number;
   x: number; z: number; doing: 'in' | 'walk' | 'stroll' | 'work' | 'gather' | 'wave'; inside: number; goal: number; next: number; then: 'gather' | 'home' | 'wave' | 'play' | '';
