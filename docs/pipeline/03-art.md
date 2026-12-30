@@ -115,6 +115,8 @@ Three.js, as Marz chose and the tech review keeps. The look needs:
 - **One extra pass for the ink lines** (the mock-up draws the scene once more to find edges).
 - **People and buildings drawn as copies of a few shapes,** each copy with its own two colours. That is how one house serves every family.
 - **Simpler shapes far away,** to the [tech review's](03-tech.md) limits: people up to 1,500 triangles near, 400 in the middle, 80 far; homes about 600 to 1,500. The far person must keep the hat, the clothes colour and the size of each age.
+- **Batches:** four ages, two kinds of clothes (coloured or white) and three distances make up to 24 batches of people, out of the tech review's 150 draw calls. The family's colour is a tint on each copy, never its own model. Only about five people at once, waving or clicked, get the full Guildie character.
+- **Shadows:** buildings cast real ones; people get a soft disc. The mock-up gives people real shadows, so expect that small change.
 - **For tech to check:** drawing the scene twice for the ink lines also doubles the triangles, against the tech review's limit of 1.2 million. If a Steam Deck can't take it, draw the lines from depth alone, or skip people and far houses in that pass. Rerun the crowd test with the lines on.
 - **Speed so far:** on Marz's PC at 1920 x 1080 the mock-up took about 1.2 ms a frame with 1,000 people and 1.5 ms with 2,000. This only shows the drawing isn't the problem. These people don't think, and it isn't the tech review's crowd test, which still has to pass.
 
