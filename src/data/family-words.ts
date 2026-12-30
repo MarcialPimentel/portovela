@@ -4,6 +4,7 @@ import { tradeFor } from '../sim/estates.ts';
 import { family, type Ask, type Note, type Town } from '../sim/state.ts';
 import { FAMILIES, type FamilyId, type Lead, type Want } from './families.ts';
 import type { Kind } from './places.ts';
+import { T } from './tuning.ts';
 import { shop } from './words.ts';
 
 export const the = (f?: FamilyId) => (f ? `the ${FAMILIES[f].name}s` : 'someone');
@@ -61,11 +62,12 @@ const GAINS: Record<string, string> = {
   farm: 'somewhere to work', food: 'food', shop: 'a shop of their own', room: 'ground to build higher', water: 'water', pave: 'a quicker walk', garden: 'their garden', wedding: 'a wedding with your blessing', sided: 'if you side with them', work: 'work', near: 'homes near enough to use it',
   field: 'open ground for good', beach: 'the whole shore', smithy: 'a second forge', hush: 'peace on their street',
 };
-const TOWN: Record<string, string> = { food: 'more food', pave: 'everyone walks faster there', work: 'another place to work', field: 'farms on their estate bring in 1 more in every load', beach: 'jetties bring in 1 more in every load, and boats bring more people', smithy: 'another smithy, so more tools', hush: 'better homes cost a quarter less' };
+const part = (n: number) => `${Math.round(n * 100)}%`;
+export const TOWN: Record<string, string> = { food: 'more food', pave: 'everyone walks faster there', work: 'another place to work', field: `every farm in town brings in ${T.fieldLoad} more in every load`, beach: `about ${part(T.beachBoats)} more people on every boat, and jetties bring in ${T.beachLoad} more in every load`, smithy: 'another smithy, so more tools', hush: `making blocks of homes better costs ${part(1 - T.hushCheap)} less` };
 const PAYS: Record<string, string> = {
-  want: 'it takes away what they care most about', sided: 'if you side against them', field: 'they lose ground they’d counted on, and mind for as long as it lasts', beach: 'fewer people buy what they grow, and they mind for as long as it lasts', smithy: 'more hammering all day, and they mind for as long as it lasts', hush: 'smithies work slower, and they mind for as long as it lasts',
+  want: 'it takes away what they care most about', sided: 'if you side against them', field: 'they can’t be with you while it lasts, so no help with fish or boats', beach: 'they can’t be with you while it lasts, so no help with farms', smithy: 'they can’t be with you while it lasts, so no new tall houses', hush: 'they can’t be with you while it lasts, so no cheaper upgrades',
 };
-const COSTS: Record<string, string> = { ground: 'that ground becomes their garden', path: 'the path goes', feast: 'the food for the feast' };
+const COSTS: Record<string, string> = { ground: 'that ground becomes their garden', path: 'the path goes', feast: 'the food for the feast', hush: `smithies take ${part(T.hush - 1)} longer over every tool` };
 /** One line of who gains or who pays */
 export function stakeWords(s: Stake): string {
   if (s.who !== 'town') return `${The(s.who)}: ${s.key.startsWith('lose-') ? `their ${shop(s.key.slice(5))} is pulled down` : s.up ? GAINS[s.key] : `${s.what ? `if it’s a ${shop(s.what)}, ` : ''}${PAYS[s.key]}`}`;

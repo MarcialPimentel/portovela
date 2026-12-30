@@ -74,10 +74,10 @@ Only what the first playable needs. Details marked (draft) are Claude's and can 
 
 | Favour | What the town gets | Who pays |
 |---|---|---|
-| Rosa: keep a field open | Farms on their estate bring in 1 more in every load | Marino, and 36 tiles nobody can build on |
-| Marino: the whole beach | Jetties bring in 1 more, and boats bring more people | Rosa, and any shop or workplace on the sand |
+| Rosa: keep a field open | Every farm in town brings in 1 more in every load | Marino, and 36 tiles nobody can build on |
+| Marino: the whole beach | About 60% more people on every boat, and jetties bring in 1 more in every load | Rosa, and any shop or workplace on the sand |
 | Ferro: a second smithy | More tools | Conti |
-| Conti: quiet hours for the smithies | Better homes cost a quarter less | Ferro, and smithies work slower |
+| Conti: quiet hours for the smithies | Making blocks of homes better costs half as much | Ferro, and smithies take 40% longer |
 
 **How a family feels about you (draft):** with you, undecided, or against you, shown by its crest and its shutters, never as a number. Click the crest for the reasons. Kept promises, good answers and a met want move it up; refusals, broken promises and unmet needs move it down. "With you" is what the church counts. A family that stays against you for several seasons warns you, then leaves.
 
@@ -164,6 +164,10 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-30 | Three favours help the whole town: an open field adds 1 to every farm's load, the whole beach puts about 60% more people on each boat, and quiet hours halve the price of better blocks. The second smithy is unchanged. The ask says the gain and what you lose with the rival, in numbers | Claude's draft, on the Studio Head's review of the families build | In six towns, three of the four favours grew the town no more than refusing them all, so there was never a reason to say yes. These numbers are judgement, not measured: Marz plays to find out |
+| 2026-12-30 | A town of under 50 people needs less food in store before people come, steeply so when it's tiny. A new town starts with 75 wood instead of 60. From 50 people the rule is unchanged | Claude's draft, on the Studio Head's review of the levels build | A new player's first message was "no": food held the first ten minutes back for up to 9 of them |
+| 2026-12-30 | While food holds the town back, the line at the top says to upgrade a farm if there are tools for it, or to build another if every farm is full | Claude's draft, on the same review | It said to build a quarry while the line under it said nobody would come |
+| 2026-12-30 | An upgraded worksite flies a small yellow flag, as a plain stand-in | Claude's draft, for Marz to change | You can see what's done without clicking each one |
 | 2026-12-30 | Look and sound wait until after version 2 of the village. Until then plain stand-ins, and only for what you must see to play | Marz | "we can deprioiritze looks and sounds since those can always be added later" |
 | 2026-12-30 | Blocks of homes have pale clay roofs, and the major families' homes keep the orange ones. A block in an estate wears the family's plate and shutters, closed while that family is against you. A family's page lights up its estate, and any ground promised to it | Claude's draft, for Marz to change | You can tell whose streets they are at a glance |
 | 2026-12-30 | Four major families in the village: Rosa, Marino, Ferro and Conti. Galli and Serra are the two spares: if one of the four leaves, a spare takes up its want and its strength | Claude's draft, for Marz to change | The brief for version 2, and the village can't lose a strength for good |

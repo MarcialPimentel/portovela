@@ -28,8 +28,10 @@ export function join(w: Town, a: Building, b: Building) {
 }
 const has = (w: Town, k: Kind) => w.buildings.filter((b) => b.kind === k).length;
 type Act = (c: Command) => boolean;
+/** Wood kept back for the path to a new place. Not for the first lumber camp: without one, wood hardly comes in at all */
+const spare = (w: Town, k: Kind) => (k === 'lumber' && !has(w, k) ? 0 : 14);
 function build(w: Town, kind: Kind, by: Building, act: Act) {
-  if (!afford(w, place(kind).cost, 14)) return false; // leaves wood for the path to it
+  if (!afford(w, place(kind).cost, spare(w, kind))) return false;
   const tile = place(kind).group === 'work' || kind === 'church' || kind === 'block' ? findSpot(w, kind, { by, ok: (t) => !upsets(w, kind, t).length }) : findSpot(w, kind, { by, street: true, ok: (t) => !upsets(w, kind, t).length });
   return !!tile && !blocked(w, kind, tile) && act({ do: 'place', kind, tile });
 }
@@ -68,12 +70,12 @@ export function rule(w: Town, mayor: Mayor, act: Act = (c) => command(w, c).ok) 
     if (row.length) act({ do: 'path', tiles: row });
     return;
   }
-  if (mayor !== 'nobody' && provide(w, act)) return;
+  if (mayor !== 'nobody' && has(w, 'block') && provide(w, act)) return; // homes first, as the line at the top says // homes first, as the line at the top says
   const people = w.people.length, room = blocks(w).reduce((n, b) => n + holds(b) - residents(w, b).length, 0);
   // when people have no work: another place that makes what the town is shortest of
   const full = (k: Kind) => w.buildings.filter((b) => b.kind === k).every((b) => workers(w, b) >= hands(b)), idle = w.people.filter((p) => !p.job && stage(w, p) !== 'child').length;
   const more = foodShort(w) && people > 9 && full('farm') ? 'farm' : idle > 2 ? (['farm', 'lumber', 'quarry', 'mine', 'smithy'] as Kind[]).filter((k) => has(w, k) && full(k)).sort((a, b) => need(w, place(b).makes!) - need(w, place(a).makes!))[0] : undefined;
-  const wanted: [Kind, number][] = [['farm', 1], ['lumber', 1], ['farm', people > 9 ? 2 : 1], ['quarry', people > 5 || w.asks.some((a) => a.kind === 'water') ? 1 : 0], ['lumber', idle > 2 && full('lumber') && w.goods.wood < 60 ? has(w, 'lumber') + 1 : 0], ['block', room < 4 && !foodShort(w) ? blocks(w).length + 1 : 0], ['mine', people > 10 ? 1 : 0], ['smithy', people > 10 ? 1 : 0], ['church', locked(w, 'church') ? 0 : 1], ...(more ? [[more, has(w, more) + 1] as [Kind, number]] : []), ...(locked(w, 'store') ? [] : ([['bakery', Math.floor(people / 30)], ['store', Math.floor(people / 40)], ['carpenter', Math.floor(people / 60)], ['tavern', Math.floor(people / 60)]] as [Kind, number][]))];
+  const wanted: [Kind, number][] = [['farm', 1], ['lumber', 1], ['block', 1], ['farm', people > 9 ? 2 : 1], ['quarry', people > 5 || w.asks.some((a) => a.kind === 'water') ? 1 : 0], ['lumber', idle > 2 && full('lumber') && w.goods.wood < 60 ? has(w, 'lumber') + 1 : 0], ['block', room < 4 && !foodShort(w) ? blocks(w).length + 1 : 0], ['mine', people > 10 ? 1 : 0], ['smithy', people > 10 ? 1 : 0], ['church', locked(w, 'church') ? 0 : 1], ...(more ? [[more, has(w, more) + 1] as [Kind, number]] : []), ...(locked(w, 'store') ? [] : ([['bakery', Math.floor(people / 30)], ['store', Math.floor(people / 40)], ['carpenter', Math.floor(people / 60)], ['tavern', Math.floor(people / 60)]] as [Kind, number][]))];
   if (mayor === 'famine' && w.t > 24000) { const farms = w.buildings.filter((b) => b.kind === 'farm').slice(1); if (farms.length) act({ do: 'pull', tiles: farms.map((b) => b.tile) }); for (const o of wanted) if (o[0] === 'farm') o[1] = 0; }
   const dry = [...homes(w).filter((h) => h.level > 0 && !hasWater(w, h)), ...blocks(w).filter((b) => trouble(w, b) === 'water')][0];
   // join every home to every place it can't walk to. Two streets that touch the same building aren't joined: nobody walks through it
@@ -81,7 +83,7 @@ export function rule(w: Town, mayor: Mayor, act: Act = (c) => command(w, c).ok) 
   const cut = pairs.filter(([a, b]) => far(w, a, b) === Infinity); // the first, and one more in turn in case the first can't be joined
   for (const [a, b] of cut.length ? [cut[0], cut[(w.t / 20) % cut.length | 0]] : []) { const t = join(w, a, b); if (t.length) { if (w.goods.wood >= t.length) act({ do: 'path', tiles: t }); break; } }
   // what it can't pay for, or has no ground for, waits while the next thing is tried
-  for (const [k, n] of wanted) if (has(w, k) < n && (build(w, k, home, act) || !afford(w, place(k).cost, 14))) break;
+  for (const [k, n] of wanted) if (has(w, k) < n && (build(w, k, home, act) || !afford(w, place(k).cost, spare(w, k)))) break;
   const best = locked(w, 'upgrade') || !afford(w, upgradeCost(w)) ? undefined : w.buildings.filter((b) => upgradable(b) && workers(w, b) >= hands(b)).sort((a, b) => need(w, place(b.kind).makes!) - need(w, place(a.kind).makes!))[0];
   if (best) act({ do: 'upgrade', b: best.id });
   if (dry && w.buildings.every((b) => b.kind !== 'well' || apart(b, dry) > 4)) build(w, 'well', dry, act);

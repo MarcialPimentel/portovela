@@ -1,6 +1,6 @@
 // The major families on screen: the row of plates, an ask and its answers, and a family's own page.
 import { FAMILIES, leads, RIVAL, type FamilyId, type Want } from '../data/families.ts';
-import { ABOUT, askWords, choiceWords, GIVES, reason, SIDE, stakeWords, the, WANT } from '../data/family-words.ts';
+import { ABOUT, askWords, choiceWords, GIVES, reason, SIDE, stakeWords, the, TOWN, WANT } from '../data/family-words.ts';
 import { T } from '../data/tuning.ts';
 import { choices, stakes } from '../sim/asks.ts';
 import { favourOf, leader } from '../sim/estates.ts';
@@ -37,7 +37,7 @@ export function familyPanel(w: Town, id: FamilyId): string {
   const own = members(w, f.id).sort((a, b) => a.born - b.born), a = w.asks.find((o) => o.fam === f.id), now = standing(w, f.id), old = f.memory.filter((m) => weight(w, m)).reverse(), wish = now.find((r) => r.n < 0);
   if (f.gone !== undefined) return `${x}<div class="head">${plate(f.id, 'against', 62)}<h2>${FAMILIES[f.id].name}</h2></div><p>They sailed away for good.</p>`;
   return `${x}<div class="head">${plate(f.id, f.side, 72)}<div><h2>${FAMILIES[f.id].name}</h2><b class="${f.side === 'with' ? 'up' : f.side === 'against' ? 'down' : 'muted'}">${SIDE[f.side]}</b></div></div>
-    ${a ? `<p><button data-do="ask:${a.id}">${a.promised ? 'See your promise' : 'Talk to them'}</button></p>` : ''}<p>They want ${esc(WANT[f.want])}.${f.care > 2 ? ' It matters more than usual to them.' : f.care < 2 ? ' It matters less than usual to them.' : ''}</p>${gives(w, f.want)}${favourOf(w, f.id) ? `<p>You granted them ${esc(ABOUT[favourOf(w, f.id)!.kind])}. <button data-do="undo:${f.id}">Take it back</button></p>` : ''}
+    ${a ? `<p><button data-do="ask:${a.id}">${a.promised ? 'See your promise' : 'Talk to them'}</button></p>` : ''}<p>They want ${esc(WANT[f.want])}.${f.care > 2 ? ' It matters more than usual to them.' : f.care < 2 ? ' It matters less than usual to them.' : ''}</p>${gives(w, f.want)}${favourOf(w, f.id) ? `<p>You granted them ${esc(ABOUT[favourOf(w, f.id)!.kind])}: ${esc(TOWN[favourOf(w, f.id)!.kind])}. <button data-do="undo:${f.id}">Take it back</button></p>` : ''}
     <h3>Why they feel this way</h3><ul>${[...now, ...old].map(reasonLine).join('') || '<li class="muted">They don’t know you yet.</li>'}</ul>${f.side !== 'with' ? `<p class="muted">To win them over: ${wish ? `fix what’s wrong (${esc(reason(wish.why, undefined, wish.other).toLowerCase())}), ` : ''}say yes when they ask, and keep your promises.</p>` : ''}
     <p><button data-do="plot:${f.id}">Move them to another plot ${price(w, { wood: T.moveWood })}</button></p>
     <h3>People</h3><ul>${own.map((p) => `<li><button data-do="person:${p.id}">${esc(p.name)}</button> ${{ child: 'child', young: 'young', grown: 'grown', elder: 'elder' }[stage(w, p)]}${p.id === f.head ? ', head of the family' : ''}</li>`).join('')}</ul>

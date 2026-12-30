@@ -88,5 +88,6 @@ export function shape(b: Building, side: Side, of?: FamilyId): { solid: Part; li
       break;
     }
   }
+  if (b.up) out.push(box(0.05, 1.7, 0.05, 0.9, 0.85, 0.9, P.darkWood), box(0.42, 0.26, 0.04, 1.13, 1.55, 0.9, P.lemon)); // a stand-in: a yellow flag on an upgraded worksite
   return { solid: merge(out), lit: lit.length ? merge(lit) : null };
 }

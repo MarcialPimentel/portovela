@@ -27,13 +27,13 @@ export const kept = (w: Town, t: number) => w.favours.some((o) => o.tiles.includ
 
 /** More, or less, in each load because of who leads that work and how they feel about you */
 export function helpFrom(w: Town, b: Building) {
-  if (b.kind === 'jetty') return (strength(w, 'sea') > 0 ? T.seaLoad : 0) + (favour(w, 'beach') ? 1 : 0);
+  if (b.kind === 'jetty') return (strength(w, 'sea') > 0 ? T.seaLoad : 0) + (favour(w, 'beach') ? T.beachLoad : 0);
   if (b.kind !== 'farm') return 0;
-  const s = strength(w, 'fields'), extra = favour(w, 'field') ? 1 : 0;
-  return (s || extra) && estateOf(w, b) === leader(w, 'fields')?.id ? s + extra : 0;
+  const s = strength(w, 'fields');
+  return (s && estateOf(w, b) === leader(w, 'fields')?.id ? s : 0) + (favour(w, 'field') ? T.fieldLoad : 0); // the favour is for the whole town, not only their estate
 }
 /** How many of the newcomers who'd like to come find a place on the boat */
-export const boatShare = (w: Town) => 1 + strength(w, 'sea') * T.seaBoats + (favour(w, 'beach') ? 0.25 : 0);
+export const boatShare = (w: Town) => 1 + strength(w, 'sea') * T.seaBoats + (favour(w, 'beach') ? T.beachBoats : 0);
 /** How far homes in a block can go: tall houses need the builders' family with you */
 export const highest = (w: Town) => 2 + strength(w, 'quiet');
 /** The family stopping this block from improving, if any: its own estate's, or the one that leads building */
