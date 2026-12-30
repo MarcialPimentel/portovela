@@ -98,9 +98,11 @@ Marz's order for a town: "food -> shelter -> tools -> improvements -> expansion"
 
 It's a solo, offline game.
 
-## Look [setup brief]
+## Look
 
-3D, set in Guildie's Portovela and built on its models, by Marz's choice: "this hsould be in the guildie universe and use their models". That is the stated reason for sharing a look (studio standard 2). `/game-art-direction` settles it, and says what a city builder needs beyond Guildie's town kit.
+3D, **painted majolica**: the city as a scene painted on an Italian plate, with white walls, a cobalt sea, orange roofs and thin blue ink lines. Every family has its own painted plate, which shows who they are and whether they are with you. Direction, mock-up and list of pieces: [pipeline/03-art.md](pipeline/03-art.md). Menu colours and fonts: [art/theme.css](art/theme.css).
+
+It is set in Guildie's Portovela and built on its models, by Marz's choice: "this hsould be in the guildie universe and use their models". That is the stated reason for sharing a look (studio standard 2).
 
 ## Scope for a first playable
 
@@ -145,6 +147,11 @@ Gone through with Marz on 2026-12-29. Marz: "let's go." This is a yes to the des
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-29 | Models are made in Blender by script, with Meshy tried for about five showpieces. Ask Marz before spending credits on each | Marz | Picked "Blender, plus Meshy for a few stars" over the recommended Blender alone |
+| 2026-12-29 | A short evening as each season ends, about 20 seconds (to tune): windows light up for families who are with you | Marz | Picked "A short evening each season" (recommended) over big moments only or a setting |
+| 2026-12-29 | The title is your living town inside a big painted plate, with its families' signs round the rim; you enter the town through it. Menus are painted tiles with brush lettering (Merienda, with Alegreya Sans for text) | Marz | "Yes, go with it" (recommended), after getting the playable mock-up |
+| 2026-12-29 | Every family has its own painted plate: on their houses, over them when they wave, and in the row at the screen edge. Gold rim, lit windows and flowers when they are with you; closed shutters and the plate's bare clay back when against you | Marz | "Yes, painted plates" (recommended) over showing fewer, or cloth banners |
+| 2026-12-29 | The look is **painted majolica**: the city as a scene painted on an Italian plate, with white walls, a cobalt sea, orange roofs and thin blue ink lines. It must stay Italian, never Greek: no flat white roofs, no blue domes | Marz | Picked "C. Painted majolica" over the recommended "Morning fresco" and "Golden hour", from pictures of the same town in all three. It is the one least like Guildie |
 | 2026-12-29 | Two fixes to the wood rule (draft): "without work" means without work they can reach, and food gathered by hand is enough to live on | Claude, reviewed by the Studio Head, not yet seen by Marz | The test bed plan found that a town could still get stuck if everyone's job was out of reach, or if people went hungry while gathering |
 | 2026-12-29 | Two rules against dead ends (draft): people without work gather a little wood and food by hand, and a family only leaves when another is waiting to take its place, about two seasons later | Claude, not yet seen by Marz | The Studio Head's review of PR 1 found that wood spent on paths, or too many families leaving, could leave a player stuck with no game over to end it |
 | 2026-12-29 | The design is a go. The $20 question stays open. The Studio Head reviews this design PR and is in charge of merging it | Marz | "let's go. give it to the studio head who will review and then will be in charge of merging." |
