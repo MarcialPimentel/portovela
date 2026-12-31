@@ -1,0 +1,444 @@
+Portovela game log. Build 48 bf81421. Played 38:46, season 20, church finished in season 20.
+Now: food 1967, wood 40, stone 35, metal 39, tools 7, people 137 (115 townsfolk), with you 3 of 4 families.
+Lines with a time are yours; “town” lines are what the town did.
+
+S1 | 0:00 | new town
+S1 | town | The Rosas came ashore: Gino, Otto and their children.
+S1 | 0:24 | choose a plot for the Rosas
+S1 | town | Gino, one of the Rosas, asked about the farm.
+S1 | 0:38 | answer the Rosas about the farm: “Yes, I’ll find you land”
+S1 | 0:52 | build a farm
+S1 | 0:57 | draw a path (1 tile)
+S1 | 0:58 | draw a path (1 tile)
+S1 | 0:59 | draw a path (1 tile)
+S1 | 0:59 | draw a path (1 tile)
+S1 | 1:00 | draw a path (1 tile)
+S1 | 1:01 | draw a path (1 tile)
+S1 | 1:02 | draw a path (1 tile)
+S1 | 1:03 | draw a path (1 tile)
+S1 | 1:03 | draw a path (1 tile)
+S1 | town | You kept your promise to the Rosas about the farm.
+S1 | town | The Rosas swapped their tent for a cottage.
+S1 | town | The Rosas are with you now. You kept a promise.
+S1 | 1:21 | build a lumber camp
+S1 | 1:25 | build a lumber camp
+S1 | 1:27 | draw a path (1 tile)
+S1 | 1:27 | draw a path (1 tile)
+S1 | 1:28 | draw a path (1 tile)
+S1 | 1:28 | draw a path (1 tile)
+S1 | 1:30 | draw a path (1 tile)
+S1 | 1:30 | draw a path (1 tile)
+S1 | 1:31 | draw a path (1 tile)
+S1 | 2:00 | build a block of homes
+S1 | 2:04 | draw a path (1 tile)
+S1 | 2:05 | draw a path (1 tile)
+S1 | 2:05 | draw a path (1 tile)
+S1 | 2:06 | draw a path (1 tile)
+S1 | 2:28 | speed 2
+S2 | town | Emma was born to Gino and Otto, of the Rosas.
+S2 | 2:29 | new season: food 52, wood 1, stone 0, metal 0, tools 0, people 4 (0 townsfolk), with you 1 of 1 families
+S2 | town | The Ferros are waiting in their boat for you to choose a plot.
+S2 | town | The Ferros came ashore: Ugo, Ercole and their children.
+S2 | 3:03 | choose a plot for the Ferros
+S2 | 3:12 | draw a path (1 tile)
+S2 | 3:12 | draw a path (1 tile)
+S2 | 3:13 | draw a path (1 tile)
+S2 | town | The Ferros swapped their tent for a cottage.
+S2 | 3:33 | draw a path (1 tile)
+S2 | 3:34 | draw a path (1 tile)
+S2 | 3:34 | draw a path (1 tile)
+S2 | 3:34 | draw a path (1 tile)
+S2 | 3:35 | tried to pave a path, but: Paving needs stone, from a quarry
+S2 | 3:35 | draw a path (1 tile)
+S2 | 3:39 | draw a path (1 tile)
+S2 | 3:40 | draw a path (1 tile)
+S2 | 3:40 | draw a path (1 tile)
+S2 | 3:41 | draw a path (1 tile)
+S2 | town | Ugo, one of the Ferros, asked about work.
+S3 | town | Lucio was born to Ugo and Ercole, of the Ferros.
+S3 | 3:44 | new season: food 40, wood 31, stone 0, metal 0, tools 0, people 18 (9 townsfolk), with you 1 of 2 families
+S3 | 3:55 | answer the Ferros about work: “Yes, a jetty”
+S3 | 4:01 | build a quarry
+S3 | 4:07 | draw a path (1 tile)
+S3 | 4:07 | draw a path (1 tile)
+S3 | 4:09 | draw a path (1 tile)
+S3 | 4:10 | draw a path (1 tile)
+S3 | 4:10 | draw a path (1 tile)
+S3 | 4:11 | draw a path (1 tile)
+S3 | 4:11 | draw a path (1 tile)
+S3 | 4:12 | draw a path (1 tile)
+S3 | 4:12 | draw a path (1 tile)
+S3 | 4:13 | draw a path (1 tile)
+S3 | 4:13 | tried to pave a path, but: Paving needs stone, from a quarry
+S3 | 4:14 | draw a path (1 tile)
+S3 | 4:16 | tried to pave a path, but: Paving needs stone, from a quarry
+S3 | 4:29 | build a farm
+S3 | 4:43 | build a quarry
+S3 | 4:45 | draw a path (1 tile)
+S3 | 4:46 | draw a path (1 tile)
+S3 | town | Gino, one of the Rosas, asked about water.
+S3 | 4:57 | build a well
+S4 | town | Wanda and Tea fell in love and married. Tea joins the Rosas.
+S4 | 4:59 | new season: food 28, wood 29, stone 8, metal 0, tools 0, people 21 (12 townsfolk), with you 1 of 2 families
+S4 | town | Wanda and Tea set up a home of their own.
+S4 | town | The Contis are waiting in their boat for you to choose a plot.
+S4 | town | The Rosas swapped their tent for a cottage.
+S4 | town | The Contis came ashore: Guido, Silvio and their children.
+S4 | 5:34 | choose a plot for the Contis
+S4 | 5:37 | draw a path (1 tile)
+S4 | 5:37 | draw a path (1 tile)
+S4 | 5:37 | pave a path (1 tile)
+S4 | 5:38 | draw a path (2 tiles)
+S4 | 5:44 | speed 1
+S4 | 5:53 | draw a path (1 tile)
+S4 | 5:54 | draw a path (1 tile)
+S4 | 5:54 | draw a path (1 tile)
+S4 | 5:54 | draw a path (1 tile)
+S4 | 5:55 | draw a path (1 tile)
+S4 | 6:01 | paused
+S4 | 7:25 | speed 1
+S4 | town | The Contis swapped their tent for a cottage.
+S4 | 7:39 | build a block of homes
+S4 | 7:42 | draw a path (1 tile)
+S4 | 7:43 | draw a path (1 tile)
+S4 | 7:43 | draw a path (1 tile)
+S4 | 7:44 | draw a path (1 tile)
+S4 | town | Ettore, one of the Ferros, asked about the wedding.
+S4 | town | Ettore and Corrado married with your blessing. Corrado joins the Ferros.
+S4 | 7:53 | answer the Ferros about the wedding: “Yes, with a feast”
+S4 | town | Ettore and Corrado set up a home of their own.
+S4 | 8:05 | build a farm
+S5 | 8:09 | new season: food 42, wood 4, stone 42, metal 0, tools 0, people 25 (12 townsfolk), with you 1 of 3 families
+S5 | 8:28 | build a well
+S5 | town | The Ferros swapped their tent for a cottage.
+S5 | 9:12 | build a farm
+S5 | 9:15 | draw a path (1 tile)
+S5 | 9:16 | draw a path (1 tile)
+S5 | 9:17 | draw a path (1 tile)
+S5 | 9:17 | draw a path (1 tile)
+S5 | 9:18 | draw a path (1 tile)
+S5 | 9:18 | draw a path (1 tile)
+S5 | town | Gino, one of the Rosas, asked about more ground.
+S5 | 9:32 | draw a path (1 tile)
+S5 | 9:33 | draw a path (1 tile)
+S5 | 9:33 | draw a path (1 tile)
+S5 | 9:41 | answer the Rosas about more ground: “Yes, take some”
+S5 | town | 30 people live here now. That opens shops.
+S5 | 10:32 | build a lumber camp
+S6 | town | Aldo was born to Wanda and Tea, of the Rosas.
+S6 | town | Olga was born to Ettore and Corrado, of the Ferros.
+S6 | 10:39 | new season: food 97, wood 25, stone 46, metal 0, tools 0, people 33 (18 townsfolk), with you 1 of 3 families
+S6 | town | The Marinos are waiting in their boat for you to choose a plot.
+S6 | 11:07 | build a farm
+S6 | town | The Marinos came ashore: Edda, Elio and their children.
+S6 | 11:18 | choose a plot for the Marinos
+S6 | 11:31 | build a jetty
+S6 | 11:33 | draw a path (1 tile)
+S6 | 11:34 | draw a path (1 tile)
+S6 | 11:34 | draw a path (1 tile)
+S6 | 11:36 | draw a path (1 tile)
+S6 | 11:36 | draw a path (1 tile)
+S6 | 11:37 | draw a path (1 tile)
+S6 | 11:37 | draw a path (1 tile)
+S6 | 11:38 | draw a path (1 tile)
+S6 | 11:39 | draw a path (1 tile)
+S6 | 11:39 | draw a path (1 tile)
+S6 | 11:40 | pave a path (1 tile)
+S6 | town | Gino, one of the Rosas, asked about the shop.
+S6 | 11:43 | draw a path (8 tiles)
+S6 | 11:44 | draw a path (1 tile)
+S6 | 11:51 | answer the Rosas about the shop: “Not yet, I promise”
+S6 | 11:58 | build a block of homes
+S6 | 12:04 | draw a path (1 tile)
+S6 | 12:04 | draw a path (1 tile)
+S6 | 12:05 | draw a path (1 tile)
+S6 | 12:05 | draw a path (1 tile)
+S6 | 12:06 | draw a path (1 tile)
+S6 | 12:06 | draw a path (1 tile)
+S6 | 12:28 | draw a path (1 tile)
+S6 | 12:29 | draw a path (1 tile)
+S6 | 12:29 | draw a path (1 tile)
+S6 | 12:29 | draw a path (1 tile)
+S6 | 12:30 | draw a path (1 tile)
+S6 | town | The Marinos swapped their tent for a cottage.
+S6 | 12:34 | draw a path (1 tile)
+S6 | 12:35 | draw a path (1 tile)
+S6 | 12:35 | draw a path (1 tile)
+S6 | 12:56 | build a lumber camp
+S6 | 13:06 | build a lumber camp
+S6 | 13:08 | draw a path (1 tile)
+S6 | 13:08 | draw a path (1 tile)
+S7 | town | Dino was born to Wanda and Tea, of the Rosas.
+S7 | town | Mirella was born to Guido and Silvio, of the Contis.
+S7 | 13:09 | new season: food 318, wood 17, stone 46, metal 0, tools 0, people 41 (20 townsfolk), with you 1 of 4 families
+S7 | 13:22 | build a farm
+S7 | 13:25 | draw a path (1 tile)
+S7 | 13:25 | draw a path (1 tile)
+S7 | 13:30 | tried to pave a path, but: Nothing to do here
+S7 | town | Ugo, one of the Ferros, asked about water.
+S7 | 13:39 | answer the Ferros about water: “Yes, dig a well”
+S7 | 13:44 | build a well
+S7 | town | The Marinos are with you now. They have their jetty and a clear shore.
+S7 | 13:59 | build a smithy
+S7 | 14:02 | draw a path (1 tile)
+S7 | 14:02 | draw a path (1 tile)
+S7 | 14:03 | draw a path (1 tile)
+S7 | 14:26 | build a mine
+S7 | 14:29 | draw a path (1 tile)
+S7 | 14:30 | draw a path (1 tile)
+S7 | 14:30 | draw a path (1 tile)
+S7 | 14:31 | draw a path (1 tile)
+S7 | 14:33 | draw a path (1 tile)
+S7 | 14:38 | draw a path (7 tiles)
+S7 | 14:42 | draw a path (7 tiles)
+S7 | town | Guido, one of the Contis, asked about quiet hours.
+S8 | town | Nella was born to Edda and Elio, of the Marinos.
+S8 | 15:39 | new season: food 597, wood 77, stone 28, metal 0, tools 0, people 53 (31 townsfolk), with you 2 of 4 families
+S8 | 15:41 | answer the Contis about quiet hours: “Yes, quiet hours”
+S8 | town | The Ferros have turned against you. You hushed the smithies.
+S8 | town | The Contis are with you now. You granted what they asked.
+S8 | town | You kept your promise to the Rosas about the shop.
+S8 | 16:18 | answer the Rosas about the shop: “Yes, a bakery”
+S8 | 16:56 | draw a path (3 tiles)
+S8 | 16:57 | draw a path (1 tile)
+S8 | 16:58 | draw a path (1 tile)
+S8 | 17:15 | build a farm
+S8 | town | Lelio, one of the Marinos, asked about the whole beach.
+S8 | 17:46 | answer the Marinos about the whole beach: “No”
+S8 | town | The Marinos aren’t sure about you any more. You said no.
+S9 | town | Carla was born to Wanda and Tea, of the Rosas.
+S9 | town | Fausto was born to Ettore and Corrado, of the Ferros.
+S9 | town | Lucio and Emma fell in love and married. Emma joins the Ferros.
+S9 | 18:09 | new season: food 836, wood 9, stone 45, metal 11, tools 0, people 62 (38 townsfolk), with you 2 of 4 families
+S9 | town | 60 people live here now. That opens upgrades.
+S9 | town | Emma and Lucio set up a home of their own.
+S9 | 18:21 | tried to upgrade a farm, but: Not enough yet. What’s missing is in red below
+S9 | town | Turned down, Lelio left the Marinos and married Vera, one of the Contis, whom you’d helped.
+S9 | town | Vera and Lelio set up a home of their own.
+S9 | 18:35 | build a smithy
+S9 | town | The Ferros swapped their tent for a cottage.
+S9 | 19:11 | tried to upgrade a quarry, but: Not enough yet. What’s missing is in red below
+S9 | town | The Contis swapped their tent for a cottage.
+S9 | town | Emma, one of the Ferros, asked about the shop.
+S9 | 20:04 | answer the Ferros about the shop: “Yes, a carpenter”
+S9 | 20:27 | build a quarry
+S9 | 20:30 | draw a path (2 tiles)
+S10 | town | Gino was born to Emma and Lucio, of the Ferros.
+S10 | town | Enzo was born to Vera and Lelio, of the Contis.
+S10 | 20:39 | new season: food 594, wood 47, stone 12, metal 8, tools 0, people 74 (48 townsfolk), with you 2 of 4 families
+S10 | 20:48 | build a farm
+S10 | 21:02 | build a farm
+S10 | 21:07 | build a farm
+S10 | 21:09 | draw a path (3 tiles)
+S10 | town | The Ferros added a floor to their home.
+S10 | town | The Ferros aren’t sure about you any more. You said yes.
+S10 | town | The Rosas added a floor to their home.
+S10 | 21:53 | speed 2
+S10 | town | The Rosas added a floor to their home.
+S10 | town | Aldo, one of the Rosas, asked about the wedding.
+S10 | 22:08 | build a smithy
+S10 | town | Gaia and Aldo married with your blessing. Aldo joins the Marinos.
+S10 | 22:14 | answer the Rosas about the wedding: “Yes, with a feast”
+S10 | town | Aldo and Gaia set up a home of their own.
+S11 | town | Nando was born to Aldo and Gaia, of the Marinos.
+S11 | 22:31 | new season: food 1133, wood 85, stone 35, metal 3, tools 0, people 75 (48 townsfolk), with you 2 of 4 families
+S11 | town | Gino, one of the Rosas, died of old age.
+S11 | town | Wanda took over from Gino as head of the Rosas.
+S11 | town | Wanda cares more than most about a farm close by and open ground around their plot. It counts for more with the Rosas now.
+S11 | town | The Contis added a floor to their home.
+S11 | town | The Marinos swapped their tent for a cottage.
+S11 | town | The Ferros added a floor to their home.
+S11 | 22:57 | build a farm
+S11 | 23:00 | draw a path (1 tile)
+S11 | 23:00 | draw a path (1 tile)
+S11 | 23:00 | draw a path (1 tile)
+S11 | town | Guido, one of the Contis, asked about more ground.
+S11 | 23:12 | answer the Contis about more ground: “Yes, take some”
+S11 | town | The Marinos added a floor to their home.
+S11 | town | The Marinos are with you now. They have their jetty and a clear shore.
+S11 | 23:25 | tried to upgrade a farm, but: Not enough yet. What’s missing is in red below
+S11 | town | Otto, one of the Rosas, died of old age.
+S11 | town | The Contis added a floor to their home.
+S12 | town | Otto was born to Vera and Lelio, of the Contis.
+S12 | town | Dino and Olga fell in love and married. Olga joins the Rosas.
+S12 | 23:46 | new season: food 939, wood 70, stone 36, metal 6, tools 1, people 84 (58 townsfolk), with you 3 of 4 families
+S12 | town | Olga and Dino set up a home of their own.
+S12 | town | The Rosas swapped their tent for a cottage.
+S12 | town | Ercole, one of the Ferros, died of old age.
+S12 | town | Emma, one of the Ferros, asked about paving their way to work.
+S12 | 24:13 | answer the Ferros about paving their way to work: “Yes, pave it”
+S12 | 24:24 | paused
+S12 | 24:48 | speed 1
+S12 | 24:59 | build a smithy
+S12 | 25:53 | speed 2
+S12 | 25:53 | speed 3
+S13 | town | Lidia was born to Emma and Lucio, of the Ferros.
+S13 | town | Ercole was born to Olga and Dino, of the Rosas.
+S13 | 25:56 | new season: food 800, wood 89, stone 52, metal 8, tools 1, people 85 (58 townsfolk), with you 3 of 4 families
+S13 | 25:57 | speed 1
+S13 | 26:29 | build a store
+S13 | town | Gaia, one of the Marinos, asked about the shop.
+S13 | 26:31 | draw a path (1 tile)
+S13 | 26:45 | answer the Marinos about the shop: “Not yet, I promise”
+S13 | 27:07 | tried to upgrade a farm, but: Not enough yet. What’s missing is in red below
+S13 | town | You kept your promise to the Marinos about the shop.
+S13 | 27:16 | answer the Marinos about the shop: “Yes, a tavern”
+S13 | 27:54 | build a well
+S13 | 27:57 | pull up well (1 tile)
+S13 | town | Ugo, one of the Ferros, died of old age.
+S13 | town | Ettore took over from Ugo as head of the Ferros.
+S13 | town | Ettore is easier to please. A smithy next door and a paved way to a mine counts for less with the Ferros now.
+S14 | town | Ugo was born to Aldo and Gaia, of the Marinos.
+S14 | town | Mirella and Nella fell in love and married. Nella joins the Contis.
+S14 | 28:25 | new season: food 977, wood 105, stone 68, metal 8, tools 12, people 86 (59 townsfolk), with you 3 of 4 families
+S14 | town | Mirella and Nella set up a home of their own.
+S14 | town | Carla, one of the Rosas, asked about the wedding.
+S14 | town | Carla and Fausto married with your blessing. Fausto joins the Rosas.
+S14 | 28:36 | answer the Rosas about the wedding: “Yes, with a feast”
+S14 | town | Carla and Fausto set up a home of their own.
+S14 | 28:47 | build a smithy
+S14 | 28:50 | pull up mine (1 tile)
+S14 | 29:09 | pull up farm (1 tile)
+S14 | town | The Contis swapped their tent for a cottage.
+S14 | town | The Rosas swapped their tent for a cottage.
+S14 | town | The farm was upgraded.
+S14 | 29:20 | upgrade a farm
+S14 | 29:25 | build a mine
+S14 | 30:00 | build a block of homes
+S14 | 30:03 | draw a path (1 tile)
+S14 | 30:09 | build a well
+S14 | 30:22 | build a farm
+S14 | town | Gaia, one of the Marinos, asked about work.
+S14 | 30:30 | draw a path (1 tile)
+S14 | 30:31 | draw a path (1 tile)
+S14 | 30:32 | draw a path (1 tile)
+S14 | 30:40 | answer the Marinos about work: “Yes, a mine”
+S14 | 30:43 | draw a path (1 tile)
+S14 | 30:43 | draw a path (1 tile)
+S14 | 30:44 | draw a path (1 tile)
+S14 | 30:45 | draw a path (1 tile)
+S14 | 30:46 | draw a path (1 tile)
+S14 | 30:47 | draw a path (1 tile)
+S14 | town | Silvio, one of the Contis, died of old age.
+S15 | town | Silvio was born to Olga and Dino, of the Rosas.
+S15 | town | The Rosas and the Contis fell out over a wall.
+S15 | 30:55 | new season: food 1187, wood 61, stone 63, metal 2, tools 14, people 95 (68 townsfolk), with you 3 of 4 families
+S15 | town | 100 people live here now. That opens the church.
+S15 | 31:23 | tried to build a church, but: Needs flat, open ground
+S15 | 31:25 | draw a path (1 tile)
+S15 | 31:28 | tried to pull up a path, but: Nothing to do here
+S15 | 31:28 | pull up a path (1 tile)
+S15 | 31:28 | tried to pull up a path, but: Nothing to do here
+S15 | 31:34 | build a church
+S15 | town | Three families are with you. Work on the church began.
+S15 | 31:50 | draw a path (2 tiles)
+S15 | 32:00 | draw a path (10 tiles)
+S15 | 32:07 | draw a path (6 tiles)
+S15 | 32:17 | tried to upgrade a smithy, but: Not enough yet. What’s missing is in red below
+S15 | 32:17 | tried to upgrade a smithy, but: Not enough yet. What’s missing is in red below
+S15 | 32:17 | tried to upgrade a smithy, but: Not enough yet. What’s missing is in red below
+S15 | town | The Rosas added a floor to their home.
+S15 | 32:28 | speed 3
+S15 | town | Guido, one of the Contis, asked about the feud.
+S16 | town | Livio was born to Olga and Dino, of the Rosas.
+S16 | 32:47 | new season: food 1014, wood 87, stone 39, metal 16, tools 17, people 110 (82 townsfolk), with you 3 of 4 families
+S16 | 32:48 | answer the Contis about the feud: “Not yet, I promise”
+S16 | town | Guido, one of the Contis, died of old age.
+S16 | town | Vera took over from Guido as head of the Contis.
+S16 | town | Vera is easier to please. A paved street with no noisy work nearby counts for less with the Contis now.
+S16 | 32:56 | answer the Contis about the feud: “Side with the Rosas”
+S16 | town | The farm was upgraded.
+S16 | 33:01 | upgrade a farm
+S16 | town | Elio, one of the Marinos, died of old age.
+S16 | 33:12 | build a farm
+S16 | town | Edda, one of the Marinos, died of old age.
+S16 | town | Gaia took over from Edda as head of the Marinos.
+S16 | town | Gaia cares more than most about a jetty near their plot, with the shore beside it kept clear. It counts for more with the Marinos now.
+S16 | 33:15 | draw a path (4 tiles)
+S16 | town | Tea, one of the Rosas, died of old age.
+S16 | town | Emma, one of the Ferros, asked about more ground.
+S16 | 33:25 | answer the Ferros about more ground: “Yes, take some”
+S17 | town | Romeo was born to Carla and Fausto, of the Rosas.
+S17 | town | The Rosas and the Contis fell out over a rude song.
+S17 | 33:37 | new season: food 1443, wood 41, stone 32, metal 20, tools 15, people 110 (85 townsfolk), with you 3 of 4 families
+S17 | 33:51 | build a block of homes
+S17 | 33:54 | draw a path (1 tile)
+S17 | town | Wanda, one of the Rosas, died of old age.
+S17 | town | Dino took over from Wanda as head of the Rosas.
+S17 | town | Dino cares about a farm close by and open ground around their plot, as much as the Rosas always did.
+S17 | town | Aldo, one of the Marinos, asked about the whole beach.
+S17 | 34:04 | build a block of homes
+S17 | 34:06 | draw a path (1 tile)
+S17 | town | Corrado, one of the Ferros, died of old age.
+S17 | 34:10 | draw a path (1 tile)
+S17 | 34:11 | draw a path (1 tile)
+S17 | town | Ettore, one of the Ferros, died of old age.
+S17 | town | Emma now speaks for the Ferros.
+S17 | 34:13 | tried to pave a path, but: Nothing to do here
+S17 | 34:14 | draw a path (1 tile)
+S17 | 34:14 | draw a path (1 tile)
+S17 | 34:16 | draw a path (4 tiles)
+S17 | 34:18 | draw a path (1 tile)
+S17 | 34:18 | draw a path (1 tile)
+S17 | 34:22 | draw a path (7 tiles)
+S17 | 34:27 | paused
+S17 | 34:39 | build a farm
+S17 | 34:43 | build a farm
+S17 | 34:52 | draw a path (1 tile)
+S17 | 34:52 | draw a path (1 tile)
+S17 | 34:55 | speed 1
+S18 | town | Wanda was born to Mirella and Nella, of the Contis.
+S18 | 34:56 | new season: food 1393, wood 25, stone 36, metal 34, tools 15, people 117 (94 townsfolk), with you 3 of 4 families
+S18 | 35:06 | answer the Marinos about the whole beach: “No”
+S18 | 35:10 | speed 2
+S18 | 35:20 | speed 3
+S18 | town | Vera, one of the Contis, asked about the shop.
+S18 | 35:37 | answer the Contis about the shop: “Yes, a bakery”
+S18 | 35:43 | build a well
+S18 | town | Turned down, Nando left the Marinos and married Enzo, one of the Contis, whom you’d helped.
+S18 | town | Enzo and Nando set up a home of their own.
+S19 | town | The Contis swapped their tent for a cottage.
+S19 | town | Gino was born to Enzo and Nando, of the Contis.
+S19 | town | Gino and Otto fell in love and married. Otto joins the Ferros.
+S19 | 35:59 | new season: food 1560, wood 38, stone 39, metal 24, tools 15, people 126 (102 townsfolk), with you 3 of 4 families
+S19 | town | Gino and Otto set up a home of their own.
+S19 | town | Emma, one of the Ferros, died of old age.
+S19 | town | Gino took over from Emma as head of the Ferros.
+S19 | town | Gino cares about a smithy next door and a paved way to a mine, as much as the Ferros always did.
+S19 | town | Olga, one of the Rosas, asked about the feud.
+S19 | town | The Ferros swapped their tent for a cottage.
+S19 | 36:29 | answer the Rosas about the feud: “Side with the Contis”
+S19 | town | Vera, one of the Contis, died of old age.
+S19 | town | Enzo took over from Vera as head of the Contis.
+S19 | town | Gaia, one of the Marinos, died of old age.
+S19 | town | Ugo took over from Gaia as head of the Marinos.
+S19 | 36:37 | pave a path (8 tiles)
+S19 | 36:39 | pave a path (5 tiles)
+S19 | 36:40 | pave a path (3 tiles)
+S19 | 36:42 | pave a path (6 tiles)
+S19 | 36:44 | pave a path (5 tiles)
+S19 | town | Ugo, one of the Marinos, asked about the wedding.
+S20 | town | Carla was born to Carla and Fausto, of the Rosas.
+S20 | town | Orso was born to Enzo and Nando, of the Contis.
+S20 | 36:49 | new season: food 1249, wood 37, stone 34, metal 26, tools 2, people 139 (116 townsfolk), with you 3 of 4 families
+S20 | town | Ugo and Silvio married with your blessing. Silvio joins the Marinos.
+S20 | 36:49 | answer the Marinos about the wedding: “Yes, with a feast”
+S20 | 37:00 | paused
+S20 | 37:02 | speed 1
+S20 | 37:42 | move the Rosas to another plot
+S20 | town | The Rosas aren’t sure about you any more. They’re hemmed in by buildings.
+S20 | 37:54 | move the Rosas to another plot
+S20 | town | The Rosas are with you now. They have a farm and open ground.
+S20 | 38:03 | build a farm
+S20 | 38:06 | draw a path (5 tiles)
+S20 | 38:07 | draw a path (2 tiles)
+S20 | 38:09 | draw a path (7 tiles)
+S20 | 38:10 | draw a path (2 tiles)
+S20 | 38:19 | build a farm
+S20 | 38:22 | pave a path (1 tile)
+S20 | 38:25 | pave a path (6 tiles)
+S20 | 38:27 | pave a path (5 tiles)
+S20 | town | Olga, one of the Rosas, asked about water.
+S20 | town | Lelio, one of the Contis, died of old age.
+S20 | 38:45 | answer the Rosas about water: “Yes, dig a well”
+S20 | town | The church is finished, and its bell rang for the first time.
