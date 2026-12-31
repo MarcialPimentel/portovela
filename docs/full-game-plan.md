@@ -83,6 +83,8 @@ Also expected on Steam: saves, difficulty settings, a photo mode, achievements (
 
 ## 5. Build order, with places to stop
 
+_The [roadmap](roadmap.md) (draft) turns these steps into chunks with one playtest each._
+
 | Step | What | Stop or change course if |
 |---|---|---|
 | 1 | **Prove the hook, in plain shapes.** The village, about an hour. **Tried once, 2026-12-30: the families felt the same, so it's being built again** as [version 2](next-build.md), with four major families and townsfolk | Marz can't say what each family is good for, or never means a no |
